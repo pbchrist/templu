@@ -1,0 +1,6 @@
+/* a button that is held, not pressed */
+#act{touch-action:none}
+/* a page off his desk */
+#card .leaf{width:min(27em,calc(100vw - 40px));padding:1.5em 2em 1.2em;background:#e9d8b0 url(../tol-manor/assets/tex/page.webp) center/cover;color:#3a2013;font-size:clamp(.74rem,min(2.6vw,3.1vh),1.2rem);line-height:1.42;text-align:left;box-shadow:0 20px 70px #000c;transform:rotate(-.7deg)}#card .leaf p{margin:0 0 .7em;text-wrap:pretty}#card .leaf .to{font:400 .78em/1.2 var(--cap);color:#7a2a18}
+#card .leaf .hid{color:#8a3d12;opacity:0;filter:blur(3px);transition:opacity 2.2s,filter 2.2s,color 3s}#card .leaf.warm{box-shadow:0 20px 70px #000c,inset 0 -90px 90px -50px #d9781f88;transition:box-shadow 1.5s}#card .leaf.warm .hid{opacity:1;filter:none}#card .leaf.warm .hid+.hid{transition-delay:1.4s}
+#card .row{pointer-events:auto}

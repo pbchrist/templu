@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Before</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#page{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:#07040cd9;opacity:0;pointer-events:none;transition:opacity .5s}#page.on{opacity:1;pointer-events:auto}
+#page canvas{width:min(94vw,142vh);aspect-ratio:16/9;touch-action:none;cursor:none;box-shadow:0 10px 60px #000}
+</style>
+</head>
+<body class="busy">
+<canvas id="view" aria-label="A dusty shelf of stone high on Mount Sylvest, with four standing stones of amethyst"></canvas>
+<div id="page" aria-label="An old drawing: a black circle over a rock and a twisted tree"><canvas id="leaf" width="1600" height="900"></canvas></div>
+<div id="fade" class="on"></div>
+<div id="talk" aria-live="polite"><b id="who"></b><span id="line"></span></div>
+<div id="next" aria-hidden="true"></div>
+<div id="hint" role="status"></div>
+<button id="act" hidden></button>
+<div id="card" aria-live="polite"></div>
+<main id="title">
+  <h1>Before</h1>
+  <p id="wait">Climbing the Golden Stairway…</p>
+  <button class="btn" id="go" hidden>Begin</button>
+</main>
+<noscript>This needs JavaScript.</noscript>
+<script type="module" src="js/moved.js"></script>
+<script type="module" src="../../js/early.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

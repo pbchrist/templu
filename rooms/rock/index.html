@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Rock</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#sketch{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.6s ease-in-out;pointer-events:none;z-index:1}#sketch.on{opacity:1;transition-duration:1.1s}
+#talk.far #line{font-style:italic;opacity:.86}
+</style>
+</head>
+<body class="busy">
+<canvas id="view" aria-label="A twisted tree on a rock outcropping in the forest, at night"></canvas>
+<img id="sketch" src="../tol-manor/assets/art/sol-sketch.webp" alt="">
+<div id="fade" class="on"></div>
+<div id="talk" aria-live="polite"><b id="who"></b><span id="line"></span></div>
+<div id="hint" role="status"></div>
+<button id="act" hidden></button>
+<div id="card" aria-live="polite"></div>
+<main id="title">
+  <h1>The Rock</h1>
+  <p id="wait">Finding the clearing…</p>
+  <button class="btn" id="go" hidden>Begin</button>
+</main>
+<noscript>This needs JavaScript.</noscript>
+<script type="module" src="js/moved.js"></script>
+<script type="module" src="../../js/early.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

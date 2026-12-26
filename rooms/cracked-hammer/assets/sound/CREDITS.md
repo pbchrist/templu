@@ -1,0 +1,80 @@
+# Whose cats these are
+
+Every voice in the game is a real cat. The calls in `cats.mp3` were cut from these recordings, trimmed and levelled; the game plays them a little higher or lower for each character.
+Found through https://github.com/andronasef/cat-sounds-app-storage.
+
+- Furious Growl: Islabonita, CC0, https://freesound.org/people/Islabonita/sounds/471059/
+- Low Growl: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146968/
+- Angry Hiss: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146961/
+- Sharp Hiss: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146962/
+- Short Hiss: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146963/
+- Furious Cat: Nicholas A. Judy, CC0, https://archive.org/download/Designers-Choice-Collection-Animals/ANIMALS/CAT%20DOMESTIC/ANMLCat-Blue%20Snowball%20Microphone%2C%20CU_Cat%2C%20Witch%27s%2C%20Angry%2C%20Horror_Nicholas%20Judy_TDC.mp3
+- Close Cat Hiss: Nicholas A. Judy, CC0, https://archive.org/download/Designers-Choice-Collection-Animals/ANIMALS/CAT%20DOMESTIC/ANMLCat-Blue%20Snowball%20Microphone%2C%20CU_Hiss_Nicholas%20Judy_TDC.mp3
+- Growling Cat 1: Joseph Sardin, CC0, https://bigsoundbank.com/growling-cat-1-s1885.html
+- Growling Cat 2: Joseph Sardin, CC0, https://bigsoundbank.com/growling-cat-2-s1886.html
+- Growl and Howl: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146967/
+- Cat Roar 1: Joseph Sardin, CC0, https://bigsoundbank.com/cat-roar-1-s1881.html
+- Alien Howl: RadicalAns, CC0, https://freesound.org/people/RadicalAns/sounds/523041/
+- Bathtub Concert: tcurless, CC0, https://freesound.org/people/tcurless/sounds/826683/
+- Cameron Howl: RadicalAns, CC0, https://freesound.org/people/RadicalAns/sounds/523044/
+- Cat Complaint: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146976/
+- Dramatic Cry: robibbi, CC0, https://freesound.org/people/robibbi/sounds/760948/
+- Big Grumble: Zabuhailo, CC0, https://freesound.org/people/Zabuhailo/sounds/146975/
+- Hallway Howl: RadicalAns, CC0, https://freesound.org/people/RadicalAns/sounds/523034/
+- Night Serenade: RadicalAns, CC0, https://freesound.org/people/RadicalAns/sounds/523040/
+- Short Yowl: HenKonen, CC0, https://freesound.org/people/HenKonen/sounds/682082/
+- Mew Purr: Kerzoven, CC0, https://opengameart.org/sites/default/files/cat_mewpurr.wav
+- Pearl Hello: Sadiquecat, CC0, https://freesound.org/people/Sadiquecat/sounds/844502/
+- Meow And Purr: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866534/
+- Soft Mew: Kerzoven, CC0, https://opengameart.org/sites/default/files/cat_softmew.wav
+- Happy Twit: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/262310/
+- Hello Twit: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/262311/
+- Twit Purr: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/262308/
+- Quick Twit: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/262309/
+- Twitter Purr: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/262307/
+- Happy Whirr: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/415107/
+- Attention Please: Luke100000, CC0, https://freesound.org/people/Luke100000/sounds/476918/
+- Cute Mew: Breviceps, CC0, https://freesound.org/people/Breviceps/sounds/448084/
+- Little Mew: lolamadeus, CC0, https://freesound.org/people/lolamadeus/sounds/196251/
+- Small Mew: nathan-osman, CC0, https://freesound.org/people/nathan-osman/sounds/686775/
+- Kitten Calls: Nicholas A. Judy, CC0, https://archive.org/download/Designers-Choice-Collection-Animals/ANIMALS/CAT%20DOMESTIC/ANMLCat-Blue%20Snowball%20Microphone%2C%20CU_Kitten%2C%20Meow_Nicholas%20Judy_TDC.mp3
+- Kitten Three Weeks: Joseph Sardin, CC0, https://bigsoundbank.com/mewing-kitten-3-weeks-s0390.html
+- Kitten Two Months: Joseph Sardin, CC0, https://bigsoundbank.com/mewing-kitten-2-months-s0372.html
+- Young Mew: XxTamisxx, CC0, https://freesound.org/people/XxTamisxx/sounds/735643/
+- Classic Meow: steffcaffrey, CC0, https://freesound.org/people/steffcaffrey/sounds/479272/
+- Double Meow: megrez7274, CC0, https://freesound.org/people/megrez7274/sounds/508686/
+- Annoyed Meow: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866533/
+- Feed Me: tuberatanka, CC0, https://freesound.org/people/tuberatanka/sounds/110011/
+- Everyday Meow: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866532/
+- Hungry Meow: Lukey1028, CC0, https://freesound.org/people/Lukey1028/sounds/732521/
+- Pet Me: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866535/
+- Quick Meow: qubodup, CC0, https://freesound.org/people/qubodup/sounds/813113/
+- Again Meow: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866530/
+- Sad Meow: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866531/
+- Senior Cat: Lukey1028, CC0, https://freesound.org/people/Lukey1028/sounds/732519/
+- Sharp Meow: Sadiquecat, CC0, https://freesound.org/people/Sadiquecat/sounds/689324/
+- Short Meow: skymary, CC0, https://freesound.org/people/skymary/sounds/412017/
+- Siamese Meow: freemaster2, CC0, https://freesound.org/people/freemaster2/sounds/66518/
+- Siamese Call: freemaster2, CC0, https://freesound.org/people/freemaster2/sounds/66510/
+- Siamese Chat: freemaster2, CC0, https://freesound.org/people/freemaster2/sounds/66512/
+- Simple Meow: Countrygirls13, CC0, https://freesound.org/people/Countrygirls13/sounds/763906/
+- Soft Meow: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866536/
+- Squeaky Meow: sokworks, CC0, https://freesound.org/people/sokworks/sounds/866529/
+- Young Cat: Lukey1028, CC0, https://freesound.org/people/Lukey1028/sounds/732520/
+- Throat Purr: nicola_ariutti, CC0, https://freesound.org/people/nicola_ariutti/sounds/331690/
+- Warm Purr: Nicholas A. Judy, CC0, https://archive.org/download/Designers-Choice-Collection-Animals/ANIMALS/CAT%20DOMESTIC/ANMLCat_Cat%20Purring%2C%20Looped_Nicholas%20Judy_TDC.mp3
+- Beep Meow: itiman, CC0, https://freesound.org/people/itiman/sounds/696288/
+- Courtship Spat: drummy, CC0, https://freesound.org/people/drummy/sounds/518171/
+- Desperate Meow: itiman, CC0, https://freesound.org/people/itiman/sounds/696287/
+- Longing Call: itiman, CC0, https://freesound.org/people/itiman/sounds/696289/
+- Smooth Call: itiman, CC0, https://freesound.org/people/itiman/sounds/696284/
+- Sweet Call: itiman, CC0, https://freesound.org/people/itiman/sounds/696286/
+- Tweet Call: missozzy, CC0, https://freesound.org/people/missozzy/sounds/172006/
+- Chatter Trill: CatPhony, CC0, https://freesound.org/people/CatPhony/sounds/850103/
+- Soft Chirping: yahsay, CC0, https://freesound.org/people/yahsay/sounds/842520/
+- Chirp Chirp: Tyler31898, CC0, https://freesound.org/people/Tyler31898/sounds/634174/
+- Quiet Trill: CatPhony, CC0, https://freesound.org/people/CatPhony/sounds/850104/
+- Cat Trill 1: MBPL, CC0, https://freesound.org/people/MBPL/sounds/668822/
+- Cat Trill 3: MBPL, CC0, https://freesound.org/people/MBPL/sounds/668820/
+- Cat Trill 6: MBPL, CC0, https://freesound.org/people/MBPL/sounds/668823/
+- Happy Trilling: jsbarrett, CC0, https://freesound.org/people/jsbarrett/sounds/200336/

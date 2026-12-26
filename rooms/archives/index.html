@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Archives</title>
+<meta name="claude:search" content="A playable 3D story puzzle game in the browser. A cat walks through painted amethyst archives, fits a scrap of parchment to a page, and sneaks behind an archivist through forbidden stacks, turning between two worlds.">
+<meta name="description" content="Two floors down, and then further.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="busy">
+<canvas id="view" aria-label="Inside the Archives"></canvas>
+<div id="fade"></div>
+<div id="talk" aria-live="polite"><b id="who"></b><span id="line"></span></div>
+<div id="hint" role="status"></div>
+<button id="ask">Hint</button>
+<button id="case"><kbd>C</kbd>Casebook</button>
+<button id="act" hidden></button>
+<button id="rift"><i></i><span>Rift</span></button>
+<div id="card" aria-live="polite"></div>
+<div id="panel" role="dialog" aria-label="Papers"></div>
+<main id="title">
+  <h1>The Archives</h1>
+  <p class="keys mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> run <kbd>E</kbd> use <kbd>C</kbd> casebook <kbd>H</kbd> hint<br><kbd>R</kbd> tap to look through the Rift, hold and drag to turn. Drag to look around.</p>
+  <p class="keys thumb">Left thumb walks. Right thumb looks around.<br>Tap Rift to look. Hold it and drag to turn.</p>
+  <p id="wait">Going down the masons’ stair…</p>
+  <div class="row"><button class="btn start" id="three" hidden>The Notch</button><button class="btn start" id="four" hidden>The Harmless Heresy</button></div>
+  <button class="btn quiet" id="snd" aria-pressed="true">Sound on</button>
+</main>
+<noscript>This needs JavaScript.</noscript>
+<script type="module" src="js/moved.js"></script>
+<script type="module" src="../../js/early.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

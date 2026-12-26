@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Aard Voreath Templu</title>
+<meta name="claude:search" content="A third-person 3D puzzle adventure in the browser. You play Sory'n, a young cat of a great house, in a story that has been written two ways, and in time you learn to turn between them. Walk from a rock in the forest, down a street, into an amethyst temple, its archives and a manor house. Every turn makes the black dot in your paw bigger. Painted rooms, puzzles, story, two endings.">
+<meta name="description" content="A story game in the world of Nyandor.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="room"></div>
+<div id="news" aria-live="polite"><b></b><span></span></div>
+<div id="veil" aria-hidden="true"><i></i></div>
+<button id="menu" hidden>Map</button>
+<section id="map" inert aria-label="The map"><div class="sheet"><div id="paper"></div><div id="next"></div><footer><span id="mapdot" aria-hidden="true"><i></i></span><span id="tally"></span><button class="btn quiet" id="quit">Stop here</button><button class="btn" id="shut">Back</button></footer></div></section>
+<section id="travel" class="off" inert aria-live="polite">
+  <div id="dot" aria-hidden="true"><i></i></div>
+  <h2></h2>
+  <div id="why"></div>
+  <div class="row" id="buttons"></div>
+</section>
+<main id="title">
+  <h1>Aard Voreath Templu</h1>
+  <div id="resume" hidden><button class="btn" id="on"></button><p id="kept"></p></div>
+  <div class="row" id="start"><button class="btn" data-b="none">Begin</button></div>
+  <p id="ask">Read one of the books already?</p>
+  <div class="row" id="read"><button class="btn quiet" data-b="fv">The Furbidden Voyd</button><button class="btn quiet" data-b="dp">The Divergent Path</button><button class="btn quiet" data-b="both">Both</button></div>
+  <details id="rooms"><summary>Skip ahead</summary><div class="list"></div></details>
+</main>
+<noscript>This needs JavaScript.</noscript>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

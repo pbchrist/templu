@@ -1,0 +1,5 @@
+/* the middle of her sight: faint until something is in it */
+#gaze{position:fixed;left:50%;top:50%;width:32vh;height:32vh;margin:-16vh 0 0 -16vh;border-radius:50%;border:1px solid #f6ecd6;opacity:0;scale:1.12;transition:opacity .35s,scale .5s;pointer-events:none;z-index:4}
+body.climbing #gaze{opacity:.13}body.climbing #gaze.held{opacity:.4;scale:1}
+body.climbing #rift,body.climbing #case{display:none}
+.btn.hold{position:relative;overflow:hidden;touch-action:none}.btn.hold::before{content:"";position:absolute;inset:0;background:#e8c27a;transform-origin:0 50%;transform:scaleX(var(--h,0));opacity:.42}.btn.hold span{position:relative}.btn.hold i{font-style:normal;transition:color .2s,text-shadow .2s}.btn.hold i.out{color:#fff6dc;text-shadow:0 0 12px #ffc96acc}.btn.hold small{position:relative;margin-left:.7em;opacity:.62;font-size:.72em;letter-spacing:.08em;font-style:italic}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Street to the Templu</title>
+<meta name="claude:search" content="A walkable 3D street in the browser. You play a cat and walk from a manor's garden, down a cobbled lane and a dirt road, to the door of an amethyst temple, in either of two worlds, with a tool that tears one world open onto the other. Painted, bright morning light. A third-person exploration game.">
+<meta name="description" content="From Tol Manor to the Templu, in both worlds.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="busy">
+<canvas id="view" aria-label="Sable Street in Ebon Heights"></canvas>
+<div id="fade"></div>
+<div id="talk" aria-live="polite"><b id="who"></b><span id="line"></span></div>
+<div id="hint" role="status"></div>
+<button id="act" hidden></button>
+<button id="rift"><i></i><span>Rift</span></button>
+<div id="card" aria-live="polite"></div>
+<button id="again" class="btn" hidden>Again</button>
+<main id="title">
+  <h1>The Street to the Templu</h1>
+  <p class="keys mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> run <kbd>R</kbd> Rift. Drag to look around.</p>
+  <p class="keys thumb">Left thumb walks. Right thumb looks around.</p>
+  <p id="wait">Growing the hedges…</p>
+  <p class="start" hidden>Which have you read?</p>
+  <div class="row"><button class="btn start" id="go" data-t="Neither book" hidden disabled>…</button><button class="btn start" id="fv" hidden>The Furbidden Voyd</button><button class="btn start" id="dp" hidden>The Divergent Path</button></div>
+  <button class="btn quiet" id="snd" aria-pressed="true">Sound on</button>
+</main>
+<noscript>This needs JavaScript.</noscript>
+<script type="module" src="js/moved.js"></script>
+<script type="module" src="../../js/early.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

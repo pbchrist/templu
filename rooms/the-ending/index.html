@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Long Watch</title>
+<meta name="claude:search" content="A short 3D story game played in the browser, in several late scenes. You keep eight flames lit, follow a small cat in a basin of water, and look around in the dark. Dark purple rooms with gold light and storybook type.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="busy">
+<canvas id="view" aria-label="A dim room in the Templu"></canvas>
+<div id="fade" class="on"></div>
+<div id="talk" aria-live="polite"><b id="who"></b><span id="line"></span></div>
+<div id="hint" role="status"></div>
+<button id="act" hidden></button>
+<ol id="roll" aria-label="The roll the old cats are chanting"></ol>
+<button id="casebook-tab" class="btn quiet" hidden>Casebook</button>
+<aside id="casebook" hidden></aside>
+<section id="book" hidden></section>
+<div id="card" aria-live="polite"></div>
+<main id="title">
+  <h1>The Long Watch</h1>
+  <p id="wait">Lighting the flames…</p>
+  <p id="which" hidden></p>
+  <div class="row" id="starts" hidden>
+    <button class="btn" id="begin">Begin</button>
+    <button class="btn quiet" id="hammer">Play The Cracked Hammer first</button>
+  </div>
+  <p class="keys mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> run. Drag to look around.</p>
+  <p class="keys thumb">Left thumb walks. Right thumb looks around.</p>
+  <p class="small">Start at part <button data-part="watch">1</button> <button data-part="book">2</button> <a href="../ashai/index.html#night">3</a> <button data-part="dark">4</button> <button id="snd" aria-pressed="true">Sound on</button></p>
+</main>
+<div id="other" hidden><iframe title="The Cracked Hammer"></iframe><button class="btn quiet" id="back">Go back</button></div>
+<noscript>This needs JavaScript.</noscript>
+<script type="module" src="js/moved.js"></script>
+<script type="module" src="../../js/early.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
