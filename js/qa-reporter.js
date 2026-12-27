@@ -129,7 +129,7 @@ $("launch").onclick=()=>{currentContext=context();setOpen(true);};
 $("close").onclick=()=>setOpen(false);
 $("capture").onclick=capture;
 $("reset").onclick=()=>{clearImage();currentContext=context();status("Capture, paste or upload a new screenshot.");};
-$("file").onchange=async e=>{const f=e.target.files?.[0];if(f)try{await setScreenshot(f,"uploaded",currentContext||context());}catch(err){status(err.message);}e.target.value="";};
+$("file").onchange=async e=>{const input=e.currentTarget,f=input.files?.[0];input.value="";if(f)try{await setScreenshot(f,"uploaded",currentContext||context());}catch(err){status(err.message);}};
 $("image").onclick=e=>{if(!snapshot)return;const r=e.currentTarget.getBoundingClientRect();point={x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};drawPins();$("note").focus();};
 $("form").onsubmit=async e=>{
   e.preventDefault();if(saving||!snapshot||!point)return;const note=$("note").value.trim();if(!note){status("Describe the problem.");return;}
