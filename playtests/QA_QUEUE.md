@@ -9,9 +9,9 @@ Separates verified technical facts, simulated judgments, and human observations.
 |---|---|---|---|---|---:|---|---|---|---|
 | QA-001 | `confirmed_technical_defect` | Major | high | bookshop (W1) | 1 | pending | open | — | Backroom collision snags around Uncle P'taxx's stool, main table, and far-table aisle |
 | QA-002 | `probable_usability_issue` | Major | medium | market-street (W1) | 1 | pending | open | — | Apple crates hiding prompt fails directly behind the front crate |
-| QA-003 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 1 | not_required | open | — | Holding Space in free-walk outside the bookshop floats Sory'n to windowsill height |
-| QA-004 | `confirmed_technical_defect` | Minor-Cosmetic | high | proving-ground (W1) | 1 | not_required | open | — | Missing space in 'Spaceto go on.' HUD prompt text |
-| QA-005 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 1 | not_required | open | — | Tiny white untextured strip/gap under Market Street brick wall |
+| QA-003 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 2 | not_required | open | — | Holding Space in free-walk outside the bookshop floats Sory'n to windowsill height |
+| QA-004 | `confirmed_technical_defect` | Minor-Cosmetic | high | proving-ground (W1) | 2 | not_required | open | — | Missing space in 'Spaceto go on.' HUD prompt text |
+| QA-005 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 2 | not_required | open | — | Tiny white untextured strip/gap under Market Street brick wall |
 | QA-006 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 1 | not_required | open | — | Sackcloth cat's tail clips through back of robe |
 | QA-007 | `confirmed_technical_defect` | Minor-Cosmetic | high | global | 1 | not_required | open | — | favicon.ico returns HTTP 404 twice on load |
 | QA-052 | `confirmed_technical_defect` | Blocker | high | archives | 1 | pending | open | — | Hard Softlock: Global Rift-Turn Cap + TRY THIS PLACE AGAIN Trap Makes Archives Unfinishable |

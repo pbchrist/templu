@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T20:28:59Z",
+  "updated_at": "2026-12-27T20:35:36Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -236,7 +236,7 @@
       "status": "open",
       "defect_signature": "holding space floats avatar vertically in free-walk",
       "fingerprint": "4fd171497977e441",
-      "repro_count": 1,
+      "repro_count": 2,
       "supporting_evidence": [
         {
           "run_id": "playtest-2026-12-26-room1",
@@ -246,6 +246,18 @@
           "artifact_pointers": [
             "/workspace/playtests/templu-2026-12-26-screens/r1_54_bookshop_enter.png"
           ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        },
+        {
+          "run_id": "phase1b-publisher-demo-batch",
+          "agent": "Playtest Director",
+          "persona": "Phase 1B publisher demo (dedup re-observation)",
+          "door": "Begin",
+          "precise_location": "Outside Uncle P'taxx's bookshop window",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_54_bookshop_enter.png"
+          ],
+          "observed_action": "Held Space key in Market Street free-walk",
           "timestamp": "2026-12-26T00:00:00Z"
         }
       ]
@@ -311,7 +323,7 @@
       "status": "open",
       "defect_signature": "missing space in hud prompt spaceto go on",
       "fingerprint": "185ccd6ec83dd96c",
-      "repro_count": 1,
+      "repro_count": 2,
       "supporting_evidence": [
         {
           "run_id": "playtest-2026-12-26-room1",
@@ -321,6 +333,18 @@
           "artifact_pointers": [
             "/workspace/playtests/templu-2026-12-26-screens/r1_01_proving_ground.png"
           ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        },
+        {
+          "run_id": "phase1b-publisher-demo-batch",
+          "agent": "Playtest Director",
+          "persona": "Phase 1B publisher demo (dedup re-observation)",
+          "door": "Begin",
+          "precise_location": "Bottom HUD keycap prompt",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_01_proving_ground.png"
+          ],
+          "observed_action": "Viewed initial HUD continue prompt",
           "timestamp": "2026-12-26T00:00:00Z"
         }
       ]
@@ -386,7 +410,7 @@
       "status": "open",
       "defect_signature": "white untextured gap under market street brick wall",
       "fingerprint": "a2c11ac1cdbf10b9",
-      "repro_count": 1,
+      "repro_count": 2,
       "supporting_evidence": [
         {
           "run_id": "playtest-2026-12-26-room1",
@@ -396,6 +420,18 @@
           "artifact_pointers": [
             "/workspace/playtests/templu-2026-12-26-screens/r1_46_room2_arrived.png"
           ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        },
+        {
+          "run_id": "phase1b-publisher-demo-batch",
+          "agent": "Playtest Director",
+          "persona": "Phase 1B publisher demo (dedup re-observation)",
+          "door": "Begin",
+          "precise_location": "Base of brick wall on arrival",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_46_room2_arrived.png"
+          ],
+          "observed_action": "Inspected Market Street brick wall seam on arrival",
           "timestamp": "2026-12-26T00:00:00Z"
         }
       ]
