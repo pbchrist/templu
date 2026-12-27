@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T23:18:02Z",
+  "updated_at": "2026-12-27T23:45:17Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -1973,6 +1973,219 @@
           ],
           "observed_action": "Received the ladle from Leba in Templu Grand Hall and turned around the anvil block to locate the pouring spot",
           "timestamp": "2026-12-27T23:12:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Grand Hall hammer-crack water-pouring puzzle gives zero progress or timing feedback",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-w2-hammer-pour-zero-progress-or-timing-feedback",
+      "location": {
+        "room": "hall (W2)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall (W2) smithing alcove hammer crack across from Leba"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed across 8+ pours and multiple ladle fills in live Door 2 screenshots step_2986.png, step_3042.png, step_3045.png, and step_3088.png."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Unlocked hint in step_3042.png reads: 'Fill the ladle, stand over the crack, and pour as Leba's weight comes down.'",
+          "Executed 3x 420ms pours and 5x 750ms pours timed to the purple crack flare across multiple ladle fills; localStorage.now.solved remained ['before','rock','morning','street'] and rooms.hall stayed {begun:true, pike:'mended', learned:true}."
+        ],
+        "simulated_judgments": [
+          "Without a progress meter, crack-healing visual stage, or early/late feedback cue from Leba, a blind player cannot tell whether pours are landing or missing the timing window."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), mend the pike-head in hall and turn the world by the forge block (W2).",
+        "Tell Leba about the water, take the ladle from Chartru'el's basin, and stand over the hammer crack.",
+        "Hold [E] to pour as Leba's weight comes down across multiple ladle fills."
+      ],
+      "fix_direction": "Add clear per-pour hit/miss feedback (crack healing stages, steam/chime cue, or brief Leba cue for early/late) so players can learn the exact timing window without guesswork.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall (W2)",
+        "timestamp": "2026-12-27T23:45:17Z",
+        "observed_action": "Stood over the hammer crack with a full ladle and poured during Leba's purple-crack cycle across 8+ pours.",
+        "expected": "Clear visual or audio feedback per pour showing whether a pour hit Leba's timing window (too early/too late/hit landed) and how many pours remain.",
+        "actual": "Zero progress meter, zero crack-healing stage change, and zero dialogue/audio cue from Leba indicating whether pours counted or missed.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_2986.png",
+          "/workspace/playtests/door2-shots/step_3042.png",
+          "/workspace/playtests/door2-shots/step_3045.png",
+          "/workspace/playtests/door2-shots/step_3088.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-060",
+      "fingerprint": "0c68d0b57794feef",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall (W2) smithing alcove hammer crack across from Leba",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_2986.png",
+            "/workspace/playtests/door2-shots/step_3042.png",
+            "/workspace/playtests/door2-shots/step_3045.png",
+            "/workspace/playtests/door2-shots/step_3088.png"
+          ],
+          "observed_action": "Stood over the hammer crack with a full ladle and poured during Leba's purple-crack cycle across 8+ pours.",
+          "timestamp": "2026-12-27T23:45:17Z"
+        }
+      ]
+    },
+    {
+      "title": "Empty ladle banner says 'Empty. The basin is across the hall.' while [E] Fill the ladle instantly refills in-place",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-w2-empty-ladle-banner-contradicts-inplace-refill",
+      "location": {
+        "room": "hall (W2)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall (W2) hammer block while holding empty ladle"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in step_2996.png (empty ladle + banner + '[E] Fill the ladle' prompt) followed immediately by step_3001.png (refilled ladle in-place)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_2996.png shows top banner 'Empty. The basin is across the hall.' simultaneously with bottom prompt '[E] Fill the ladle'.",
+          "Pressing [E] in-place produced step_3001.png with the ladle immediately refilled with glowing water at the hammer block."
+        ],
+        "simulated_judgments": [
+          "Contradictory UI copy confuses players about whether they must walk across the hall to refill."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "During the Grand Hall (W2) hammer-crack pouring puzzle, hold [E] until the ladle runs empty.",
+        "Observe the top banner and bottom prompt, then press [E]."
+      ],
+      "fix_direction": "Align the top banner copy with the in-place refill behavior, or remove the in-place refill if walking back to the basin is intended.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall (W2)",
+        "timestamp": "2026-12-27T23:45:17Z",
+        "observed_action": "Emptied the ladle at the hammer block and pressed [E] on '[E] Fill the ladle'.",
+        "expected": "Either the player walks back across the hall to refill, or the banner copy matches the convenient in-place refill.",
+        "actual": "Top banner says 'Empty. The basin is across the hall.' while '[E] Fill the ladle' refills the ladle immediately in-place at the hammer block.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_2996.png",
+          "/workspace/playtests/door2-shots/step_3001.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-061",
+      "fingerprint": "576576fa3e090e60",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall (W2) hammer block while holding empty ladle",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_2996.png",
+            "/workspace/playtests/door2-shots/step_3001.png"
+          ],
+          "observed_action": "Emptied the ladle at the hammer block and pressed [E] on '[E] Fill the ladle'.",
+          "timestamp": "2026-12-27T23:45:17Z"
+        }
+      ]
+    },
+    {
+      "title": "Dim low-contrast MAP button blends into bright purple/gold Grand Hall stonework",
+      "finding_class": "probable_usability_issue",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-dim-low-contrast-map-button-over-stonework",
+      "location": {
+        "room": "hall (W2)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall top-left HUD MAP button"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in step_2956.png and step_2986.png comparing top-left MAP button contrast against top-right HINT button."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_2956.png and step_2986.png show top-left MAP button rendered with low contrast over bright gold/purple masonry while top-right HINT has a dark opaque scrim."
+        ],
+        "simulated_judgments": [
+          "Low contrast makes MAP hard to spot on desktop and especially on mobile screens."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "Walk through the Grand Hall (W1/W2) and compare the top-left MAP button with the top-right HINT button."
+      ],
+      "fix_direction": "Give the MAP button the same dark translucent backing and crisp border/text contrast as HINT.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall (W2)",
+        "timestamp": "2026-12-27T23:45:17Z",
+        "observed_action": "Observed top-left MAP button and top-right HINT button while navigating Grand Hall.",
+        "expected": "MAP button has the same legible dark scrim and border contrast as HINT on desktop and mobile.",
+        "actual": "MAP button renders with very low opacity/contrast and nearly vanishes against bright gold pillars and lit purple masonry.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_2956.png",
+          "/workspace/playtests/door2-shots/step_2986.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-062",
+      "fingerprint": "f3ed433be5576702",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall top-left HUD MAP button",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_2956.png",
+            "/workspace/playtests/door2-shots/step_2986.png"
+          ],
+          "observed_action": "Observed top-left MAP button and top-right HINT button while navigating Grand Hall.",
+          "timestamp": "2026-12-27T23:45:17Z"
         }
       ]
     }
