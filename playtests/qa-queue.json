@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T21:48:15Z",
+  "updated_at": "2026-12-27T22:54:14Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -1750,6 +1750,157 @@
           ],
           "observed_action": "Descended the grand staircase in Tol Manor",
           "timestamp": "2026-12-27T21:46:42Z"
+        }
+      ]
+    },
+    {
+      "title": "WebGL context leak causes 60->4.8 FPS collapse and unrecovered permanent black screen in street",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Console/JS",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "webgl-too-many-active-contexts-lost-black-screen-street",
+      "location": {
+        "room": "street",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Sable Street gravel road approaching Templu archway"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in live RTX 3090 WebGL session: 5x 'WARNING: Too many active WebGL contexts. Oldest context will be lost.' + 'THREE.WebGLRenderer: Context Lost.', FPS collapsed from 61-65 FPS (16.7ms) to 4.84 FPS (200.1ms) in street, followed by permanent black 3D canvas (identical sha256 06ccd4f1... across steps 1878, 1881, 1887, 1890) while HUD MAP/HINT remained active."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "street",
+        "door": "fv",
+        "observed_action": "Played continuously from Title -> before -> rock -> manor -> street and walked down Sable Street toward the Templu archway on NVIDIA RTX 3090 hardware WebGL",
+        "expected": "Scene transitions dispose prior Three.js WebGLRenderers cleanly, maintaining ~60 FPS and continuous 3D rendering without losing the active WebGL context",
+        "actual": "Browser logged 'WARNING: Too many active WebGL contexts. Oldest context will be lost.' and 'THREE.WebGLRenderer: Context Lost.' 5 times; street dropped to 4.84 FPS (200ms/frame), then the 3D viewport went permanently black (HUD MAP/HINT still clickable, inputs and closing MAP did not restore rendering) until manually returning to title via MAP -> STOP HERE -> GO ON",
+        "timestamp": "2026-12-27T22:45:00Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_1868.png",
+          "/workspace/playtests/door2-shots/step_1873.png",
+          "/workspace/playtests/door2-shots/step_1878.png",
+          "/workspace/playtests/door2-shots/step_1881.png",
+          "/workspace/playtests/door2-shots/step_1884.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "GPU telemetry confirmed hardware ANGLE (NVIDIA GeForce RTX 3090/PCIe/SSE2, OpenGL ES 3.2).",
+          "Console recorded 5x 'WARNING: Too many active WebGL contexts. Oldest context will be lost.' and 5x 'THREE.WebGLRenderer: Context Lost.' (only the first 2 restored).",
+          "Frame time degraded from 16.7ms (61-65 FPS) to 200.1ms (4.84 FPS) in street, then 3D canvas turned permanently black in step_1878.png and remained byte-identical (sha256 06ccd4f1...) after movement input (step_1881.png) and opening/closing MAP (step_1887.png)."
+        ],
+        "simulated_judgments": [
+          "A real player playing continuously from the beginning will hit sluggish 5 FPS walking and then a total black-screen crash mid-street, with no error message or automatic recovery."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "audiovisual_presentation",
+        "immersion",
+        "ease_of_control"
+      ],
+      "fix_direction": "Reuse a single shared THREE.WebGLRenderer across scene/room transitions or call renderer.dispose() + renderer.forceContextLoss() on old canvases before mounting new scenes; also handle webglcontextlost/webglcontextrestored gracefully.",
+      "reproduction_steps": [
+        "1. Start Door 2 (The Furbidden Voyd) at https://pbchrist.github.io/templu/ in a single continuous browser session.",
+        "2. Play through before (bookshop + tavern), rock (forest portal), manor (dining room + bedroom window), and into street.",
+        "3. Walk down Sable Street past the tabby cat and ginger cat toward the Templu archway.",
+        "4. Observe console 'Too many active WebGL contexts' / 'THREE.WebGLRenderer: Context Lost.', FPS collapse to ~4.8 FPS, and eventual permanent black 3D canvas with only MAP/HINT visible."
+      ],
+      "id": "QA-057",
+      "fingerprint": "c0935ad6642c3f15",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Sable Street gravel road approaching Templu archway",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_1868.png",
+            "/workspace/playtests/door2-shots/step_1873.png",
+            "/workspace/playtests/door2-shots/step_1878.png",
+            "/workspace/playtests/door2-shots/step_1881.png",
+            "/workspace/playtests/door2-shots/step_1884.png"
+          ],
+          "observed_action": "Played continuously from Title -> before -> rock -> manor -> street and walked down Sable Street toward the Templu archway on NVIDIA RTX 3090 hardware WebGL",
+          "timestamp": "2026-12-27T22:45:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Save/Resume (MAP -> STOP HERE -> GO ON) loses mid-street position and re-shows 'Keep low. Get to Hort.'",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "street-save-resume-resets-to-rose-garden-hort-prompt",
+      "location": {
+        "room": "street",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor rose garden / Sable Street resume spawn"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in step_1895.png -> step_1900.png with telemetry confirming seen=['myrrha','ysaris','phalyn','hort','tabby','ginger'] and rooms.street.walk.out=1."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "street",
+        "door": "fv",
+        "observed_action": "Opened MAP -> clicked STOP HERE -> clicked GO ON after already meeting Hort, the tabby cat, and the ginger cat far down Sable Street",
+        "expected": "Resuming via GO ON should restore Sory'n near the saved street progress (or at least outside the estate gate without re-triggering the already-completed Hort objective)",
+        "actual": "GO ON spawned Sory'n back at the start of the Tol Manor rose garden facing Hort with the stale objective banner 'Keep low. Get to Hort.' despite 'hort', 'tabby', and 'ginger' already saved in seen[]",
+        "timestamp": "2026-12-27T22:45:00Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_1884.png",
+          "/workspace/playtests/door2-shots/step_1900.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "localStorage nyandor-game had seen=['myrrha','ysaris','phalyn','hort','tabby','ginger'] and rooms.street.walk.out=1 before and after GO ON.",
+          "step_1900.png shows Sory'n respawned in the Tol Manor rose garden with 'Keep low. Get to Hort.' displayed at top center."
+        ],
+        "simulated_judgments": [
+          "Forces players who pause/resume or recover from a crash to re-walk the entire garden stealth section and street from scratch."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "progress_feedback",
+        "clarity_of_goals"
+      ],
+      "fix_direction": "Persist Sory'n's street checkpoint/position (e.g., past Hort / at street gate / past corner) and gate the 'Keep low. Get to Hort.' banner on whether 'hort' is already in seen[].",
+      "reproduction_steps": [
+        "1. In street, meet Hort, exit the Tol Manor gate, and walk down Sable Street past the tabby and ginger cats.",
+        "2. Open MAP, click STOP HERE, then click GO ON from the title screen.",
+        "3. Observe Sory'n respawned in the Tol Manor rose garden with 'Keep low. Get to Hort.' despite Hort already being met."
+      ],
+      "id": "QA-058",
+      "fingerprint": "fdc8e306150fe8a8",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor rose garden / Sable Street resume spawn",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_1884.png",
+            "/workspace/playtests/door2-shots/step_1900.png"
+          ],
+          "observed_action": "Opened MAP -> clicked STOP HERE -> clicked GO ON after already meeting Hort, the tabby cat, and the ginger cat far down Sable Street",
+          "timestamp": "2026-12-27T22:45:00Z"
         }
       ]
     }

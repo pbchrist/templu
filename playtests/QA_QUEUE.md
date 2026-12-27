@@ -29,6 +29,8 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-054 | `confirmed_technical_defect` | Minor-Cosmetic | high | alley (W1) | 1 | not_required | open | — | Thin white vertical wall geometry seam visible in Alley |
 | QA-055 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor (W1) | 1 | not_required | open | — | Sory'n's bedroom desk front-left clipping block and purple curtain vertical striping |
 | QA-056 | `probable_usability_issue` | Minor | high | manor (W1) | 1 | not_required | open | — | Tol Manor grand staircase wooden banister occludes camera view of Sory'n |
+| QA-057 | `confirmed_technical_defect` | Critical | high | street (W1) | 1 | not_required | open | — | WebGL context leak causes 60->4.8 FPS collapse and unrecovered permanent black screen in street |
+| QA-058 | `confirmed_technical_defect` | Major | high | street (W1) | 1 | not_required | open | — | Save/Resume (MAP -> STOP HERE -> GO ON) loses mid-street position and re-shows 'Keep low. Get to Hort.' |
 
 ## Human QA Queue (`HQA-*`)
 
