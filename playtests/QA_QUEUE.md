@@ -31,6 +31,7 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-056 | `probable_usability_issue` | Minor | high | manor (W1) | 1 | not_required | open | — | Tol Manor grand staircase wooden banister occludes camera view of Sory'n |
 | QA-057 | `confirmed_technical_defect` | Critical | high | street (W1) | 1 | not_required | open | — | WebGL context leak causes 60->4.8 FPS collapse and unrecovered permanent black screen in street |
 | QA-058 | `confirmed_technical_defect` | Major | high | street (W1) | 1 | not_required | open | — | Save/Resume (MAP -> STOP HERE -> GO ON) loses mid-street position and re-shows 'Keep low. Get to Hort.' |
+| QA-059 | `confirmed_technical_defect` | Minor-Cosmetic | high | hall (W1) | 1 | not_required | open | — | Top-center white instruction banner lacks dark scrim over bright gold mural in Templu Grand Hall |
 
 ## Human QA Queue (`HQA-*`)
 

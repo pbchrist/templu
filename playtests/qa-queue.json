@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T22:54:14Z",
+  "updated_at": "2026-12-27T23:18:02Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -1901,6 +1901,78 @@
           ],
           "observed_action": "Opened MAP -> clicked STOP HERE -> clicked GO ON after already meeting Hort, the tabby cat, and the ginger cat far down Sable Street",
           "timestamp": "2026-12-27T22:45:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Top-center white instruction banner lacks dark scrim over bright gold mural in Templu Grand Hall",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-top-banner-white-text-low-contrast-over-gold-mural",
+      "location": {
+        "room": "hall",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall smithing alcove looking toward the gold relief mural and gold cat silhouette"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in live Door 2 screenshots step_2188.png and step_2195.png: white top-center prompt text ('Leba has handed you the ladle. Go round the block and press [E].') sits with no dark backdrop/scrim directly across bright gold wall relief and solid gold cat silhouette, reducing readability."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall",
+        "door": "fv",
+        "observed_action": "Received the ladle from Leba in Templu Grand Hall and turned around the anvil block to locate the pouring spot",
+        "expected": "Instructional banner text renders with a semi-opaque dark backdrop or strong text-shadow/outline so it stays clearly legible against bright gold surfaces and on mobile screens",
+        "actual": "White banner text renders directly over the bright gold relief mural and gold cat silhouette with no scrim, washing out words from several camera angles",
+        "timestamp": "2026-12-27T23:12:00Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_2188.png",
+          "/workspace/playtests/door2-shots/step_2195.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_2188.png and step_2195.png show the top-center white prompt ('Leba has handed you the ladle. Go round the block and press [E].') overlapping the bright gold wall relief and solid-gold cat figure without a dark pill/scrim.",
+          "Observed on 1280x800 desktop viewport during Door 2 (The Furbidden Voyd) live playtest in place='hall'."
+        ],
+        "simulated_judgments": [
+          "On smaller mobile viewports or larger system font sizes, low-contrast white-on-gold prompt text is even harder to read quickly during a timed minigame."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "audiovisual_presentation",
+        "immersion"
+      ],
+      "fix_direction": "Add a subtle semi-transparent dark pill/scrim (e.g., rgba(12, 10, 18, 0.72) with soft padding) behind the top-center instruction banner so white text maintains WCAG AA+ contrast over bright gold geometry.",
+      "reproduction_steps": [
+        "1. Enter Templu Grand Hall (place='hall') on Door 2 (The Furbidden Voyd).",
+        "2. Speak with Leba at the smithing alcove to receive the ladle.",
+        "3. Pan the camera toward the bright gold relief mural / gold cat silhouette while the top-center instruction banner is visible.",
+        "4. Observe the white prompt text washing out against the bright gold background."
+      ],
+      "id": "QA-059",
+      "fingerprint": "3d12f05c6146e426",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall smithing alcove looking toward the gold relief mural and gold cat silhouette",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_2188.png",
+            "/workspace/playtests/door2-shots/step_2195.png"
+          ],
+          "observed_action": "Received the ladle from Leba in Templu Grand Hall and turned around the anvil block to locate the pouring spot",
+          "timestamp": "2026-12-27T23:12:00Z"
         }
       ]
     }
