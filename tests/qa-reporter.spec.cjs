@@ -30,13 +30,13 @@ const server=http.createServer((req,res)=>{
     await ui.getByRole("button",{name:"Report a problem"}).click();
     const png=await page.evaluate(()=>{let c=document.createElement("canvas");c.width=800;c.height=450;let g=c.getContext("2d");g.fillStyle="#005577";g.fillRect(0,0,800,450);return c.toDataURL().split(",")[1];});
     await ui.locator("#file").setInputFiles({name:"scene.png",mimeType:"image/png",buffer:Buffer.from(png,"base64")});
-    const im=ui.locator("#image");await im.waitFor({state:"visible"});const b=await im.boundingBox();
+    const im=ui.locator("#image");await im.waitFor({state:"visible"});await im.scrollIntoViewIfNeeded();const b=await im.boundingBox();
     await page.mouse.click(b.x+b.width*.3,b.y+b.height*.4);
     await ui.locator("#note").fill("Clipping at the doorway");
     await ui.getByRole("button",{name:"Save QA ticket"}).click();
     await ui.getByText("QA-001 saved.",{exact:false}).waitFor();
     assert.equal(await ui.locator(".pin:not(.draft)").count(),1);
-    await page.mouse.click(b.x+b.width*.7,b.y+b.height*.6);
+    await im.scrollIntoViewIfNeeded();const b2=await im.boundingBox();await page.mouse.click(b2.x+b2.width*.7,b2.y+b2.height*.6);
     await ui.locator("#note").fill("Second problem");
     await ui.getByRole("button",{name:"Save QA ticket"}).click();
     await ui.getByText("QA-002 saved.",{exact:false}).waitFor();
