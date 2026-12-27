@@ -31,5 +31,7 @@
 </main>
 <noscript>This needs JavaScript.</noscript>
 <script type="module" src="js/game.js"></script>
+<script type="module">if(new URLSearchParams(location.search).get("qa")==="1") import("./js/qa-reporter.js").catch(console.error);</script>
 </body>
 </html>
+
