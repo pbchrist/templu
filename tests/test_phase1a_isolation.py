@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 import urllib.error
@@ -545,3 +546,57 @@ class TestImportHumanQAStatic(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class PlaywrightOwnerThreadSafetyTest(unittest.TestCase):
+    """Playwright ops submitted from many HTTP-style worker threads run on ONE owner thread."""
+
+    def test_owner_thread_serializes_calls_from_worker_threads(self) -> None:
+        from tools.qa_harness.isolated_daemon import PlaywrightOwnerThread, build_launch_config
+
+        owner = PlaywrightOwnerThread()
+        try:
+            seen: list[int] = []
+            lock = threading.Lock()
+
+            def record() -> int:
+                ident = threading.get_ident()
+                with lock:
+                    seen.append(ident)
+                return ident
+
+            results: list[int] = []
+            workers = [threading.Thread(target=lambda: results.append(owner.call(record))) for _ in range(8)]
+            for w in workers:
+                w.start()
+            for w in workers:
+                w.join(10)
+            self.assertEqual(len(results), 8)
+            self.assertEqual(set(seen), {owner.ident})
+            self.assertNotIn(threading.get_ident(), seen)
+
+            def boom() -> None:
+                raise RuntimeError("propagated")
+
+            with self.assertRaises(RuntimeError):
+                owner.call(boom)
+            # owner thread survives an exception and keeps serving
+            self.assertEqual(owner.call(record), owner.ident)
+        finally:
+            owner.stop()
+
+        old = os.environ.get("TEMPLU_GPU")
+        try:
+            os.environ["TEMPLU_GPU"] = "1"
+            args = build_launch_config()["args"]
+            for flag in ("--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan",
+                         "--disable-vulkan-surface", "--enable-gpu-rasterization"):
+                self.assertIn(flag, args)
+            self.assertEqual(build_launch_config()["env"].get("DRI_PRIME"), "1")
+            os.environ["TEMPLU_GPU"] = "0"
+            self.assertIn("--use-angle=gl-egl", build_launch_config()["args"])
+        finally:
+            if old is None:
+                os.environ.pop("TEMPLU_GPU", None)
+            else:
+                os.environ["TEMPLU_GPU"] = old

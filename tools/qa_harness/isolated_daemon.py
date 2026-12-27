@@ -12,6 +12,10 @@ Supports --mode playwright (live browser) and --mode mock (in-process testing).
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
+import queue
+import subprocess
+import sys
 import base64
 import hashlib
 import hmac
@@ -110,6 +114,136 @@ def compute_frame_stats(samples_ms: list[float], long_tasks: int = 0) -> dict[st
     }
 
 
+class PlaywrightOwnerThread:
+    """Runs every Playwright sync-API call on ONE dedicated thread.
+
+    Playwright's sync API is bound (via greenlets) to the thread that created it.
+    ThreadingHTTPServer handles each request on a worker thread, so HTTP handlers
+    must never touch Playwright directly. They submit callables here through a
+    queue.Queue and block on a concurrent.futures.Future for the result.
+    """
+
+    _STOP = object()
+
+    def __init__(self, name: str = "playwright-owner") -> None:
+        self._queue: queue.Queue = queue.Queue()
+        self._thread = threading.Thread(target=self._loop, name=name, daemon=True)
+        self.thread_ident: int | None = None
+        self._started = threading.Event()
+        self._thread.start()
+        self._started.wait(5)
+
+    @property
+    def ident(self) -> int | None:
+        return self._thread.ident
+
+    def _loop(self) -> None:
+        self.thread_ident = threading.get_ident()
+        self._started.set()
+        while True:
+            item = self._queue.get()
+            if item is self._STOP:
+                break
+            fn, fut = item
+            if not fut.set_running_or_notify_cancel():
+                continue
+            try:
+                fut.set_result(fn())
+            except BaseException as exc:  # propagate to caller thread
+                fut.set_exception(exc)
+
+    def on_owner_thread(self) -> bool:
+        return threading.get_ident() == self._thread.ident
+
+    def submit(self, fn) -> concurrent.futures.Future:
+        fut: concurrent.futures.Future = concurrent.futures.Future()
+        self._queue.put((fn, fut))
+        return fut
+
+    def call(self, fn, timeout: float | None = None):
+        if self.on_owner_thread():
+            return fn()
+        return self.submit(fn).result(timeout=timeout)
+
+    def stop(self, timeout: float = 10.0) -> None:
+        if not self._thread.is_alive():
+            return
+        self._queue.put(self._STOP)
+        if not self.on_owner_thread():
+            self._thread.join(timeout)
+
+
+def _gpu1_present() -> bool:
+    """Best-effort detection of a second GPU (index 1) on this Linux host."""
+    if not sys.platform.startswith("linux"):
+        return False
+    if Path("/dev/dri/card1").exists() or Path("/dev/dri/renderD129").exists():
+        return True
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "-L"], capture_output=True, text=True, timeout=5
+        ).stdout
+        return sum(1 for ln in out.splitlines() if ln.strip().startswith("GPU ")) >= 2
+    except Exception:
+        return False
+
+
+def use_spare_gpu() -> bool:
+    """TEMPLU_GPU=1 forces the spare GPU 1 (RTX 4060 Ti); TEMPLU_GPU=0 disables it.
+
+    Unset: default to GPU 1 on Linux hosts that have a second GPU.
+    """
+    flag = os.environ.get("TEMPLU_GPU", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return True
+    if flag in ("0", "false", "no", "off"):
+        return False
+    return _gpu1_present()
+
+
+def build_launch_config(
+    chrome_path: str | None = None, gpu_vendor_json: str | None = None
+) -> dict[str, Any]:
+    """Build Chromium launch kwargs + env for the selected GPU."""
+    env = dict(os.environ)
+    env.pop("DISPLAY", None)
+    if gpu_vendor_json:
+        env["__EGL_VENDOR_LIBRARY_FILENAMES"] = gpu_vendor_json
+    spare = use_spare_gpu()
+    if spare:
+        env["DRI_PRIME"] = "1"
+        nvidia_icd = Path("/usr/share/vulkan/icd.d/nvidia_icd.json")
+        if "VK_ICD_FILENAMES" not in env and nvidia_icd.exists():
+            env["VK_ICD_FILENAMES"] = str(nvidia_icd)
+        gpu_args = [
+            "--use-gl=angle",
+            "--use-angle=vulkan",
+            "--enable-features=Vulkan",
+            "--disable-vulkan-surface",
+            "--enable-gpu-rasterization",
+        ]
+    else:
+        gpu_args = [
+            "--use-gl=angle",
+            "--use-angle=gl-egl",
+            "--enable-gpu-rasterization",
+        ]
+    launch_kwargs: dict[str, Any] = {
+        "headless": False,
+        "args": [
+            "--headless=new",
+            "--ignore-gpu-blocklist",
+            *gpu_args,
+            "--disable-gpu-vsync",
+            "--no-sandbox",
+        ],
+        "env": env,
+    }
+    if chrome_path:
+        launch_kwargs["executable_path"] = chrome_path
+    return launch_kwargs
+
+
 class MockBrowserBackend:
     """Deterministic in-process browser double for unit/adversarial tests."""
 
@@ -206,29 +340,13 @@ class PlaywrightBrowserBackend:
     """Single-instance Playwright Chromium backend for live runs."""
 
     def __init__(self, chrome_path: str | None = None, gpu_vendor_json: str | None = None) -> None:
-        from playwright.sync_api import sync_playwright
-
-        self.pw = sync_playwright().start()
-        env = dict(os.environ)
-        env.pop("DISPLAY", None)
-        if gpu_vendor_json:
-            env["__EGL_VENDOR_LIBRARY_FILENAMES"] = gpu_vendor_json
-        launch_kwargs: dict[str, Any] = {
-            "headless": False,
-            "args": [
-                "--headless=new",
-                "--ignore-gpu-blocklist",
-                "--use-gl=angle",
-                "--use-angle=gl-egl",
-                "--enable-gpu-rasterization",
-                "--disable-gpu-vsync",
-                "--no-sandbox",
-            ],
-            "env": env,
-        }
-        if chrome_path:
-            launch_kwargs["executable_path"] = chrome_path
-        self.browser = self.pw.chromium.launch(**launch_kwargs)
+        # Playwright is created and used ONLY on the dedicated owner thread.
+        self._owner = PlaywrightOwnerThread()
+        self.pw = None
+        self.browser = None
+        self.spare_gpu = use_spare_gpu()
+        self._launch_kwargs = build_launch_config(chrome_path, gpu_vendor_json)
+        self._owner.call(self._start_on_owner)
         self.ctx = None
         self.page = None
         self.viewport = (1280, 800)
@@ -236,8 +354,38 @@ class PlaywrightBrowserBackend:
         self.page_errors: list[dict[str, Any]] = []
         self.http_errors: list[dict[str, Any]] = []
         self.request_failed: list[dict[str, Any]] = []
+        self.call_thread_idents: set[int] = set()
+        self._closed = False
 
-    def reset_context(
+    def _start_on_owner(self) -> None:
+        from playwright.sync_api import sync_playwright
+
+        self.pw = sync_playwright().start()
+        self.browser = self.pw.chromium.launch(**self._launch_kwargs)
+
+    def _dispatch(self, fn):
+        """Run fn on the Playwright owner thread and return its result."""
+        def wrapped():
+            self.call_thread_idents.add(threading.get_ident())
+            return fn()
+        return self._owner.call(wrapped)
+
+    def reset_context(self, *args: Any, **kwargs: Any) -> None:
+        return self._dispatch(lambda: self._impl_reset_context(*args, **kwargs))
+
+    def goto(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return self._dispatch(lambda: self._impl_goto(*args, **kwargs))
+
+    def screenshot(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return self._dispatch(lambda: self._impl_screenshot(*args, **kwargs))
+
+    def perform_input(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return self._dispatch(lambda: self._impl_perform_input(*args, **kwargs))
+
+    def collect_telemetry(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        return self._dispatch(lambda: self._impl_collect_telemetry(*args, **kwargs))
+
+    def _impl_reset_context(
         self,
         width: int = 1280,
         height: int = 800,
@@ -320,14 +468,14 @@ class PlaywrightBrowserBackend:
         )
         return compute_frame_stats(res.get("samples", []), long_tasks=res.get("longTasks", 0))
 
-    def goto(self, url: str, wait: str = "networkidle", sleep_s: float = 0.5) -> dict[str, Any]:
+    def _impl_goto(self, url: str, wait: str = "networkidle", sleep_s: float = 0.5) -> dict[str, Any]:
         t0 = time.perf_counter()
         self.page.goto(url, wait_until=wait, timeout=30000)
         if sleep_s > 0:
             time.sleep(sleep_s)
         return {"load_ms": round((time.perf_counter() - t0) * 1000.0, 3)}
 
-    def screenshot(self, path: Path) -> dict[str, Any]:
+    def _impl_screenshot(self, path: Path) -> dict[str, Any]:
         t0 = time.perf_counter()
         self.page.screenshot(path=str(path))
         render_ms = round((time.perf_counter() - t0) * 1000.0, 3)
@@ -342,7 +490,7 @@ class PlaywrightBrowserBackend:
             "frame_times_ms": frame_stats,
         }
 
-    def perform_input(self, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+    def _impl_perform_input(self, action: str, payload: dict[str, Any]) -> dict[str, Any]:
         t0 = time.perf_counter()
         if action == "key_down":
             self.page.keyboard.down(str(payload["key"]))
@@ -405,14 +553,30 @@ class PlaywrightBrowserBackend:
             "frame_times_ms": frame_stats,
         }
 
-    def collect_telemetry(self) -> dict[str, Any]:
+    def _impl_collect_telemetry(self) -> dict[str, Any]:
         if not self.page:
             return {"error": "no active session"}
         storage = self.page.evaluate(
             "() => ({ ls: {...localStorage}, ss: {...sessionStorage}, iframes: document.querySelectorAll('iframe').length })"
         )
         frame_stats = self._measure_frames(count=10)
+        try:
+            gpu_renderer = self.page.evaluate(
+                """() => {
+                    try {
+                        const c = document.createElement('canvas');
+                        const gl = c.getContext('webgl2') || c.getContext('webgl');
+                        if (!gl) return null;
+                        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+                        return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+                    } catch (e) { return 'error: ' + e; }
+                }"""
+            )
+        except Exception as exc:
+            gpu_renderer = f"error: {exc}"
         return {
+            "gpu_renderer": gpu_renderer,
+            "spare_gpu_dri_prime": bool(self.spare_gpu),
             "url": self.page.url,
             "title": self.page.title(),
             "console": list(self.console_events[-100:]),
@@ -425,20 +589,35 @@ class PlaywrightBrowserBackend:
             "iframe_count": int(storage.get("iframes", 0)),
         }
 
-    def close(self) -> None:
+    def _impl_close(self) -> None:
         if self.ctx:
             try:
                 self.ctx.close()
             except Exception:
                 pass
+            self.ctx = None
+            self.page = None
         try:
-            self.browser.close()
+            if self.browser:
+                self.browser.close()
         except Exception:
             pass
         try:
-            self.pw.stop()
+            if self.pw:
+                self.pw.stop()
         except Exception:
             pass
+        self.browser = None
+        self.pw = None
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            self._dispatch(self._impl_close)
+        finally:
+            self._owner.stop()
 
 
 class IsolatedPlaytestController:
@@ -785,10 +964,17 @@ def _make_handler(controller: IsolatedPlaytestController, surface: str):
                 self._send(403, {"error": "Forbidden route"})
                 return
 
-            if surface == "player":
-                code, out = controller.player_do(op, body)
-            else:
-                code, out = controller.observer_do(op, body)
+            try:
+                if surface == "player":
+                    code, out = controller.player_do(op, body)
+                else:
+                    code, out = controller.observer_do(op, body)
+            except Exception as exc:
+                code = 500
+                # Player surface never receives internal error details.
+                out = {"error": "internal error"} if surface == "player" else {
+                    "error": f"{type(exc).__name__}: {exc}"
+                }
             self._send(code, out)
 
         def log_message(self, fmt: str, *args: Any) -> None:
@@ -852,6 +1038,20 @@ def main() -> None:
     )
     ctrl = IsolatedPlaytestController(backend=backend, runs_dir=args.runs_dir)
     daemon = DualSurfaceDaemon(ctrl, player_port=args.player_port, observer_port=args.observer_port)
+    stopped = threading.Event()
+    _orig_stop = daemon.stop
+
+    def _stop_and_signal() -> None:
+        try:
+            _orig_stop()
+        finally:
+            try:
+                backend.close()
+            except Exception:
+                pass
+            stopped.set()
+
+    ctrl._shutdown_callback = _stop_and_signal
     daemon.start()
     print(
         json.dumps(
@@ -866,11 +1066,10 @@ def main() -> None:
         flush=True,
     )
     try:
-        while True:
-            time.sleep(1.0)
+        while not stopped.wait(1.0):
+            pass
     except KeyboardInterrupt:
-        daemon.stop()
-        backend.close()
+        _stop_and_signal()
 
 
 if __name__ == "__main__":
