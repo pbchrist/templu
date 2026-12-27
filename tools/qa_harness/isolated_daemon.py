@@ -1,0 +1,877 @@
+#!/usr/bin/env python3
+"""Phase 1A Hard Player/Observer Capability-Isolated Controller for Templu.
+
+Two separate local HTTP servers with distinct per-run bearer tokens and
+file-permissioned output directories:
+  - Player surface (default 127.0.0.1:19881): pixels + human-equivalent inputs ONLY.
+  - Observer surface (default 127.0.0.1:19882): lifecycle + read-only telemetry ONLY.
+
+Never binds to legacy port 19876 (active playtest daemon).
+Supports --mode playwright (live browser) and --mode mock (in-process testing).
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import struct
+import threading
+import time
+import zlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+LEGACY_BLOCKED_PORT = 19876
+DEFAULT_PLAYER_PORT = 19881
+DEFAULT_OBSERVER_PORT = 19882
+
+ALLOWED_LORE_BACKGROUNDS = ("Begin", "Book One", "Both")
+ALLOWED_PLAYER_OPS = frozenset({"health", "screenshot", "input"})
+ALLOWED_PLAYER_INPUT_ACTIONS = frozenset({
+    "key_down",
+    "key_up",
+    "press",
+    "mouse_move",
+    "mouse_down",
+    "mouse_up",
+    "click_xy",
+    "drag",
+    "hold_drag",
+    "wheel",
+    "touch_tap",
+    "touch_drag",
+    "wait_ms",
+})
+ALLOWED_OBSERVER_OPS = frozenset({
+    "health",
+    "new_session",
+    "goto",
+    "telemetry",
+    "trace_log",
+    "shutdown",
+})
+SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]{1,120}\.png$")
+
+
+def _make_png_bytes(width: int = 32, height: int = 24, rgb: tuple[int, int, int] = (28, 36, 48)) -> bytes:
+    """Create a valid minimal RGB PNG using Python stdlib only."""
+    r, g, b = rgb
+    row = b"\x00" + bytes([r, g, b]) * width
+    raw = row * height
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", crc)
+
+    ihdr = struct.pack("!IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(raw, level=6))
+        + chunk(b"IEND", b"")
+    )
+
+
+def compute_frame_stats(samples_ms: list[float], long_tasks: int = 0) -> dict[str, Any]:
+    """Compute frame-time percentiles in ms and derived FPS (never FPS percentiles)."""
+    if not samples_ms:
+        return {
+            "samples_count": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0,
+            "missed_frames": 0,
+            "derived_fps": 0.0,
+            "long_tasks": long_tasks,
+        }
+    ordered = sorted(float(x) for x in samples_ms)
+    n = len(ordered)
+
+    def pct(p: float) -> float:
+        idx = min(n - 1, max(0, int(round((p / 100.0) * (n - 1)))))
+        return round(ordered[idx], 3)
+
+    mean_ms = sum(ordered) / n
+    missed = sum(1 for x in ordered if x > 20.0)
+    return {
+        "samples_count": n,
+        "p50_ms": pct(50),
+        "p95_ms": pct(95),
+        "p99_ms": pct(99),
+        "missed_frames": missed,
+        "derived_fps": round(1000.0 / mean_ms, 2) if mean_ms > 0 else 0.0,
+        "long_tasks": int(long_tasks),
+    }
+
+
+class MockBrowserBackend:
+    """Deterministic in-process browser double for unit/adversarial tests."""
+
+    def __init__(self) -> None:
+        self.url = "about:blank"
+        self.title = ""
+        self.viewport = (1280, 800)
+        self.local_storage: dict[str, str] = {}
+        self.session_storage: dict[str, str] = {}
+        self.console_events: list[dict[str, Any]] = []
+        self.page_errors: list[dict[str, Any]] = []
+        self.http_errors: list[dict[str, Any]] = []
+        self.request_failed: list[dict[str, Any]] = []
+        self.iframe_count = 1
+        self.input_history: list[dict[str, Any]] = []
+        self._base_frame_samples = [16.4, 16.6, 16.7, 16.8, 16.5, 16.9, 16.6, 16.7, 17.1, 16.6]
+
+    def reset_context(
+        self,
+        width: int = 1280,
+        height: int = 800,
+        device_scale_factor: float = 1.0,
+        is_mobile: bool = False,
+        has_touch: bool = False,
+        extra_css: str | None = None,
+    ) -> None:
+        self.url = "about:blank"
+        self.title = ""
+        self.viewport = (int(width), int(height))
+        self.local_storage = {}
+        self.session_storage = {}
+        self.console_events = []
+        self.page_errors = []
+        self.http_errors = []
+        self.request_failed = []
+        self.iframe_count = 1
+        self.input_history = []
+
+    def goto(self, url: str, wait: str = "networkidle", sleep_s: float = 0.0) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        self.url = url
+        self.title = "Aard Voreath Templu"
+        self.local_storage["nyandor-game"] = json.dumps({"now": {"place": "courtyard", "w": 1}})
+        if sleep_s > 0:
+            time.sleep(min(sleep_s, 0.05))
+        return {"load_ms": round((time.perf_counter() - t0) * 1000.0, 3)}
+
+    def screenshot(self, path: Path) -> dict[str, Any]:
+        w, h = self.viewport
+        data = _make_png_bytes(width=min(w, 64), height=min(h, 40))
+        path.write_bytes(data)
+        return {
+            "width": w,
+            "height": h,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "bytes": data,
+            "game_render_ms": 16.67,
+            "frame_times_ms": compute_frame_stats(self._base_frame_samples, long_tasks=0),
+        }
+
+    def perform_input(self, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        self.input_history.append({"action": action, "payload": payload})
+        if action == "wait_ms":
+            ms = min(max(int(payload.get("ms", 0)), 0), 250)
+            if ms > 0:
+                time.sleep(ms / 1000.0)
+        dispatch_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+        return {
+            "input_dispatch_ms": dispatch_ms,
+            "game_render_ms": 16.67,
+            "frame_times_ms": compute_frame_stats(self._base_frame_samples, long_tasks=0),
+        }
+
+    def collect_telemetry(self) -> dict[str, Any]:
+        return {
+            "url": self.url,
+            "title": self.title,
+            "console": list(self.console_events),
+            "pageerror": list(self.page_errors),
+            "http_error": list(self.http_errors),
+            "requestfailed": list(self.request_failed),
+            "localStorage": dict(self.local_storage),
+            "sessionStorage": dict(self.session_storage),
+            "frame_times_ms": compute_frame_stats(self._base_frame_samples, long_tasks=0),
+            "iframe_count": self.iframe_count,
+        }
+
+    def close(self) -> None:
+        pass
+
+
+class PlaywrightBrowserBackend:
+    """Single-instance Playwright Chromium backend for live runs."""
+
+    def __init__(self, chrome_path: str | None = None, gpu_vendor_json: str | None = None) -> None:
+        from playwright.sync_api import sync_playwright
+
+        self.pw = sync_playwright().start()
+        env = dict(os.environ)
+        env.pop("DISPLAY", None)
+        if gpu_vendor_json:
+            env["__EGL_VENDOR_LIBRARY_FILENAMES"] = gpu_vendor_json
+        launch_kwargs: dict[str, Any] = {
+            "headless": False,
+            "args": [
+                "--headless=new",
+                "--ignore-gpu-blocklist",
+                "--use-gl=angle",
+                "--use-angle=gl-egl",
+                "--enable-gpu-rasterization",
+                "--disable-gpu-vsync",
+                "--no-sandbox",
+            ],
+            "env": env,
+        }
+        if chrome_path:
+            launch_kwargs["executable_path"] = chrome_path
+        self.browser = self.pw.chromium.launch(**launch_kwargs)
+        self.ctx = None
+        self.page = None
+        self.viewport = (1280, 800)
+        self.console_events: list[dict[str, Any]] = []
+        self.page_errors: list[dict[str, Any]] = []
+        self.http_errors: list[dict[str, Any]] = []
+        self.request_failed: list[dict[str, Any]] = []
+
+    def reset_context(
+        self,
+        width: int = 1280,
+        height: int = 800,
+        device_scale_factor: float = 1.0,
+        is_mobile: bool = False,
+        has_touch: bool = False,
+        extra_css: str | None = None,
+    ) -> None:
+        if self.ctx:
+            try:
+                self.ctx.close()
+            except Exception:
+                pass
+        self.viewport = (int(width), int(height))
+        self.console_events = []
+        self.page_errors = []
+        self.http_errors = []
+        self.request_failed = []
+        self.ctx = self.browser.new_context(
+            viewport={"width": int(width), "height": int(height)},
+            device_scale_factor=device_scale_factor,
+            is_mobile=is_mobile,
+            has_touch=has_touch,
+        )
+        self.page = self.ctx.new_page()
+        self.page.on(
+            "console",
+            lambda m: self.console_events.append(
+                {"ts": time.time(), "type": m.type, "text": m.text}
+            ),
+        )
+        self.page.on(
+            "pageerror",
+            lambda e: self.page_errors.append({"ts": time.time(), "text": str(e)}),
+        )
+        self.page.on(
+            "requestfailed",
+            lambda r: self.request_failed.append(
+                {"ts": time.time(), "method": r.method, "url": r.url, "failure": str(r.failure)}
+            ),
+        )
+        self.page.on(
+            "response",
+            lambda r: self.http_errors.append(
+                {"ts": time.time(), "status": r.status, "url": r.url}
+            )
+            if r.status >= 400
+            else None,
+        )
+        if extra_css:
+            self.page.add_init_script(
+                f"window.addEventListener('DOMContentLoaded', () => {{"
+                f"const s = document.createElement('style');"
+                f"s.textContent = {json.dumps(extra_css)};"
+                f"document.head.appendChild(s);"
+                f"}});"
+            )
+
+    def _measure_frames(self, count: int = 8) -> dict[str, Any]:
+        if not self.page:
+            return compute_frame_stats([])
+        res = self.page.evaluate(
+            """(count) => new Promise(resolve => {
+                const samples = [];
+                let last = performance.now();
+                let longTasks = 0;
+                function tick(now) {
+                    const dt = now - last;
+                    last = now;
+                    if (samples.length > 0 || dt > 0) {
+                        samples.push(dt);
+                        if (dt > 50) longTasks++;
+                    }
+                    if (samples.length >= count) resolve({ samples, longTasks });
+                    else requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            })""",
+            count,
+        )
+        return compute_frame_stats(res.get("samples", []), long_tasks=res.get("longTasks", 0))
+
+    def goto(self, url: str, wait: str = "networkidle", sleep_s: float = 0.5) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        self.page.goto(url, wait_until=wait, timeout=30000)
+        if sleep_s > 0:
+            time.sleep(sleep_s)
+        return {"load_ms": round((time.perf_counter() - t0) * 1000.0, 3)}
+
+    def screenshot(self, path: Path) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        self.page.screenshot(path=str(path))
+        render_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+        raw = path.read_bytes()
+        frame_stats = self._measure_frames(count=6)
+        return {
+            "width": self.viewport[0],
+            "height": self.viewport[1],
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": raw,
+            "game_render_ms": frame_stats["p50_ms"] or render_ms,
+            "frame_times_ms": frame_stats,
+        }
+
+    def perform_input(self, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        if action == "key_down":
+            self.page.keyboard.down(str(payload["key"]))
+        elif action == "key_up":
+            self.page.keyboard.up(str(payload["key"]))
+        elif action == "press":
+            key = str(payload["key"])
+            hold_ms = int(payload.get("hold_ms", 0))
+            if hold_ms > 0:
+                self.page.keyboard.down(key)
+                time.sleep(hold_ms / 1000.0)
+                self.page.keyboard.up(key)
+            else:
+                self.page.keyboard.press(key)
+        elif action == "mouse_move":
+            self.page.mouse.move(float(payload["x"]), float(payload["y"]))
+        elif action == "mouse_down":
+            self.page.mouse.down(button=str(payload.get("button", "left")))
+        elif action == "mouse_up":
+            self.page.mouse.up(button=str(payload.get("button", "left")))
+        elif action == "click_xy":
+            self.page.mouse.click(float(payload["x"]), float(payload["y"]))
+        elif action == "drag":
+            self.page.mouse.move(float(payload["x1"]), float(payload["y1"]))
+            self.page.mouse.down()
+            self.page.mouse.move(
+                float(payload["x2"]), float(payload["y2"]), steps=int(payload.get("steps", 15))
+            )
+            self.page.mouse.up()
+        elif action == "hold_drag":
+            key = str(payload["key"])
+            self.page.keyboard.down(key)
+            time.sleep(int(payload.get("pre_ms", 300)) / 1000.0)
+            self.page.mouse.move(float(payload["x1"]), float(payload["y1"]))
+            self.page.mouse.down()
+            self.page.mouse.move(
+                float(payload["x2"]), float(payload["y2"]), steps=int(payload.get("steps", 20))
+            )
+            time.sleep(int(payload.get("hold_end_ms", 200)) / 1000.0)
+            self.page.mouse.up()
+            self.page.keyboard.up(key)
+        elif action == "wheel":
+            self.page.mouse.wheel(float(payload.get("delta_x", 0)), float(payload.get("delta_y", 0)))
+        elif action == "touch_tap":
+            self.page.touchscreen.tap(float(payload["x"]), float(payload["y"]))
+        elif action == "touch_drag":
+            self.page.mouse.move(float(payload["x1"]), float(payload["y1"]))
+            self.page.mouse.down()
+            self.page.mouse.move(
+                float(payload["x2"]), float(payload["y2"]), steps=int(payload.get("steps", 12))
+            )
+            self.page.mouse.up()
+        elif action == "wait_ms":
+            time.sleep(max(0, int(payload.get("ms", 0))) / 1000.0)
+        dispatch_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+        frame_stats = self._measure_frames(count=6)
+        return {
+            "input_dispatch_ms": dispatch_ms,
+            "game_render_ms": frame_stats["p50_ms"],
+            "frame_times_ms": frame_stats,
+        }
+
+    def collect_telemetry(self) -> dict[str, Any]:
+        if not self.page:
+            return {"error": "no active session"}
+        storage = self.page.evaluate(
+            "() => ({ ls: {...localStorage}, ss: {...sessionStorage}, iframes: document.querySelectorAll('iframe').length })"
+        )
+        frame_stats = self._measure_frames(count=10)
+        return {
+            "url": self.page.url,
+            "title": self.page.title(),
+            "console": list(self.console_events[-100:]),
+            "pageerror": list(self.page_errors[-50:]),
+            "http_error": list(self.http_errors[-50:]),
+            "requestfailed": list(self.request_failed[-50:]),
+            "localStorage": storage.get("ls", {}),
+            "sessionStorage": storage.get("ss", {}),
+            "frame_times_ms": frame_stats,
+            "iframe_count": int(storage.get("iframes", 0)),
+        }
+
+    def close(self) -> None:
+        if self.ctx:
+            try:
+                self.ctx.close()
+            except Exception:
+                pass
+        try:
+            self.browser.close()
+        except Exception:
+            pass
+        try:
+            self.pw.stop()
+        except Exception:
+            pass
+
+
+class IsolatedPlaytestController:
+    """Core state machine enforcing Player vs Observer capability isolation."""
+
+    def __init__(
+        self,
+        backend: MockBrowserBackend | PlaywrightBrowserBackend,
+        runs_dir: Path,
+        player_token: str | None = None,
+        observer_token: str | None = None,
+    ) -> None:
+        self.backend = backend
+        self.runs_dir = Path(runs_dir)
+        self.runs_dir.mkdir(parents=True, exist_ok=True)
+        self.player_token = player_token or os.environ.get("TEMPLU_PLAYER_TOKEN") or secrets.token_urlsafe(32)
+        self.observer_token = observer_token or os.environ.get("TEMPLU_OBSERVER_TOKEN") or secrets.token_urlsafe(32)
+        if hmac.compare_digest(self.player_token, self.observer_token):
+            raise ValueError("Player and Observer tokens must be distinct")
+
+        self._lock = threading.Lock()
+        self.run_id: str | None = None
+        self.lore_background: str = "Begin"
+        self.session_started_at: float = 0.0
+        self.last_player_response_at: float = 0.0
+        self.step_count: int = 0
+        self.player_dir: Path | None = None
+        self.observer_dir: Path | None = None
+        self._last_local_storage: dict[str, str] = {}
+        self.trace_entries: list[dict[str, Any]] = []
+        self.security_audit: list[dict[str, Any]] = []
+        self.archived_runs: list[str] = []
+        self._shutdown_callback = None
+
+    def _audit_deny(self, surface: str, path: str, reason: str, op: str | None = None) -> None:
+        entry = {
+            "ts": time.time(),
+            "run_id": self.run_id,
+            "surface": surface,
+            "path": path,
+            "op": op,
+            "reason": reason,
+        }
+        self.security_audit.append(entry)
+        if self.observer_dir:
+            audit_file = self.observer_dir / "security_audit.jsonl"
+            with audit_file.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(entry) + "\n")
+
+    def _append_trace(self, entry: dict[str, Any]) -> None:
+        self.trace_entries.append(entry)
+        if self.observer_dir:
+            trace_file = self.observer_dir / "trace.jsonl"
+            with trace_file.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(entry) + "\n")
+
+    # ---- Observer operations (privileged telemetry + lifecycle, NO input) ----
+    def observer_do(self, op: str, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        with self._lock:
+            if op not in ALLOWED_OBSERVER_OPS:
+                self._audit_deny("observer", f"/observer/{op}", "disallowed_observer_op", op=op)
+                return 403, {"error": f"Observer operation '{op}' is forbidden"}
+
+            if op == "health":
+                return 200, {
+                    "ok": True,
+                    "role": "observer",
+                    "run_id": self.run_id,
+                    "lore_background": self.lore_background if self.run_id else None,
+                    "session_active": self.run_id is not None,
+                    "archived_runs": list(self.archived_runs),
+                }
+
+            if op == "new_session":
+                lore = str(payload.get("lore_background", "Begin"))
+                if lore not in ALLOWED_LORE_BACKGROUNDS:
+                    return 400, {
+                        "error": f"lore_background must be one of {ALLOWED_LORE_BACKGROUNDS}"
+                    }
+                if self.run_id:
+                    self.archived_runs.append(self.run_id)
+                tag = re.sub(r"[^A-Za-z0-9_-]", "_", str(payload.get("run_tag", "run")))[:40]
+                self.run_id = f"{tag}-{int(time.time())}-{secrets.token_hex(4)}"
+                self.lore_background = lore
+                self.session_started_at = time.perf_counter()
+                self.last_player_response_at = self.session_started_at
+                self.step_count = 0
+                self._last_local_storage = {}
+                self.trace_entries = []
+
+                run_root = self.runs_dir / self.run_id
+                self.player_dir = run_root / "player"
+                self.observer_dir = run_root / "observer"
+                self.player_dir.mkdir(parents=True, exist_ok=True)
+                self.observer_dir.mkdir(parents=True, exist_ok=True)
+                os.chmod(self.player_dir, 0o700)
+                os.chmod(self.observer_dir, 0o700)
+
+                self.backend.reset_context(
+                    width=int(payload.get("width", 1280)),
+                    height=int(payload.get("height", 800)),
+                    device_scale_factor=float(payload.get("device_scale_factor", 1.0)),
+                    is_mobile=bool(payload.get("is_mobile", False)),
+                    has_touch=bool(payload.get("has_touch", False)),
+                    extra_css=payload.get("extra_css"),
+                )
+                meta = {
+                    "run_id": self.run_id,
+                    "lore_background": self.lore_background,
+                    "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "viewport": [int(payload.get("width", 1280)), int(payload.get("height", 800))],
+                }
+                (self.observer_dir / "session_meta.json").write_text(
+                    json.dumps(meta, indent=2) + "\n", encoding="utf-8"
+                )
+                self._append_trace({"event": "new_session", **meta})
+                return 200, {
+                    "ok": True,
+                    "run_id": self.run_id,
+                    "lore_background": self.lore_background,
+                    "player_dir": str(self.player_dir),
+                    "observer_dir": str(self.observer_dir),
+                }
+
+            if op == "goto":
+                if not self.run_id:
+                    return 400, {"error": "No active session; call new_session first"}
+                url = str(payload.get("url", ""))
+                if not url:
+                    return 400, {"error": "url is required"}
+                res = self.backend.goto(
+                    url,
+                    wait=str(payload.get("wait", "networkidle")),
+                    sleep_s=float(payload.get("sleep", 0.0)),
+                )
+                self.last_player_response_at = time.perf_counter()
+                self._append_trace({"event": "goto", "url": url, "load_ms": res["load_ms"]})
+                return 200, {"ok": True, "url": url, "load_ms": res["load_ms"]}
+
+            if op == "telemetry":
+                if not self.run_id:
+                    return 400, {"error": "No active session"}
+                tel = self.backend.collect_telemetry()
+                cur_ls = tel.get("localStorage", {})
+                diff: dict[str, Any] = {}
+                all_keys = set(self._last_local_storage.keys()) | set(cur_ls.keys())
+                for k in sorted(all_keys):
+                    old_v = self._last_local_storage.get(k)
+                    new_v = cur_ls.get(k)
+                    if old_v != new_v:
+                        diff[k] = {"before": old_v, "after": new_v}
+                self._last_local_storage = dict(cur_ls)
+                tel["localStorage_diff"] = diff
+                tel["run_id"] = self.run_id
+                tel["step"] = self.step_count
+                return 200, tel
+
+            if op == "trace_log":
+                return 200, {
+                    "ok": True,
+                    "run_id": self.run_id,
+                    "step": self.step_count,
+                    "traces": list(self.trace_entries),
+                    "security_audit": list(self.security_audit),
+                }
+
+            if op == "shutdown":
+                self.backend.close()
+                if self._shutdown_callback:
+                    threading.Thread(target=self._shutdown_callback, daemon=True).start()
+                return 200, {"ok": True, "shutdown": True}
+
+            return 403, {"error": "Forbidden"}
+
+    # ---- Player operations (pixels + human-equivalent inputs ONLY) ----
+    def player_do(self, op: str, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        with self._lock:
+            if op not in ALLOWED_PLAYER_OPS:
+                self._audit_deny("player", f"/player/{op}", "disallowed_player_op", op=op)
+                return 403, {"error": f"Player operation '{op}' is forbidden"}
+
+            if op == "health":
+                return 200, {
+                    "ok": True,
+                    "role": "player",
+                    "run_id": self.run_id,
+                    "lore_background": self.lore_background if self.run_id else None,
+                    "step": self.step_count,
+                }
+
+            if not self.run_id or not self.player_dir:
+                return 400, {"error": "No active session"}
+
+            now = time.perf_counter()
+            measured_think_ms = round(max(0.0, (now - self.last_player_response_at) * 1000.0), 3)
+            reported_think_ms = payload.get("inference_think_ms")
+            inference_think_ms = (
+                round(float(reported_think_ms), 3)
+                if reported_think_ms is not None
+                else measured_think_ms
+            )
+
+            if op == "screenshot":
+                raw_name = str(payload.get("name", f"step_{self.step_count:04d}.png"))
+                if "/" in raw_name or "\\" in raw_name or ".." in raw_name or not SAFE_FILENAME_RE.match(raw_name):
+                    self._audit_deny("player", "/player/screenshot", "invalid_screenshot_name", op=op)
+                    return 403, {"error": "Invalid screenshot filename"}
+                out_path = (self.player_dir / raw_name).resolve()
+                if self.player_dir.resolve() not in out_path.parents:
+                    self._audit_deny("player", "/player/screenshot", "path_traversal", op=op)
+                    return 403, {"error": "Path traversal forbidden"}
+
+                self.step_count += 1
+                t0 = time.perf_counter()
+                shot = self.backend.screenshot(out_path)
+                dispatch_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+                wall_elapsed_ms = round((time.perf_counter() - self.session_started_at) * 1000.0, 3)
+                self.last_player_response_at = time.perf_counter()
+
+                self._append_trace({
+                    "event": "player_screenshot",
+                    "step": self.step_count,
+                    "path": str(out_path),
+                    "sha256": shot["sha256"],
+                    "timing": {
+                        "input_dispatch_ms": dispatch_ms,
+                        "game_render_ms": shot["game_render_ms"],
+                        "frame_times_ms": shot["frame_times_ms"],
+                        "inference_think_ms": inference_think_ms,
+                        "wall_elapsed_ms": wall_elapsed_ms,
+                    },
+                })
+                resp: dict[str, Any] = {
+                    "ok": True,
+                    "step": self.step_count,
+                    "path": str(out_path),
+                    "width": shot["width"],
+                    "height": shot["height"],
+                    "sha256": shot["sha256"],
+                    "timing": {
+                        "input_dispatch_ms": dispatch_ms,
+                        "game_render_ms": shot["game_render_ms"],
+                        "inference_think_ms": inference_think_ms,
+                        "wall_elapsed_ms": wall_elapsed_ms,
+                    },
+                }
+                if payload.get("include_base64"):
+                    resp["image_base64"] = base64.b64encode(shot["bytes"]).decode("ascii")
+                return 200, resp
+
+            if op == "input":
+                action = str(payload.get("action", ""))
+                if action not in ALLOWED_PLAYER_INPUT_ACTIONS:
+                    self._audit_deny("player", "/player/input", f"disallowed_input_action:{action}", op=op)
+                    return 403, {"error": f"Input action '{action}' is forbidden"}
+
+                self.step_count += 1
+                res = self.backend.perform_input(action, payload)
+                wall_elapsed_ms = round((time.perf_counter() - self.session_started_at) * 1000.0, 3)
+                self.last_player_response_at = time.perf_counter()
+
+                timing = {
+                    "input_dispatch_ms": res["input_dispatch_ms"],
+                    "game_render_ms": res["game_render_ms"],
+                    "frame_times_ms": res["frame_times_ms"],
+                    "inference_think_ms": inference_think_ms,
+                    "wall_elapsed_ms": wall_elapsed_ms,
+                }
+                self._append_trace({
+                    "event": "player_input",
+                    "step": self.step_count,
+                    "action": action,
+                    "timing": timing,
+                })
+                return 200, {
+                    "ok": True,
+                    "step": self.step_count,
+                    "action": action,
+                    "timing": {
+                        "input_dispatch_ms": res["input_dispatch_ms"],
+                        "game_render_ms": res["game_render_ms"],
+                        "inference_think_ms": inference_think_ms,
+                        "wall_elapsed_ms": wall_elapsed_ms,
+                    },
+                }
+
+            return 403, {"error": "Forbidden"}
+
+
+def _make_handler(controller: IsolatedPlaytestController, surface: str):
+    expected_token = controller.player_token if surface == "player" else controller.observer_token
+    prefix = f"/{surface}/"
+
+    class ScopedHandler(BaseHTTPRequestHandler):
+        def _send(self, code: int, body: dict[str, Any]) -> None:
+            raw = json.dumps(body).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _check_auth(self) -> bool:
+            auth = self.headers.get("Authorization", "")
+            if not auth.startswith("Bearer "):
+                controller._audit_deny(surface, self.path, "missing_bearer_token")
+                return False
+            token = auth[len("Bearer "):].strip()
+            if not hmac.compare_digest(token, expected_token):
+                controller._audit_deny(surface, self.path, "invalid_bearer_token")
+                return False
+            return True
+
+        def do_GET(self) -> None:
+            controller._audit_deny(surface, self.path, "get_not_allowed")
+            self._send(403, {"error": "GET forbidden; use authenticated POST"})
+
+        def do_POST(self) -> None:
+            if not self._check_auth():
+                self._send(403, {"error": "Forbidden: invalid or missing bearer token"})
+                return
+
+            length = int(self.headers.get("Content-Length", 0))
+            raw = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8")) if raw else {}
+                if not isinstance(body, dict):
+                    raise ValueError("JSON object required")
+            except Exception as exc:
+                self._send(400, {"error": f"Invalid JSON: {exc}"})
+                return
+
+            if self.path.startswith(prefix):
+                op = self.path[len(prefix):].strip("/")
+            elif self.path == f"/{surface}":
+                op = str(body.get("op", ""))
+            else:
+                controller._audit_deny(surface, self.path, "unknown_route")
+                self._send(403, {"error": f"Route '{self.path}' is forbidden on {surface} surface"})
+                return
+
+            if "/" in op or not op:
+                controller._audit_deny(surface, self.path, "invalid_op_path", op=op)
+                self._send(403, {"error": "Forbidden route"})
+                return
+
+            if surface == "player":
+                code, out = controller.player_do(op, body)
+            else:
+                code, out = controller.observer_do(op, body)
+            self._send(code, out)
+
+        def log_message(self, fmt: str, *args: Any) -> None:
+            pass
+
+    return ScopedHandler
+
+
+class DualSurfaceDaemon:
+    """Manages the two isolated HTTP servers (Player + Observer)."""
+
+    def __init__(
+        self,
+        controller: IsolatedPlaytestController,
+        player_port: int = DEFAULT_PLAYER_PORT,
+        observer_port: int = DEFAULT_OBSERVER_PORT,
+    ) -> None:
+        if player_port == LEGACY_BLOCKED_PORT or observer_port == LEGACY_BLOCKED_PORT:
+            raise ValueError(f"Port {LEGACY_BLOCKED_PORT} is reserved for the active legacy playtest")
+        self.controller = controller
+        self.player_server = ThreadingHTTPServer(
+            ("127.0.0.1", player_port), _make_handler(controller, "player")
+        )
+        self.observer_server = ThreadingHTTPServer(
+            ("127.0.0.1", observer_port), _make_handler(controller, "observer")
+        )
+        self.player_port = self.player_server.server_address[1]
+        self.observer_port = self.observer_server.server_address[1]
+        self.controller._shutdown_callback = self.stop
+        self._threads: list[threading.Thread] = []
+
+    def start(self) -> None:
+        for srv, name in ((self.player_server, "player-http"), (self.observer_server, "observer-http")):
+            t = threading.Thread(target=srv.serve_forever, name=name, daemon=True)
+            t.start()
+            self._threads.append(t)
+
+    def stop(self) -> None:
+        for srv in (self.player_server, self.observer_server):
+            try:
+                srv.shutdown()
+                srv.server_close()
+            except Exception:
+                pass
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("mock", "playwright"), default="playwright")
+    parser.add_argument("--player-port", type=int, default=DEFAULT_PLAYER_PORT)
+    parser.add_argument("--observer-port", type=int, default=DEFAULT_OBSERVER_PORT)
+    parser.add_argument("--runs-dir", type=Path, default=Path("/tmp/templu-phase1-runs"))
+    parser.add_argument("--chrome-path", default=None)
+    parser.add_argument("--gpu-vendor-json", default=None)
+    args = parser.parse_args()
+
+    backend = (
+        MockBrowserBackend()
+        if args.mode == "mock"
+        else PlaywrightBrowserBackend(chrome_path=args.chrome_path, gpu_vendor_json=args.gpu_vendor_json)
+    )
+    ctrl = IsolatedPlaytestController(backend=backend, runs_dir=args.runs_dir)
+    daemon = DualSurfaceDaemon(ctrl, player_port=args.player_port, observer_port=args.observer_port)
+    daemon.start()
+    print(
+        json.dumps(
+            {
+                "status": "ready",
+                "mode": args.mode,
+                "player_url": f"http://127.0.0.1:{daemon.player_port}/player",
+                "observer_url": f"http://127.0.0.1:{daemon.observer_port}/observer",
+                "runs_dir": str(args.runs_dir),
+            }
+        ),
+        flush=True,
+    )
+    try:
+        while True:
+            time.sleep(1.0)
+    except KeyboardInterrupt:
+        daemon.stop()
+        backend.close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,552 @@
+{
+  "schema": "templu.qa-queue.v1",
+  "updated_at": "2026-12-27T13:20:39Z",
+  "automated_tickets": [
+    {
+      "id": "QA-001",
+      "title": "Backroom collision snags around Uncle P'taxx's stool, main table, and far-table aisle",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "Controls/3D",
+      "severity": "Major",
+      "priority": "P2",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect",
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced consistently across multiple navigation passes around P'taxx's stool and tables with 3 screenshots.",
+        "reproducibility": "Always",
+        "impact": "Interrupts movement right before a key story dialogue beat."
+      },
+      "location": {
+        "room": "bookshop",
+        "room_title": "Uncle P'taxx's Bookshop Backroom",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Stool, main table corner, and far-table aisle"
+      },
+      "reproduction_steps": [
+        "Enter Uncle P'taxx's backroom in Room 1 (Begin door).",
+        "Walk around the wooden stool near the main table and down the far-table aisle using WASD.",
+        "Observe movement snagging on furniture corners."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "bookshop",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-screens/r1_76_around_table.png",
+          "/workspace/playtests/templu-2026-12-26-screens/r1_77_unstuck.png",
+          "/workspace/playtests/templu-2026-12-26-screens/r1_95_far_table4.png"
+        ],
+        "observed_action": "WASD traversal around stool and table perimeter",
+        "expected": "Sory'n slides cleanly past furniture corners without snagging.",
+        "actual": "Sory'n catches on the stool/table collision corners and requires backing out to unstick.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Player avatar halted against stool/table corners in r1_76_around_table.png and r1_95_far_table4.png despite open visual clearance."
+        ],
+        "simulated_judgments": [
+          "Snagging interrupts immersion immediately before Uncle P'taxx's dialogue beat."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "ease_of_control",
+          "polarity": "negative",
+          "note": "Avatar snags on tight furniture colliders."
+        },
+        {
+          "dimension": "immersion",
+          "polarity": "negative",
+          "note": "Navigation friction breaks narrative flow."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "backroom furniture collision snag around stool and tables",
+      "fingerprint": "961a82c0d84aecd1",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_76_around_table.png",
+            "/workspace/playtests/templu-2026-12-26-screens/r1_77_unstuck.png",
+            "/workspace/playtests/templu-2026-12-26-screens/r1_95_far_table4.png"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-002",
+      "title": "Apple crates hiding prompt fails directly behind the front crate",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "Puzzle/Signposting",
+      "severity": "Major",
+      "priority": "P2",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue",
+        "agent_capability_limitation"
+      ],
+      "confidence": {
+        "level": "medium",
+        "rationale": "Visual position directly behind front crate did not trigger interact prompt, while left-side pocket did; discrete move-then-look positioning may amplify pixel-hunting.",
+        "reproducibility": "Always",
+        "impact": "Player feels like they are pixel-hunting when visually behind the intended hiding spot."
+      },
+      "location": {
+        "room": "market-street",
+        "room_title": "Market Street",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Directly behind front apple crate"
+      },
+      "reproduction_steps": [
+        "Reach Market Street in Room 1 (Begin door).",
+        "Walk directly behind the front apple crate.",
+        "Observe absence of hide/interact prompt until shifting into the left-side pocket."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "market-street",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-screens/r1_59_behind_crates3.png"
+        ],
+        "observed_action": "Positioned directly behind front apple crate expecting hide prompt",
+        "expected": "Hide interact prompt appears across the full rear footprint behind the crates.",
+        "actual": "Prompt fails directly behind front crate and only triggers in the left-side pocket.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "No interact prompt rendered in r1_59_behind_crates3.png while avatar stood behind the front crate."
+        ],
+        "simulated_judgments": [
+          "Feels like pixel-hunting when visually behind the crates; needs human test to separate trigger-volume tightness from discrete-steering imprecision."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "clarity_of_goals",
+          "polarity": "negative",
+          "note": "Visual hiding spot does not match active interact trigger zone."
+        },
+        {
+          "dimension": "progress_feedback",
+          "polarity": "negative",
+          "note": "No prompt feedback when standing directly behind front crate."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "apple crates interact prompt missing behind front crate",
+      "fingerprint": "b9b6b14fa764fc0c",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_59_behind_crates3.png"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-003",
+      "title": "Holding Space in free-walk outside the bookshop floats Sory'n to windowsill height",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "Controls/3D",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced on held Space input in Market Street free-walk with screenshot proof.",
+        "reproducibility": "Always",
+        "impact": "Breaks physical grounding when Space is held outside dialogue."
+      },
+      "location": {
+        "room": "market-street",
+        "room_title": "Market Street",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Outside Uncle P'taxx's bookshop window"
+      },
+      "reproduction_steps": [
+        "Enter Market Street free-walk outside the bookshop.",
+        "Hold Space continuously.",
+        "Observe Sory'n floating upward to windowsill height."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "market-street",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-screens/r1_54_bookshop_enter.png"
+        ],
+        "observed_action": "Held Space key in Market Street free-walk",
+        "expected": "Discrete grounded jump or no vertical float while Space is held.",
+        "actual": "Avatar repeatedly ascends/floats to windowsill height while Space remains held.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Avatar elevated to windowsill height in r1_54_bookshop_enter.png during held Space input."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "ease_of_control",
+          "polarity": "negative",
+          "note": "Unintended vertical hover on held Space."
+        }
+      ],
+      "human_validation": "not_required",
+      "status": "open",
+      "defect_signature": "holding space floats avatar vertically in free-walk",
+      "fingerprint": "4fd171497977e441",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_54_bookshop_enter.png"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-004",
+      "title": "Missing space in 'Spaceto go on.' HUD prompt text",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "UI/Mobile",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observable text spacing defect in rendered screenshot.",
+        "reproducibility": "Always",
+        "impact": "Minor UI polish issue visible on opening HUD prompt."
+      },
+      "location": {
+        "room": "proving-ground",
+        "room_title": "Proving Ground",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Bottom HUD keycap prompt"
+      },
+      "reproduction_steps": [
+        "Start Newcomer (Begin) playthrough and enter the Proving Ground.",
+        "Inspect the bottom HUD continue prompt."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "proving-ground",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-screens/r1_01_proving_ground.png"
+        ],
+        "observed_action": "Viewed initial HUD continue prompt",
+        "expected": "'Space to go on.' with clear spacing after the keycap.",
+        "actual": "Renders concatenated as 'Spaceto go on.'.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Rendered HUD prompt in r1_01_proving_ground.png reads 'Spaceto go on.' without spacing."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "audiovisual_presentation",
+          "polarity": "negative",
+          "note": "Minor HUD typography spacing glitch."
+        }
+      ],
+      "human_validation": "not_required",
+      "status": "open",
+      "defect_signature": "missing space in hud prompt spaceto go on",
+      "fingerprint": "185ccd6ec83dd96c",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_01_proving_ground.png"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-005",
+      "title": "Tiny white untextured strip/gap under Market Street brick wall",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "Audio/Visual",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Geometry seam visibly rendered along base of Market Street brick wall.",
+        "reproducibility": "Always",
+        "impact": "Minor visual seam in 3D environment."
+      },
+      "location": {
+        "room": "market-street",
+        "room_title": "Market Street",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Base of brick wall on arrival"
+      },
+      "reproduction_steps": [
+        "Arrive in Market Street.",
+        "Look at the base of the brick wall where it meets the ground plane."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "market-street",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-screens/r1_46_room2_arrived.png"
+        ],
+        "observed_action": "Inspected Market Street brick wall seam on arrival",
+        "expected": "Brick wall sits flush with the ground with no bright gap underneath.",
+        "actual": "Thin white untextured strip bleeds through under the brick wall base.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "White gap visible along brick wall base in r1_46_room2_arrived.png."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "audiovisual_presentation",
+          "polarity": "negative",
+          "note": "Minor mesh seam at wall base."
+        }
+      ],
+      "human_validation": "not_required",
+      "status": "open",
+      "defect_signature": "white untextured gap under market street brick wall",
+      "fingerprint": "a2c11ac1cdbf10b9",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_46_room2_arrived.png"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-006",
+      "title": "Sackcloth cat's tail clips through back of robe",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "Audio/Visual",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Tail geometry visibly intersects robe mesh in screenshot.",
+        "reproducibility": "Always",
+        "impact": "Cosmetic character clipping."
+      },
+      "location": {
+        "room": "market-street",
+        "room_title": "Market Street",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Near bookshop door"
+      },
+      "reproduction_steps": [
+        "Walk near the bookshop door in Market Street where the sackcloth cat NPC stands.",
+        "Observe the back of the NPC's robe."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "market-street",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-screens/r1_53_bookshop_door.png"
+        ],
+        "observed_action": "Viewed sackcloth cat NPC from behind near bookshop door",
+        "expected": "Tail clears the back of the robe cleanly.",
+        "actual": "Tail clips through the cloth robe mesh.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Tail mesh intersects robe mesh in r1_53_bookshop_door.png."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "audiovisual_presentation",
+          "polarity": "negative",
+          "note": "NPC mesh clipping."
+        }
+      ],
+      "human_validation": "not_required",
+      "status": "open",
+      "defect_signature": "sackcloth cat tail clips through back of robe",
+      "fingerprint": "6f79a382f861b45e",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-screens/r1_53_bookshop_door.png"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-007",
+      "title": "favicon.ico returns HTTP 404 twice on load",
+      "source_report": "playtests/templu-2026-12-26.md",
+      "origin": "automated_agent",
+      "category": "Console/JS",
+      "severity": "Minor-Cosmetic",
+      "priority": "P4",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Confirmed in browser network/console log on initial page load.",
+        "reproducibility": "Always",
+        "impact": "No gameplay impact; produces noisy 404 console errors."
+      },
+      "location": {
+        "room": "global",
+        "room_title": "Global / Shell",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "Initial page load /favicon.ico"
+      },
+      "reproduction_steps": [
+        "Open https://pbchrist.github.io/templu/ in a clean browser session.",
+        "Inspect browser console / network log."
+      ],
+      "evidence": {
+        "run_id": "playtest-2026-12-26-room1",
+        "room": "global",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "/workspace/playtests/templu-2026-12-26-console.log"
+        ],
+        "observed_action": "Loaded game shell URL",
+        "expected": "Zero 404 errors on initial load.",
+        "actual": "Browser requests /favicon.ico and receives HTTP 404 twice.",
+        "timestamp": "2026-12-26T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Two HTTP 404 responses for /favicon.ico logged in templu-2026-12-26-console.log."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "human_validation": "not_required",
+      "status": "open",
+      "defect_signature": "favicon ico returns http 404 on load",
+      "fingerprint": "0953723395581cd3",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "playtest-2026-12-26-room1",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "/workspace/playtests/templu-2026-12-26-console.log"
+          ],
+          "timestamp": "2026-12-26T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "human_tickets": [],
+  "cross_links": []
+}
