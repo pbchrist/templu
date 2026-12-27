@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T20:35:36Z",
+  "updated_at": "2026-12-27T20:35:38Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -651,7 +651,7 @@
       "human_validation": "pending",
       "status": "open",
       "defect_signature": "hard softlock: global rift-turn cap + try this place again trap makes archives unfinishable",
-      "repro_count": 1,
+      "repro_count": 2,
       "supporting_evidence": [
         {
           "run_id": "door1-newcomer-2026-12-27",
@@ -667,6 +667,24 @@
             "playtests/door1-shots/d1_2687_reloaded.png",
             "playtests/door1-shots/d1_2693_test_rift_left.png"
           ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        },
+        {
+          "run_id": "phase1b-publisher-demo-critical",
+          "agent": "Playtest Director",
+          "persona": "Phase 1B publisher demo (dedup re-observation)",
+          "door": "Begin",
+          "precise_location": "TRY THIS PLACE AGAIN retry after ONE TURN TOO MANY",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2685_b4_stairs_w1_done.png",
+            "playtests/door1-shots/d1_2694_rift_result.png",
+            "playtests/door1-shots/d1_2696_second_turn_test.png",
+            "playtests/door1-shots/d1_2697_second_turn_after.png",
+            "playtests/door1-shots/d1_2684_b4_stairs_w1_now.png",
+            "playtests/door1-shots/d1_2687_reloaded.png",
+            "playtests/door1-shots/d1_2693_test_rift_left.png"
+          ],
+          "observed_action": "Turn back to World 1 (R + drag right) as required to sign the book out at K'aelen's desk.",
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],

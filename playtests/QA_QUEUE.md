@@ -14,7 +14,7 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-005 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 2 | not_required | open | — | Tiny white untextured strip/gap under Market Street brick wall |
 | QA-006 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 1 | not_required | open | — | Sackcloth cat's tail clips through back of robe |
 | QA-007 | `confirmed_technical_defect` | Minor-Cosmetic | high | global | 1 | not_required | open | — | favicon.ico returns HTTP 404 twice on load |
-| QA-052 | `confirmed_technical_defect` | Blocker | high | archives | 1 | pending | open | — | Hard Softlock: Global Rift-Turn Cap + TRY THIS PLACE AGAIN Trap Makes Archives Unfinishable |
+| QA-052 | `confirmed_technical_defect` | Blocker | high | archives | 2 | pending | open | — | Hard Softlock: Global Rift-Turn Cap + TRY THIS PLACE AGAIN Trap Makes Archives Unfinishable |
 | QA-042 | `probable_usability_issue` | Critical | high | archives (W2) | 1 | pending | open | — | Archives Progression Wall: Unreadable West Shelf Bays, Tight Interact Radius, and Misleading Map Objective |
 | QA-049 | `probable_usability_issue` | Critical | high | b4 | 1 | pending | open | — | Furbidden Stacks (b4) Blind Stealth Wall: Three Completely Unsignposted Core Mechanics |
 | QA-045 | `probable_usability_issue` | Major | high | b4 (W1) | 1 | pending | open | — | K'aelen Detects Player Through Gold Cage Bars at Long Range With Zero Warning Telegraph |
