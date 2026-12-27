@@ -25,6 +25,10 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-046 | `probable_usability_issue` | Minor-Cosmetic | high | b4 | 1 | pending | open | — | Prominent White Open-Book Pedestal Outside b4 Gold Cage Has No [E] Prompt (Decoy Lure) |
 | QA-047 | `confirmed_technical_defect` | Minor-Cosmetic | high | b4 | 1 | pending | open | — | Protruding Perimeter Wall Pilasters Snag Cat Avatar During Stealth Movement (b4) |
 | QA-051 | `probable_usability_issue` | Minor-Cosmetic | high | b4 (W2) | 1 | pending | open | — | In World 2 After Completing b4 Drawer & Box, Exit Stairs Have No Prompt and HINT Is Stale |
+| QA-053 | `confirmed_technical_defect` | Minor-Cosmetic | high | proving-ground (W1) | 1 | not_required | open | — | [E] Take your place prompt overlaps subtitle text in Proving Ground / cellar |
+| QA-054 | `confirmed_technical_defect` | Minor-Cosmetic | high | alley (W1) | 1 | not_required | open | — | Thin white vertical wall geometry seam visible in Alley |
+| QA-055 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor (W1) | 1 | not_required | open | — | Sory'n's bedroom desk front-left clipping block and purple curtain vertical striping |
+| QA-056 | `probable_usability_issue` | Minor | high | manor (W1) | 1 | not_required | open | — | Tol Manor grand staircase wooden banister occludes camera view of Sory'n |
 
 ## Human QA Queue (`HQA-*`)
 

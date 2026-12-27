@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T20:35:38Z",
+  "updated_at": "2026-12-27T21:48:15Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -1477,6 +1477,281 @@
         }
       ],
       "fingerprint": "f4d109e1646bf567"
+    },
+    {
+      "title": "[E] Take your place prompt overlaps subtitle text in Proving Ground / cellar",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/HUD",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "e-take-your-place-overlaps-subtitle-proving-ground",
+      "location": {
+        "room": "proving-ground",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Proving Ground circle"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in Door 2 screenshot d2_0017_place_1.png during live playthrough."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "proving-ground",
+        "door": "fv",
+        "observed_action": "Approached the Proving Ground circle while narrative subtitle was displayed",
+        "expected": "Action prompt [E] Take your place and subtitle text should occupy non-overlapping vertical zones",
+        "actual": "[E] Take your place prompt box renders directly over the bottom subtitle line, obscuring text",
+        "timestamp": "2026-12-27T21:46:42Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/d2_0017_place_1.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "In d2_0017_place_1.png, the [E] Take your place HUD prompt overlaps the active subtitle line."
+        ],
+        "simulated_judgments": [
+          "Reduces readability of narrative cues during the opening sequence."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "audiovisual_presentation",
+        "clarity_of_goals"
+      ],
+      "fix_direction": "Separate bottom-center interaction prompt and subtitle container Y-offsets so they cannot collide.",
+      "reproduction_steps": [
+        "1. Start Door 2 (The Furbidden Voyd) at https://pbchrist.github.io/templu/.",
+        "2. Approached the Proving Ground circle while narrative subtitle was displayed.",
+        "3. Observe: [E] Take your place prompt box renders directly over the bottom subtitle line, obscuring text."
+      ],
+      "id": "QA-053",
+      "fingerprint": "705e87c5582220c3",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Proving Ground circle",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/d2_0017_place_1.png"
+          ],
+          "observed_action": "Approached the Proving Ground circle while narrative subtitle was displayed",
+          "timestamp": "2026-12-27T21:46:42Z"
+        }
+      ]
+    },
+    {
+      "title": "Thin white vertical wall geometry seam visible in Alley",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "Audio/Visual",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "thin-white-vertical-wall-seam-alley",
+      "location": {
+        "room": "alley",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Market Street / Alley wall corner"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in Door 2 screenshot d2_0041_alley_1.png."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "alley",
+        "door": "fv",
+        "observed_action": "Walked into the Alley off Market Street",
+        "expected": "Adjacent wall meshes should meet cleanly with no skybox/background bleed",
+        "actual": "A thin white vertical gap/seam is visible along the wall corner joint",
+        "timestamp": "2026-12-27T21:46:42Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/d2_0041_alley_1.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Visible thin white vertical seam between wall panels in d2_0041_alley_1.png."
+        ],
+        "simulated_judgments": [
+          "Minor immersion break in an otherwise atmospheric street scene."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "audiovisual_presentation",
+        "immersion"
+      ],
+      "fix_direction": "Overlap or snap adjacent alley wall plane vertices by a few millimeters to eliminate sub-pixel gap.",
+      "reproduction_steps": [
+        "1. Start Door 2 (The Furbidden Voyd) at https://pbchrist.github.io/templu/.",
+        "2. Walked into the Alley off Market Street.",
+        "3. Observe: A thin white vertical gap/seam is visible along the wall corner joint."
+      ],
+      "id": "QA-054",
+      "fingerprint": "d370c1f0a602684c",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Market Street / Alley wall corner",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/d2_0041_alley_1.png"
+          ],
+          "observed_action": "Walked into the Alley off Market Street",
+          "timestamp": "2026-12-27T21:46:42Z"
+        }
+      ]
+    },
+    {
+      "title": "Sory'n's bedroom desk front-left clipping block and purple curtain vertical striping",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "Audio/Visual",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "bedroom-desk-front-left-clipping-and-purple-curtain-striping",
+      "location": {
+        "room": "manor",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor — Sory'n's bedroom desk and canopy/curtains"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in Door 2 screenshots step_1166.png and step_1174.png."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor",
+        "door": "fv",
+        "observed_action": "Explored Sory'n's bedroom in Tol Manor",
+        "expected": "Desk geometry should have clean corners and curtains should render smooth fabric shading",
+        "actual": "A clipping block protrudes at the front-left of the desk and purple curtains exhibit vertical striping artifacts",
+        "timestamp": "2026-12-27T21:46:42Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_1166.png",
+          "/workspace/playtests/door2-shots/step_1174.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Captured in step_1166.png and step_1174.png on RTX 3090 ANGLE OpenGL ES 3.2."
+        ],
+        "simulated_judgments": [
+          "Visual polish issue in Tol Manor bedroom."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "audiovisual_presentation"
+      ],
+      "fix_direction": "Check desk mesh collider/part alignment at front-left corner and UV/normal-map tiling on purple curtain material.",
+      "reproduction_steps": [
+        "1. Start Door 2 (The Furbidden Voyd) at https://pbchrist.github.io/templu/.",
+        "2. Explored Sory'n's bedroom in Tol Manor.",
+        "3. Observe: A clipping block protrudes at the front-left of the desk and purple curtains exhibit vertical striping artifacts."
+      ],
+      "id": "QA-055",
+      "fingerprint": "dc6203e4739cad00",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor — Sory'n's bedroom desk and canopy/curtains",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_1166.png",
+            "/workspace/playtests/door2-shots/step_1174.png"
+          ],
+          "observed_action": "Explored Sory'n's bedroom in Tol Manor",
+          "timestamp": "2026-12-27T21:46:42Z"
+        }
+      ]
+    },
+    {
+      "title": "Tol Manor grand staircase wooden banister occludes camera view of Sory'n",
+      "finding_class": "probable_usability_issue",
+      "severity": "Minor",
+      "priority": "P3",
+      "category": "Controls/3D",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "tol-manor-staircase-wooden-banister-camera-occlusion",
+      "location": {
+        "room": "manor",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor — grand staircase upper/mid landing"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in Door 2 screenshots step_1202.png and step_1206.png."
+      },
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor",
+        "door": "fv",
+        "observed_action": "Descended the grand staircase in Tol Manor",
+        "expected": "Follow camera should keep Sory'n and the stair path clearly visible",
+        "actual": "The wooden banister cuts across the foreground between the camera and Sory'n, partially obstructing navigation on the stairs",
+        "timestamp": "2026-12-27T21:46:42Z",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_1202.png",
+          "/workspace/playtests/door2-shots/step_1206.png"
+        ]
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Wooden banister spans the foreground across Sory'n in step_1202.png and step_1206.png."
+        ],
+        "simulated_judgments": [
+          "Makes stair alignment and landing turns harder to judge."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "ease_of_control",
+        "audiovisual_presentation"
+      ],
+      "fix_direction": "Add camera collision pull-in or alpha-fade on staircase banister rails when between camera and player.",
+      "reproduction_steps": [
+        "1. Start Door 2 (The Furbidden Voyd) at https://pbchrist.github.io/templu/.",
+        "2. Descended the grand staircase in Tol Manor.",
+        "3. Observe: The wooden banister cuts across the foreground between the camera and Sory'n, partially obstructing navigation on the stairs."
+      ],
+      "id": "QA-056",
+      "fingerprint": "a72ac9e3b4758aca",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor — grand staircase upper/mid landing",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_1202.png",
+            "/workspace/playtests/door2-shots/step_1206.png"
+          ],
+          "observed_action": "Descended the grand staircase in Tol Manor",
+          "timestamp": "2026-12-27T21:46:42Z"
+        }
+      ]
     }
   ],
   "human_tickets": [],
