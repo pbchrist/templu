@@ -14,6 +14,17 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-005 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 1 | not_required | open | — | Tiny white untextured strip/gap under Market Street brick wall |
 | QA-006 | `confirmed_technical_defect` | Minor-Cosmetic | high | market-street (W1) | 1 | not_required | open | — | Sackcloth cat's tail clips through back of robe |
 | QA-007 | `confirmed_technical_defect` | Minor-Cosmetic | high | global | 1 | not_required | open | — | favicon.ico returns HTTP 404 twice on load |
+| QA-052 | `confirmed_technical_defect` | Blocker | high | archives | 1 | pending | open | — | Hard Softlock: Global Rift-Turn Cap + TRY THIS PLACE AGAIN Trap Makes Archives Unfinishable |
+| QA-042 | `probable_usability_issue` | Critical | high | archives (W2) | 1 | pending | open | — | Archives Progression Wall: Unreadable West Shelf Bays, Tight Interact Radius, and Misleading Map Objective |
+| QA-049 | `probable_usability_issue` | Critical | high | b4 | 1 | pending | open | — | Furbidden Stacks (b4) Blind Stealth Wall: Three Completely Unsignposted Core Mechanics |
+| QA-045 | `probable_usability_issue` | Major | high | b4 (W1) | 1 | pending | open | — | K'aelen Detects Player Through Gold Cage Bars at Long Range With Zero Warning Telegraph |
+| QA-048 | `probable_usability_issue` | Major | high | b4 | 1 | pending | open | — | No Directional Footsteps, Patrol Telegraph, or Corner Buffer Inside High Bookcase Aisles (b4) |
+| QA-050 | `probable_usability_issue` | Major | high | global | 1 | pending | open | — | Hidden Global Rift-Turn Cap Has Zero HUD Counter or Approaching-Limit Warning |
+| QA-043 | `player_experience_concern` | Minor-Cosmetic | high | archives | 1 | pending | open | — | Rift Void Covers ~85% of Screen at size: 21 |
+| QA-044 | `confirmed_technical_defect` | Minor-Cosmetic | high | b4 | 1 | pending | open | — | Center Bookcase Gap in b4 Looks Walkable But Has Solid Invisible Collision |
+| QA-046 | `probable_usability_issue` | Minor-Cosmetic | high | b4 | 1 | pending | open | — | Prominent White Open-Book Pedestal Outside b4 Gold Cage Has No [E] Prompt (Decoy Lure) |
+| QA-047 | `confirmed_technical_defect` | Minor-Cosmetic | high | b4 | 1 | pending | open | — | Protruding Perimeter Wall Pilasters Snag Cat Avatar During Stealth Movement (b4) |
+| QA-051 | `probable_usability_issue` | Minor-Cosmetic | high | b4 (W2) | 1 | pending | open | — | In World 2 After Completing b4 Drawer & Box, Exit Stairs Have No Prompt and HINT Is Stale |
 
 ## Human QA Queue (`HQA-*`)
 

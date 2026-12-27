@@ -1,0 +1,59 @@
+{"status": "ready", "mode": "playwright", "player_url": "http://127.0.0.1:19881/player", "observer_url": "http://127.0.0.1:19882/observer", "runs_dir": "/tmp/templu-phase1-harness/runs"}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49172)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/tmp/templu-phase1-harness/tools/qa_harness/isolated_daemon.py", line 791, in do_POST
+    code, out = controller.observer_do(op, body)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/tmp/templu-phase1-harness/tools/qa_harness/isolated_daemon.py", line 540, in observer_do
+    self.backend.reset_context(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        width=int(payload.get("width", 1280)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        extra_css=payload.get("extra_css"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/templu-phase1-harness/tools/qa_harness/isolated_daemon.py", line 259, in reset_context
+    self.ctx = self.browser.new_context(
+               ~~~~~~~~~~~~~~~~~~~~~~~~^
+        viewport={"width": int(width), "height": int(height)},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        has_touch=has_touch,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/patrick/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 15692, in new_context
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.new_context(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<36 lines>...
+        )
+        ^
+    )
+    ^
+  File "/home/patrick/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 113, in _sync
+    self._dispatcher_fiber.switch()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+greenlet.error: Cannot switch to a different thread
+	Current:  <greenlet.greenlet object at 0x7c0538d76340 (otid=0x7c05240214a0) current active started main>
+	Expected: <greenlet.greenlet object at 0x7c053991b440 (otid=0x248ca670) suspended active started main>
+----------------------------------------

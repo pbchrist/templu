@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T13:20:39Z",
+  "updated_at": "2026-12-27T20:28:59Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -545,6 +545,884 @@
           "timestamp": "2026-12-26T00:00:00Z"
         }
       ]
+    },
+    {
+      "id": "QA-052",
+      "title": "Hard Softlock: Global Rift-Turn Cap + TRY THIS PLACE AGAIN Trap Makes Archives Unfinishable",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Progression/Softlock",
+      "severity": "Blocker",
+      "priority": "P1",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always (100% deterministic once entering Archives with size >= 20 / turns >= 18).",
+        "reproducibility": "Always (100% deterministic once entering Archives with size >= 20 / turns >= 18)",
+        "impact": "Blocker"
+      },
+      "location": {
+        "room": "archives",
+        "room_title": "Archives / Furbidden Stacks (b4)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "TRY THIS PLACE AGAIN retry after ONE TURN TOO MANY"
+      },
+      "reproduction_steps": [
+        "Play through Door 1 normally, using the rift (R + drag) to explore earlier rooms until reaching turns: 18, size: 20 upon entering the Archives (no HUD counter or cap warning is ever displayed).",
+        "Trigger ONE TURN TOO MANY (\"The memory of an Era dissolved like breath on glass\") on a subsequent turn (d1_2685_b4_stairs_w1_done.png).",
+        "Click TRY THIS PLACE AGAIN. The game reloads the Archives in World 1 (book: null, signed: false) at turns: 18, size: 20.",
+        "Turn to World 2 (R + drag left) as required to pick up *Hybridity & Elemental Alchemy* (size becomes 21, turns becomes 19, d1_2694_rift_result.png).",
+        "Turn back to World 1 (R + drag right) as required to sign the book out at K'aelen's desk."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "archives",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2685_b4_stairs_w1_done.png",
+          "playtests/door1-shots/d1_2694_rift_result.png",
+          "playtests/door1-shots/d1_2696_second_turn_test.png",
+          "playtests/door1-shots/d1_2697_second_turn_after.png",
+          "playtests/door1-shots/d1_2684_b4_stairs_w1_now.png",
+          "playtests/door1-shots/d1_2687_reloaded.png",
+          "playtests/door1-shots/d1_2693_test_rift_left.png"
+        ],
+        "observed_action": "Turn back to World 1 (R + drag right) as required to sign the book out at K'aelen's desk.",
+        "expected": "TRY THIS PLACE AGAIN guarantees the player has enough remaining rift turns to complete the current room (or the rift-turn budget resets per room / clamps safely below the cap on retry).",
+        "actual": "Turn 2 (size: 21 -> 22) immediately triggers ONE TURN TOO MANY again (d1_2696_second_turn_test.png → d1_2697_second_turn_after.png). Confirmed in read-only post-blind check of js/game.js: Try this place again executes now = copy(mark), restoring the room-entry snapshot with size: 20 unchanged. Because there is no way to reduce size and the Archives requires 2 turns, the player is trapped in an infinite fail loop and forced to click THE FIRST PAGE → Start again, wiping their entire multi-hour save.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Turn 2 (size: 21 -> 22) immediately triggers ONE TURN TOO MANY again (d1_2696_second_turn_test.png → d1_2697_second_turn_after.png). Confirmed in read-only post-blind check of js/game.js: Try this place again executes now = copy(mark), restoring the room-entry snapshot with size: 20 unchanged. Because there is no way to reduce size and the Archives requires 2 turns, the player is trapped in an infinite fail loop and forced to click THE FIRST PAGE → Start again, wiping their entire multi-hour save."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "hard softlock: global rift-turn cap + try this place again trap makes archives unfinishable",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2685_b4_stairs_w1_done.png",
+            "playtests/door1-shots/d1_2694_rift_result.png",
+            "playtests/door1-shots/d1_2696_second_turn_test.png",
+            "playtests/door1-shots/d1_2697_second_turn_after.png",
+            "playtests/door1-shots/d1_2684_b4_stairs_w1_now.png",
+            "playtests/door1-shots/d1_2687_reloaded.png",
+            "playtests/door1-shots/d1_2693_test_rift_left.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "efd45d0087273d7d"
+    },
+    {
+      "id": "QA-042",
+      "title": "Archives Progression Wall: Unreadable West Shelf Bays, Tight Interact Radius, and Misleading Map Objective",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Puzzle/Signposting",
+      "severity": "Critical",
+      "priority": "P1",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Critical"
+      },
+      "location": {
+        "room": "archives",
+        "room_title": "The Archives",
+        "world": 2,
+        "door": "Begin",
+        "precise_location": "West shelf bays holding Hybridity & Elemental Alchemy; Map objective"
+      },
+      "reproduction_steps": [
+        "Open the Furbidden Stacks gate via the 3rd-floor gold-banded loose pike and travel to the Archives.",
+        "Open the Map and read the active objective; also walk along the west bookshelves in World 2 at normal walking distance."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "archives",
+        "world": 2,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2237_map_open.png",
+          "playtests/door1-shots/d1_2278_through_arch2.png",
+          "playtests/door1-shots/d1_2296_map_after_rock.png",
+          "playtests/door1-shots/d1_2400_at_shelf.png",
+          "playtests/door1-shots/d1_2407_sign_ready.png",
+          "playtests/door1-shots/d1_2415_returns_prompt.png"
+        ],
+        "observed_action": "Open the Map and read the active objective; also walk along the west bookshelves in World 2 at normal walking distance.",
+        "expected": "Map objective updates to match the active Archives beat (*Hybridity & Elemental Alchemy* / signing it out), shelf bay labels are legible at normal camera distance, and the interact radius feels generous.",
+        "actual": "Blind play stalled completely (logged blind in /workspace/playtests/door1-stuck/QA-042-blind-log.md before any code check). Post-blind read-only check confirmed this is a signposting/UX flaw, not a code softlock: (1) Map objective stayed stuck on \"His notes are still on the shelves, behind the gate\" and kept ringing The Rock (\"Something there you could manage now\") as a false lead; (2) west shelf bay labels are unreadable at normal camera angle; and (3) the 0.95 interact radius on [E] Take Hybridity & Elemental Alchemy makes the 4 bays read as static decorative shelves unless hugging the exact front face.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Blind play stalled completely (logged blind in /workspace/playtests/door1-stuck/QA-042-blind-log.md before any code check). Post-blind read-only check confirmed this is a signposting/UX flaw, not a code softlock: (1) Map objective stayed stuck on \"His notes are still on the shelves, behind the gate\" and kept ringing The Rock (\"Something there you could manage now\") as a false lead; (2) west shelf bay labels are unreadable at normal camera angle; and (3) the 0.95 interact radius on [E] Take Hybridity & Elemental Alchemy makes the 4 bays read as static decorative shelves unless hugging the exact front face."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "archives progression wall: unreadable west shelf bays, tight interact radius, and misleading map objective",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2237_map_open.png",
+            "playtests/door1-shots/d1_2278_through_arch2.png",
+            "playtests/door1-shots/d1_2296_map_after_rock.png",
+            "playtests/door1-shots/d1_2400_at_shelf.png",
+            "playtests/door1-shots/d1_2407_sign_ready.png",
+            "playtests/door1-shots/d1_2415_returns_prompt.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "cc7ecdcc78d46607"
+    },
+    {
+      "id": "QA-049",
+      "title": "Furbidden Stacks (b4) Blind Stealth Wall: Three Completely Unsignposted Core Mechanics",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Puzzle/Signposting",
+      "severity": "Critical",
+      "priority": "P1",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Critical"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "Gold cage, unmarked lure alcove, drawer and Uncle's box"
+      },
+      "reproduction_steps": [
+        "Follow K'aelen down the winding stair into b4 (\"Stay behind him. Stay out of sight when he turns.\").",
+        "Attempt to reach Uncle's notes inside the gold cage using blind human stealth play."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2430_b4_far.png",
+          "playtests/door1-shots/d1_2612_b4_west_end_row2.png",
+          "playtests/door1-shots/d1_2635_b4_drawer_prompt.png",
+          "playtests/door1-shots/d1_2643_b4_ptaxx_reveal.png",
+          "playtests/door1-shots/d1_2649_b4_box_prompt.png"
+        ],
+        "observed_action": "Attempt to reach Uncle's notes inside the gold cage using blind human stealth play.",
+        "expected": "Clear visual/in-world cues for how to lure K'aelen out of the gold cage, how stealth/cover works, and which objects inside the cage are required.",
+        "actual": "After 180+ honest blind moves (d1_2430–d1_2612), blind play remained stuck behind repeated untelegraphed instant resets. Logged blind first, then verified read-only in rooms/archives/js/main.js as a signposting/design flaw (not a hard softlock): b4 relies on three invisible rules: (1) K'aelen only detects the player in World 1 (S4.w === ONE4), (2) luring K'aelen out of the gold cage (S4.alone) requires standing still >0.9s inside an unmarked coordinate box (x > 5.9, z ∈ [-79.85, -78.35]) while he is caged, and (3) both Open your uncle's box and Open the drawer inside the cage must be completed before returning to the stairs.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After 180+ honest blind moves (d1_2430–d1_2612), blind play remained stuck behind repeated untelegraphed instant resets. Logged blind first, then verified read-only in rooms/archives/js/main.js as a signposting/design flaw (not a hard softlock): b4 relies on three invisible rules: (1) K'aelen only detects the player in World 1 (S4.w === ONE4), (2) luring K'aelen out of the gold cage (S4.alone) requires standing still >0.9s inside an unmarked coordinate box (x > 5.9, z ∈ [-79.85, -78.35]) while he is caged, and (3) both Open your uncle's box and Open the drawer inside the cage must be completed before returning to the stairs."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "furbidden stacks (b4) blind stealth wall: three completely unsignposted core mechanics",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2430_b4_far.png",
+            "playtests/door1-shots/d1_2612_b4_west_end_row2.png",
+            "playtests/door1-shots/d1_2635_b4_drawer_prompt.png",
+            "playtests/door1-shots/d1_2643_b4_ptaxx_reveal.png",
+            "playtests/door1-shots/d1_2649_b4_box_prompt.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "070af8b3325352e2"
+    },
+    {
+      "id": "QA-045",
+      "title": "K'aelen Detects Player Through Gold Cage Bars at Long Range With Zero Warning Telegraph",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Puzzle/Signposting",
+      "severity": "Major",
+      "priority": "P2",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Major"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": 1,
+        "door": "Begin",
+        "precise_location": "Open-book white pedestal outside the gold cage"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Furbidden Stacks (b4).",
+        "Observe: Open-book white pedestal outside the gold cage."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": 1,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2539_b4_pedestal_close.png",
+          "playtests/door1-shots/d1_2540_b4_after_whos_there.png"
+        ],
+        "observed_action": "Observe: Open-book white pedestal outside the gold cage.",
+        "expected": "Visible sightline cone/lantern beam or brief alert buildup (\"?\" / turn animation) giving the player a beat to duck behind cover. *Actual:* The instant K'aelen faces the cage bars, he triggers \"Who's there?\" and immediately resets the player to the b4 entrance.",
+        "actual": "The instant K'aelen faces the cage bars, he triggers \"Who's there?\" and immediately resets the player to the b4 entrance.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "The instant K'aelen faces the cage bars, he triggers \"Who's there?\" and immediately resets the player to the b4 entrance."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "k'aelen detects player through gold cage bars at long range with zero warning telegraph",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2539_b4_pedestal_close.png",
+            "playtests/door1-shots/d1_2540_b4_after_whos_there.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "7974164f99b71c97"
+    },
+    {
+      "id": "QA-048",
+      "title": "No Directional Footsteps, Patrol Telegraph, or Corner Buffer Inside High Bookcase Aisles (b4)",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Controls/3D",
+      "severity": "Major",
+      "priority": "P2",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Major"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "High bookcase aisle ends"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Furbidden Stacks (b4).",
+        "Observe: High bookcase aisle ends."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2586_b4_turn_left.png",
+          "playtests/door1-shots/d1_2592_b4_round_west.png",
+          "playtests/door1-shots/d1_2611_b4_in_gap.png",
+          "playtests/door1-shots/d1_2612_b4_west_end_row2.png"
+        ],
+        "observed_action": "Observe: High bookcase aisle ends.",
+        "expected": "Audio/visual cue showing which aisle K'aelen is in and when he is about to turn a corner. *Actual:* Tight third-person camera framing inside tall stacks with no directional cue causes unreactable corner resets.",
+        "actual": "Tight third-person camera framing inside tall stacks with no directional cue causes unreactable corner resets.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Tight third-person camera framing inside tall stacks with no directional cue causes unreactable corner resets."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "no directional footsteps, patrol telegraph, or corner buffer inside high bookcase aisles (b4)",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2586_b4_turn_left.png",
+            "playtests/door1-shots/d1_2592_b4_round_west.png",
+            "playtests/door1-shots/d1_2611_b4_in_gap.png",
+            "playtests/door1-shots/d1_2612_b4_west_end_row2.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "f60f6d433a9297ae"
+    },
+    {
+      "id": "QA-050",
+      "title": "Hidden Global Rift-Turn Cap Has Zero HUD Counter or Approaching-Limit Warning",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "UI/Mobile",
+      "severity": "Major",
+      "priority": "P2",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Major"
+      },
+      "location": {
+        "room": "global",
+        "room_title": "Global (all rooms)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "HUD / Map modal rift-turn count"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Global (all rooms).",
+        "Observe: HUD / Map modal rift-turn count."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "global",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2684_b4_stairs_w1_now.png",
+          "playtests/door1-shots/d1_2685_b4_stairs_w1_done.png"
+        ],
+        "observed_action": "Observe: HUD / Map modal rift-turn count.",
+        "expected": "An on-screen rift-stability meter or clear warning when only 2–3 turns remain before ONE TURN TOO MANY. *Actual:* No HUD counter or cap is ever shown; the Map modal only states \"The world has turned 18 times\" with no max, so ONE TURN TOO MANY hits as a total surprise and wipes room progress.",
+        "actual": "No HUD counter or cap is ever shown; the Map modal only states \"The world has turned 18 times\" with no max, so ONE TURN TOO MANY hits as a total surprise and wipes room progress.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "No HUD counter or cap is ever shown; the Map modal only states \"The world has turned 18 times\" with no max, so ONE TURN TOO MANY hits as a total surprise and wipes room progress."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "hidden global rift-turn cap has zero hud counter or approaching-limit warning",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2684_b4_stairs_w1_now.png",
+            "playtests/door1-shots/d1_2685_b4_stairs_w1_done.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "2a23144ffcdce245"
+    },
+    {
+      "id": "QA-043",
+      "title": "Rift Void Covers ~85% of Screen at size: 21",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Audio/Visual",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "player_experience_concern",
+      "candidate_interpretations": [
+        "player_experience_concern"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Minor-Cosmetic"
+      },
+      "location": {
+        "room": "archives",
+        "room_title": "The Archives",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "Rift void overlay at size 21"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to The Archives.",
+        "Observe: Rift void overlay at size 21."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "archives",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2413_world1_turned.png",
+          "playtests/door1-shots/d1_2693_test_rift_left.png"
+        ],
+        "observed_action": "Observe: Rift void overlay at size 21.",
+        "expected": "See ticket in playtests/templu-2026-12-27.md",
+        "actual": "At size: 21 (d1_2413_world1_turned.png, d1_2693_test_rift_left.png), the expanding black rift disc obscures ~85% of the viewport during turns. While thematically dramatic, without a HUD counter (QA-050) players don't realize it's 1 turn away from game-over.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "At size: 21 (d1_2413_world1_turned.png, d1_2693_test_rift_left.png), the expanding black rift disc obscures ~85% of the viewport during turns. While thematically dramatic, without a HUD counter (QA-050) players don't realize it's 1 turn away from game-over."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "rift void covers ~85% of screen at size: 21",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2413_world1_turned.png",
+            "playtests/door1-shots/d1_2693_test_rift_left.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "a67404b8ffa4dc56"
+    },
+    {
+      "id": "QA-044",
+      "title": "Center Bookcase Gap in b4 Looks Walkable But Has Solid Invisible Collision",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Controls/3D",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Minor-Cosmetic"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "Center gap between bookcases"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Furbidden Stacks (b4).",
+        "Observe: Center gap between bookcases."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2436_b4_cage.png"
+        ],
+        "observed_action": "Observe: Center gap between bookcases.",
+        "expected": "See ticket in playtests/templu-2026-12-27.md",
+        "actual": "The center gap between bookcases (d1_2436_b4_cage.png) looks wide enough for the cat avatar to slip through toward the gold cage, but blocks movement with an invisible wall.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "The center gap between bookcases (d1_2436_b4_cage.png) looks wide enough for the cat avatar to slip through toward the gold cage, but blocks movement with an invisible wall."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "center bookcase gap in b4 looks walkable but has solid invisible collision",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2436_b4_cage.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "f31fcd7951393953"
+    },
+    {
+      "id": "QA-046",
+      "title": "Prominent White Open-Book Pedestal Outside b4 Gold Cage Has No [E] Prompt (Decoy Lure)",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Puzzle/Signposting",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Minor-Cosmetic"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "White open-book pedestal outside the gold cage"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Furbidden Stacks (b4).",
+        "Observe: White open-book pedestal outside the gold cage."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2538_b4_pedestal2.png",
+          "playtests/door1-shots/d1_2539_b4_pedestal_close.png"
+        ],
+        "observed_action": "Observe: White open-book pedestal outside the gold cage.",
+        "expected": "See ticket in playtests/templu-2026-12-27.md",
+        "actual": "The bright white open ledger on a pedestal right outside the gold cage (d1_2538_b4_pedestal2.png, d1_2539_b4_pedestal_close.png) visually reads as the room's primary interactable, luring players directly into K'aelen's sightline with zero [E] prompt.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "The bright white open ledger on a pedestal right outside the gold cage (d1_2538_b4_pedestal2.png, d1_2539_b4_pedestal_close.png) visually reads as the room's primary interactable, luring players directly into K'aelen's sightline with zero [E] prompt."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "prominent white open-book pedestal outside b4 gold cage has no [e] prompt (decoy lure)",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2538_b4_pedestal2.png",
+            "playtests/door1-shots/d1_2539_b4_pedestal_close.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "cca9a73c3350a7e3"
+    },
+    {
+      "id": "QA-047",
+      "title": "Protruding Perimeter Wall Pilasters Snag Cat Avatar During Stealth Movement (b4)",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Controls/3D",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "confirmed_technical_defect",
+      "candidate_interpretations": [
+        "confirmed_technical_defect"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Minor-Cosmetic"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": null,
+        "door": "Begin",
+        "precise_location": "Perimeter wall pilasters"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Furbidden Stacks (b4).",
+        "Observe: Perimeter wall pilasters."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": null,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2549_b4_east_corner.png",
+          "playtests/door1-shots/d1_2583_b4_cage_view.png"
+        ],
+        "observed_action": "Observe: Perimeter wall pilasters.",
+        "expected": "See ticket in playtests/templu-2026-12-27.md",
+        "actual": "Decorative wall pilasters along b4 perimeter walls (d1_2549_b4_east_corner.png, d1_2583_b4_cage_view.png) have sharp protruding collision boxes that halt the cat when hugging walls for cover.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Decorative wall pilasters along b4 perimeter walls (d1_2549_b4_east_corner.png, d1_2583_b4_cage_view.png) have sharp protruding collision boxes that halt the cat when hugging walls for cover."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "protruding perimeter wall pilasters snag cat avatar during stealth movement (b4)",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2549_b4_east_corner.png",
+            "playtests/door1-shots/d1_2583_b4_cage_view.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "c4eaae93cd5dd8b6"
+    },
+    {
+      "id": "QA-051",
+      "title": "In World 2 After Completing b4 Drawer & Box, Exit Stairs Have No Prompt and HINT Is Stale",
+      "source_report": "playtests/templu-2026-12-27.md",
+      "origin": "automated_agent",
+      "category": "Puzzle/Signposting",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "finding_class": "probable_usability_issue",
+      "candidate_interpretations": [
+        "probable_usability_issue"
+      ],
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 1 blind playthrough evidence; repro rate reported as Always.",
+        "reproducibility": "Always",
+        "impact": "Minor-Cosmetic"
+      },
+      "location": {
+        "room": "b4",
+        "room_title": "Furbidden Stacks (b4)",
+        "world": 2,
+        "door": "Begin",
+        "precise_location": "b4 entrance spiral stairs and HINT"
+      },
+      "reproduction_steps": [
+        "Play Door 1 (Begin) to Furbidden Stacks (b4).",
+        "Observe: b4 entrance spiral stairs and HINT."
+      ],
+      "evidence": {
+        "run_id": "door1-newcomer-2026-12-27",
+        "room": "b4",
+        "world": 2,
+        "door": "Begin",
+        "artifact_pointers": [
+          "playtests/door1-shots/d1_2674_b4_stairs_prompt.png",
+          "playtests/door1-shots/d1_2681_b4_stairs_w1.png",
+          "playtests/door1-shots/d1_2682_b4_hint.png"
+        ],
+        "observed_action": "Observe: b4 entrance spiral stairs and HINT.",
+        "expected": "See ticket in playtests/templu-2026-12-27.md",
+        "actual": "After completing both the drawer candle-reveal and Uncle's box in World 2, standing at the b4 entrance spiral stairs shows no [E] Up, and out prompt (d1_2674–d1_2681) and clicking HINT still repeats \"Stay one aisle behind him. Move when he moves.\" (d1_2682_b4_hint.png) instead of telling the player to exit or return to World 1.",
+        "timestamp": "2026-12-27T00:00:00Z",
+        "related_tickets": []
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After completing both the drawer candle-reveal and Uncle's box in World 2, standing at the b4 entrance spiral stairs shows no [E] Up, and out prompt (d1_2674–d1_2681) and clicking HINT still repeats \"Stay one aisle behind him. Move when he moves.\" (d1_2682_b4_hint.png) instead of telling the player to exit or return to World 1."
+        ],
+        "simulated_judgments": [],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        {
+          "dimension": "N/A",
+          "polarity": "negative",
+          "note": "See source report."
+        }
+      ],
+      "human_validation": "pending",
+      "status": "open",
+      "defect_signature": "in world 2 after completing b4 drawer & box, exit stairs have no prompt and hint is stale",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door1-newcomer-2026-12-27",
+          "agent": "Playtest Director",
+          "persona": "Newcomer (Begin)",
+          "door": "Begin",
+          "artifact_pointers": [
+            "playtests/door1-shots/d1_2674_b4_stairs_prompt.png",
+            "playtests/door1-shots/d1_2681_b4_stairs_w1.png",
+            "playtests/door1-shots/d1_2682_b4_hint.png"
+          ],
+          "timestamp": "2026-12-27T00:00:00Z"
+        }
+      ],
+      "fingerprint": "f4d109e1646bf567"
     }
   ],
   "human_tickets": [],

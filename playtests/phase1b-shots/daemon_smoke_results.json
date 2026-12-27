@@ -1,0 +1,16 @@
+{
+ "checks": {},
+ "ports_up": {
+  "19881": true,
+  "19882": true
+ },
+ "legacy_19876_open_before": false,
+ "exception": "Traceback (most recent call last):\n  File \"/tmp/templu-phase1-harness/daemon_smoke.py\", line 38, in <module>\n    c, h = call(19882, \"observer\", \"new_session\", otok, {\"lore_background\": \"Begin\", \"run_tag\": \"phase1b-smoke\"})\n           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/templu-phase1-harness/daemon_smoke.py\", line 22, in call\n    with urllib.request.urlopen(req, timeout=timeout) as r:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 187, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 487, in open\n    response = self._open(req, data)\n  File \"/usr/lib/python3.14/urllib/request.py\", line 504, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n                              '_open', req)\n  File \"/usr/lib/python3.14/urllib/request.py\", line 464, in _call_chain\n    result = func(*args)\n  File \"/usr/lib/python3.14/urllib/request.py\", line 1350, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/urllib/request.py\", line 1325, in do_open\n    r = h.getresponse()\n  File \"/usr/lib/python3.14/http/client.py\", line 1459, in getresponse\n    response.begin()\n    ~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/http/client.py\", line 336, in begin\n    version, status, reason = self._read_status()\n                              ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/http/client.py\", line 305, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\n                             \" response\")\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n",
+ "daemon_exit_code": -15,
+ "ports_after": {
+  "19876": "CLOSED",
+  "19881": "CLOSED",
+  "19882": "CLOSED"
+ },
+ "daemon_log_tail": "    ^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/patrick/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py\", line 15692, in new_context\n    self._sync(\n    ~~~~~~~~~~^\n        self._impl_obj.new_context(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<36 lines>...\n        )\n        ^\n    )\n    ^\n  File \"/home/patrick/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py\", line 113, in _sync\n    self._dispatcher_fiber.switch()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ngreenlet.error: Cannot switch to a different thread\n\tCurrent:  <greenlet.greenlet object at 0x7c0538d76340 (otid=0x7c05240214a0) current active started main>\n\tExpected: <greenlet.greenlet object at 0x7c053991b440 (otid=0x248ca670) suspended active started main>\n----------------------------------------\n"
+}
