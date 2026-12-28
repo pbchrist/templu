@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T01:41:20Z",
+  "updated_at": "2026-12-28T02:46:09Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2641,6 +2641,98 @@
           ],
           "observed_action": "Pressed [C] to inspect Casebook clues while standing near Doye at the Archives bookshelf.",
           "timestamp": "2026-12-28T01:41:20Z"
+        }
+      ]
+    },
+    {
+      "title": "Tol Manor upstairs twins ('[E] Tell them the plan') give no pre-honey signposting toward kitchen honey; hiding honey silently unlocks choice [3] 'Y'saris has a stomachache'",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-twins-pre-honey-distraction-signposting-gap",
+      "location": {
+        "room": "manor/servants (W0)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs hallway outside Father's laboratory (place='manor', door='servants', w=0) at the twins ('[E] Tell them the plan')"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified before-and-after in live blind Door 2 playtest: before hiding honey (rooms.manor.honey absent), '[E] Tell them the plan' only presented two failing lies ('Myrrha broke the blue vase.', 'Something is on fire.') and 'I'll think of something else.' with zero hint pointing to the kitchen honey or a stomachache. After taking and hiding the honey in the ground-floor kitchen (rooms.manor.honey=true), returning to the twins immediately unlocked '[3] Y'saris has a stomachache', which drew Father down to the kitchen and left his lab door open."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Before hiding honey (Leg 10): speaking to the twins in the upstairs hallway offered only '[1] Myrrha broke the blue vase.', '[2] Something is on fire.', and '[3] I'll think of something else.' Both lies fail when Father refuses to leave his lab.",
+          "After hiding honey in the kitchen (leg10_47_took_honey.png, leg10_48_hid_honey.png; rooms.manor.honey=true): HINT changes to 'What does he reach for when they're sick?' (leg10_49_hint_after_honey.png).",
+          "Returning to the twins post-honey (leg11_22_twins_post_honey.png, leg11_23_twins_choices_post_honey.png) unlocks '[3] Y'saris has a stomachache', which triggers Y'saris crying to Father (leg11_24_stomachache_plan.png, leg11_25_twins_cutscene.png, leg11_26_father_leaving.png), sends Father down to the kitchen looking for honey (leg11_34_back_upstairs.png, leg11_37_face_stairs.png), and leaves Father's upstairs lab door open (leg11_29_lab_door_facing.png)."
+        ],
+        "simulated_judgments": [
+          "Against A Link to the Past puzzle craft, a blind player who talks to the twins before stumbling into the kitchen has no diegetic clue that a third distraction exists or that hiding something in the kitchen is the prerequisite, pushing players to lean on the HINT button rather than environmental deduction."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "clarity_of_goals",
+        "progress_feedback"
+      ],
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), enter Tol Manor in w=0 (place='manor') and climb upstairs to the twins before hiding the honey in the kitchen.",
+        "Press [E] on 'Tell them the plan' and try both lies ('Myrrha broke the blue vase.', 'Something is on fire.'); note there is no stomachache option and no clue pointing to the kitchen honey.",
+        "Go downstairs to the kitchen, take the honey jar, and hide it (rooms.manor.honey=true).",
+        "Return upstairs and press [E] on 'Tell them the plan'; observe '[3] Y'saris has a stomachache' now appears and successfully lures Father down to the kitchen."
+      ],
+      "fix_direction": "Add a brief diegetic line from the twins (or Father's muffled complaint) after a failed lie — e.g. mentioning Y'saris's stomachaches or how Father always drops everything to fetch honey from the kitchen when they're sick — so players can deduce the kitchen-honey plan without opening HINT.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0)",
+        "timestamp": "2026-12-28T02:46:09Z",
+        "observed_action": "Compared twins' '[E] Tell them the plan' dialogue before and after hiding the kitchen honey jar (rooms.manor.honey=true) in Tol Manor (w=0).",
+        "expected": "Failed twin distractions or ambient manor dialogue signpost that Father will only leave his lab for a real sick-kid kitchen errand (honey), letting a blind player deduce the kitchen step without HINT.",
+        "actual": "Pre-honey twin dialogue gives only two dead-end lies and 'I'll think of something else.' with no clue toward honey/kitchen; post-honey silently unlocks '[3] Y'saris has a stomachache'.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg10_47_took_honey.png",
+          "/workspace/playtests/door2-shots/leg10_48_hid_honey.png",
+          "/workspace/playtests/door2-shots/leg10_49_hint_after_honey.png",
+          "/workspace/playtests/door2-shots/leg11_22_twins_post_honey.png",
+          "/workspace/playtests/door2-shots/leg11_23_twins_choices_post_honey.png",
+          "/workspace/playtests/door2-shots/leg11_24_stomachache_plan.png",
+          "/workspace/playtests/door2-shots/leg11_25_twins_cutscene.png",
+          "/workspace/playtests/door2-shots/leg11_26_father_leaving.png",
+          "/workspace/playtests/door2-shots/leg11_29_lab_door_facing.png",
+          "/workspace/playtests/door2-shots/leg11_34_back_upstairs.png",
+          "/workspace/playtests/door2-shots/leg11_37_face_stairs.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-069",
+      "fingerprint": "cda0e55a9a059074",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor upstairs hallway outside Father's laboratory (place='manor', door='servants', w=0) at the twins ('[E] Tell them the plan')",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg10_47_took_honey.png",
+            "/workspace/playtests/door2-shots/leg10_48_hid_honey.png",
+            "/workspace/playtests/door2-shots/leg10_49_hint_after_honey.png",
+            "/workspace/playtests/door2-shots/leg11_22_twins_post_honey.png",
+            "/workspace/playtests/door2-shots/leg11_23_twins_choices_post_honey.png",
+            "/workspace/playtests/door2-shots/leg11_24_stomachache_plan.png",
+            "/workspace/playtests/door2-shots/leg11_25_twins_cutscene.png",
+            "/workspace/playtests/door2-shots/leg11_26_father_leaving.png",
+            "/workspace/playtests/door2-shots/leg11_29_lab_door_facing.png",
+            "/workspace/playtests/door2-shots/leg11_34_back_upstairs.png",
+            "/workspace/playtests/door2-shots/leg11_37_face_stairs.png"
+          ],
+          "observed_action": "Compared twins' '[E] Tell them the plan' dialogue before and after hiding the kitchen honey jar (rooms.manor.honey=true) in Tol Manor (w=0).",
+          "timestamp": "2026-12-28T02:46:09Z"
         }
       ]
     }
