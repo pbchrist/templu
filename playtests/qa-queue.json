@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T08:56:49Z",
+  "updated_at": "2026-12-28T09:29:18Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -3811,6 +3811,68 @@
       "fix_direction": "Verify the Rift secondary camera / render target lighting, clip planes, and world-swap mask for the Tol Manor kitchen stool Rift so the alternate-world table/stool/bowl renders visibly inside the circular crack (and if asking the mother is a prerequisite before the Rift reveals the bowl, either block opening the Rift with an informative line or render the alternate-world room dimly rather than a flat #090200 black disk).",
       "created_at": "2026-12-28T08:56:49Z",
       "updated_at": "2026-12-28T08:56:49Z"
+    },
+    {
+      "id": "QA-086",
+      "title": "Tol Manor (RUN HOME, w=1): Progression blocked — Mother's '[E] Where's Hort?' prompt repeats Sory'n's line with no reply or state change, and stool Rift fails to solve RUN HOME",
+      "finding_class": "verified_functional_bug",
+      "severity": "Blocker",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-w1-run-home-mother-dialogue-loop-and-stool-rift-no-solve",
+      "location": {
+        "room": "manor/dining+kitchen (w=1)",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor ground-floor dining room (Mother NPC) and kitchen (round wooden stool at end of green-and-white striped table)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced on RTX 4060 Ti at 64.68 FPS (0 missed frames, 0 pageerrors) during Door 2 Leg 42 blind playtest (steps 2011-2122). Followed HINT ('Ask Kolso and your mother, then try the Rift on the stool at the end of the kitchen table.') step-by-step: exhausted Kolso, approached Mother in the dining room and pressed E six times across >4s + Space, then tested dead-on Rift (R + mouse sweep/drag + click + E) on both ends of the kitchen table and in front of Mother. RUN HOME never advances; rooms.manor stays {'at': 'window', 'honey': True} and solved remains 9 rooms."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "In-game HINT in Tol Manor (w=1) states: 'Ask Kolso and your mother, then try the Rift on the stool at the end of the kitchen table.' (playtests/evidence/qa-086-manor-w1-run-home-hint.png).",
+          "Approaching Mother in the dining room shows prompt '[E] Where's Hort?'. Pressing E displays SORY'N: 'And now Hort's gone! Like he never existed!' but Mother never responds; pressing E six times and waiting 4+ seconds / pressing Space leaves the prompt stuck on '[E] Where's Hort?' and leaves rooms.manor unchanged at {'at': 'window', 'honey': True} (playtests/evidence/qa-086-manor-w1-mother-prompt-loop.png).",
+          "Standing dead-on at the round wooden stool at the end of the kitchen table (and also in front of Mother in the dining room) and pressing R opens a 100% solid black circular Rift (playtests/evidence/qa-086-manor-w1-rift-black-dining.png); dragging/clicking/pressing E only triggers 'SORY'N: Only smoke.' / 'You've only ever held it up for yourself.' and never solves RUN HOME (solved remains ['before', 'rock', 'morning', 'street', 'hammer', 'gold', 'archives', 'five', 'brine']).",
+          "Observer console log records 3 cycles of 'WARNING: Too many active WebGL contexts. Oldest context will be lost.' followed by 'THREE.WebGLRenderer: Context Lost.' and 'THREE.WebGLRenderer: Context Restored.', and the Map overlay's bottom-left Rift preview circle also renders solid black."
+        ],
+        "inferences": [
+          "Either Mother's '[E] Where's Hort?' interaction fails to advance the RUN HOME quest flag (blocking the stool Rift solve condition), or the Rift interaction itself fails to register/render after WebGL context loss (or both together)."
+        ],
+        "open_questions": [
+          "Whether 'You've only ever held it up for yourself.' indicates a missing secondary-actor Rift trigger or a generic fallback line when the RUN HOME prerequisite flag was not set by Mother's dialogue."
+        ]
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "In Door 2 (The Furbidden Voyd), enter Tol Manor (place='manor', w=1) with 9 rooms solved ('before'..'brine') and RUN HOME active on the Map.",
+          "Talk to Kolso in the kitchen at the spare stool.",
+          "Walk into the dining room, stand beside Mother (white cat with pearls) until '[E] Where's Hort?' appears, and press E repeatedly (and wait for dialogue to finish).",
+          "Return to the round wooden stool at the end of the kitchen table, press R to open the Rift, drag across the stool, and click / press E."
+        ],
+        "expected": "Mother replies to 'Where's Hort?' and advances the RUN HOME state; opening and using the Rift on the kitchen stool reveals the alternate-world clue and solves RUN HOME ('manor' added to solved).",
+        "actual": "Mother never replies (Sory'n's line repeats and '[E] Where's Hort?' stays active with rooms.manor stuck at {'at': 'window', 'honey': True}), the Rift renders as a solid black circle, and interacting at the stool only plays 'Only smoke.' / 'You've only ever held it up for yourself.' without solving RUN HOME. Player must bypass via Map to reach THE FURBIDDEN STACKS."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-086-manor-w1-run-home-hint.png",
+          "playtests/evidence/qa-086-manor-w1-mother-prompt-loop.png",
+          "playtests/evidence/qa-086-manor-w1-rift-black-dining.png"
+        ],
+        "console_errors": [
+          "WARNING: Too many active WebGL contexts. Oldest context will be lost.",
+          "THREE.WebGLRenderer: Context Lost.",
+          "THREE.WebGLRenderer: Context Restored."
+        ],
+        "run_id": "door2_motor_leg21-1798434099-76f50652"
+      },
+      "fix_direction": "Ensure Mother's '[E] Where's Hort?' interaction plays her full reply and persists the RUN HOME dialogue flag in rooms.manor, fix the WebGL context leak / Rift secondary render target so the Rift displays the alternate-world scene instead of solid black, and verify the stool Rift trigger solves RUN HOME cleanly.",
+      "created_at": "2026-12-28T09:29:18Z",
+      "updated_at": "2026-12-28T09:29:18Z"
     }
   ],
   "human_tickets": [],
