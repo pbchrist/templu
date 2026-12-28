@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T02:46:09Z",
+  "updated_at": "2026-12-28T03:01:17Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2733,6 +2733,75 @@
           ],
           "observed_action": "Compared twins' '[E] Tell them the plan' dialogue before and after hiding the kitchen honey jar (rooms.manor.honey=true) in Tol Manor (w=0).",
           "timestamp": "2026-12-28T02:46:09Z"
+        }
+      ]
+    },
+    {
+      "title": "Tol Manor servants' staircase mid-landing displays large dark elliptical shadow/projection artifact across plaster wall and stair opening",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "Audio/Visual",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-servants-stairs-midlanding-dark-elliptical-shadow-artifact",
+      "location": {
+        "room": "manor/servants (W0)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor servants' staircase mid-landing between first and second flights (place='manor', door='servants', w=0)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Captured directly in live hardware-rendered WebGL gameplay during Door 2 Leg 12 when climbing the first flight of the servants' staircase."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Climbing the first flight of the Tol Manor servants' staircase to the mid-landing renders a wide, soft-edged dark elliptical shadow/projection band across the cream plaster wall and extending across the open stair overlook above the kitchen (leg12_35_climb_stairs.png).",
+          "Hardware WebGL was active (NVIDIA GeForce RTX 3090 via ANGLE OpenGL ES 3.2) with zero pageerror or requestfailed events."
+        ],
+        "simulated_judgments": [
+          "Cosmetic lighting/shadow-frustum or contact-shadow decal projection issue that does not block progression but visibly breaks wall/stair immersion."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), enter Tol Manor via the servants' entrance in w=0 (place='manor', door='servants').",
+        "Walk past the kitchen to the servants' staircase and climb the first flight to the mid-landing facing the plaster wall and kitchen cutout.",
+        "Observe the large dark elliptical shadow band projected across the vertical plaster wall and open stair cutout."
+      ],
+      "fix_direction": "Inspect light shadow-map frustum bounds or character/prop contact-shadow plane placement on the Tol Manor servants' staircase mid-landing so shadows do not project horizontally across the plaster wall and stair opening.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0)",
+        "timestamp": "2026-12-28T03:01:17Z",
+        "observed_action": "Climbed the first flight of the Tol Manor servants' staircase from the kitchen level toward the upstairs hallway.",
+        "expected": "Clean, consistent sconce/ambient lighting on the mid-landing plaster wall and stair railing cutout.",
+        "actual": "A large dark elliptical shadow/projection artifact stretches across the plaster wall and bleeds visually into the stair opening above the kitchen.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg12_35_climb_stairs.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-070",
+      "fingerprint": "c2f0ce0a4e8c067c",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor servants' staircase mid-landing between first and second flights (place='manor', door='servants', w=0)",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg12_35_climb_stairs.png"
+          ],
+          "observed_action": "Climbed the first flight of the Tol Manor servants' staircase from the kitchen level toward the upstairs hallway.",
+          "timestamp": "2026-12-28T03:01:17Z"
         }
       ]
     }
