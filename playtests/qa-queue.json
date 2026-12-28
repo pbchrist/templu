@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T07:45:17Z",
+  "updated_at": "2026-12-28T08:56:49Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -3755,6 +3755,62 @@
       "fix_direction": "Add camera collision/dither-fade on hanging robe meshes and upper closet shelves (or pull camera closer/overhead inside small alcoves), and widen the closet doorway collider clearance slightly so players cannot get disoriented or snagged on the jamb.",
       "created_at": "2026-12-28T08:43:11Z",
       "updated_at": "2026-12-28T08:43:11Z"
+    },
+    {
+      "id": "QA-085",
+      "title": "Tol Manor (RUN HOME, w=1): Rift portal opened on the kitchen stool renders 100% solid flat #090200 black inside the crack instead of the alternate-world view",
+      "finding_class": "verified_functional_bug",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Audio/Visual",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-w1-kitchen-stool-rift-portal-renders-solid-black-interior",
+      "location": {
+        "room": "manor/kitchen (w=1)",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor ground-floor kitchen, wooden stool at the end of the green-and-white striped table near Kolso"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced on RTX 4060 Ti at 66.6 FPS (0 missed frames, 0 new console/pageerrors) during Door 2 Leg 39 blind playtest. Pressing R at the stool at the end of the kitchen table opens the glowing Rift circle with prompt 'Move the mouse to drag the crack. [R] to let it seal.', but the entire circular interior renders solid uniform RGB(9, 2, 0) (#090200) across a 300x300 center sample (min=max=mean=[9,2,0]), even as the mouse sweeps across x=150..1050 and the rim glow flips orange/blue."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Standing at the wooden stool at the end of the green-and-white striped kitchen table (place='manor', w=1) and pressing R opens the Rift overlay with prompt 'Move the mouse to drag the crack. [R] to let it seal.' (playtests/evidence/qa-085-manor-w1-stool-rift-black-interior.png).",
+          "Pixel inspection of the center 300x300 region inside the Rift circle shows uniform RGB [9, 2, 0] (min=[9,2,0], max=[9,2,0], mean=[9,2,0]) — zero alternate-world geometry, table, stool, or bowl is visible inside the Rift.",
+          "Sweeping the mouse across the viewport (x=150..1050, y=350..450) causes the outer rim glow to flip between orange and blue and dismisses the top prompt, yet the interior remains 100% solid flat #090200 black and sealing with R leaves RUN HOME unsolved.",
+          "The in-game HINT reads: 'Ask Kolso and your mother, then try the Rift on the stool at the end of the kitchen table.' Opening the Rift after asking Kolso produces a completely black portal interior with no visual feedback of what the crack is revealing."
+        ],
+        "inferences": [
+          "Either the alternate-world Rift render target / camera mask for the kitchen stool Rift is unlit, mispositioned inside opaque geometry, or failing to composite into the circular mask on w=1, leaving the player completely blind during the Rift inspection."
+        ],
+        "open_questions": [
+          "Does asking the player's mother first change whether the alternate-world scene renders inside the stool Rift, or is the Rift interior render target broken regardless?"
+        ]
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "In Door 2 (The Furbidden Voyd), reach Tol Manor (place='manor', w=1) with 9 rooms solved ('before'..'brine').",
+          "Descend the grand staircase to the ground-floor kitchen and talk to Kolso at the stool ('[E] Whose stool is that?' -> 'That? That's the spare. Nobody sits there, muffin.').",
+          "Stand facing the wooden stool at the end of the green-and-white striped kitchen table and press R to open the Rift.",
+          "Move the mouse across the viewport to drag the crack."
+        ],
+        "expected": "The circular Rift crack reveals the alternate-world view of the kitchen table/stool (showing the bowl clue from 'He used to set out a bowl at one stool.') so the player can visually inspect and align the crack.",
+        "actual": "The circular Rift interior renders as 100% solid uniform #090200 black (RGB 9,2,0) with only the glowing orange/blue outer rim visible around the dark disk; sweeping the mouse flips the rim glow but reveals nothing inside the Rift."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-085-manor-w1-stool-rift-black-interior.png"
+        ],
+        "console_errors": [],
+        "run_id": "door2_motor_leg21-1798434099-76f50652"
+      },
+      "fix_direction": "Verify the Rift secondary camera / render target lighting, clip planes, and world-swap mask for the Tol Manor kitchen stool Rift so the alternate-world table/stool/bowl renders visibly inside the circular crack (and if asking the mother is a prerequisite before the Rift reveals the bowl, either block opening the Rift with an informative line or render the alternate-world room dimly rather than a flat #090200 black disk).",
+      "created_at": "2026-12-28T08:56:49Z",
+      "updated_at": "2026-12-28T08:56:49Z"
     }
   ],
   "human_tickets": [],
