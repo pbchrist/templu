@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T04:05:00-06:00",
+  "updated_at": "2026-12-28T04:19:00-06:00",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -3929,6 +3929,164 @@
       "fix_direction": "When 'TRY THIS PLACE AGAIN' is clicked on 'ONE TURN TOO MANY', restore turns to a safe floor below the 24-turn cap (e.g., min(room_entry_turns, max_turns - 3)) or grant per-room turn forgiveness so late-game rooms can never be permanently softlocked at turns=23.",
       "created_at": "2026-12-28T10:05:00Z",
       "updated_at": "2026-12-28T10:05:30Z"
+    },
+    {
+      "id": "QA-088",
+      "title": "Mobile (360×800 Android Chrome): Root 1.25× large-text scaling (html font-size: 125%) is ignored across Title Screen, 4-Door Picker, Map overlay, and Room 1 HUD",
+      "finding_class": "verified_functional_bug",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "mobile-360x800-root-font-size-125-ignored-px-units",
+      "location": {
+        "room": "title / map / before (mobile 360x800)",
+        "world": 0,
+        "door": "begin",
+        "precise_location": "Title Screen & 4-Door Picker, Map parchment overlay, and Room 1 (The Proving Ground / before) HUD at 360×800 DPR 2 with html { font-size: 125% }"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced live on Beastmaster RTX 4060 Ti at 360×800 DPR 2 (Android Chrome SM-A115U UA). Injecting html { font-size: 125% !important } changed documentElement computed font-size from 16px to 20px, yet produced 0.0% pixel diff on Title Screen and Map overlay and 0px computed font-size change on Room 1 HUD text (Title: 40px, Door buttons: 16.8px, Map text: 21px, Room 1 HUD prompt: 18px, MAP button: 11.88px)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Title Screen 1.0× vs 1.25× root font-size produced 0.0% pixel diff (playtests/evidence/qa-088-mobile-title-100.png vs qa-088-mobile-title-125-unchanged.png); Begin/door buttons remained 16.8px and title remained 40px.",
+          "Map overlay 1.0× vs 1.25× root font-size produced 0.0% pixel diff (playtests/evidence/qa-088-mobile-map-125-unchanged.png); 'The Proving Ground' and body text remained 21px, Stop Here/Back remained 16.8px.",
+          "Inside Room 1 iframe (rooms/before/index.html), injecting html { font-size: 125% !important } left #hint at 18px and #menu (MAP) at 11.88px."
+        ],
+        "inferences": [
+          "UI typography uses fixed px or vw units rather than rem units relative to root font-size, so Android Chrome users with enlarged system text settings receive no text scaling."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Open https://pbchrist.github.io/templu/ on Android Chrome (360×800 viewport, DPR 2).",
+          "Simulate Android system large-text scaling by setting html { font-size: 125% }.",
+          "Inspect Title Screen, 4-Door Picker, Room 1 (before) HUD, and Map overlay."
+        ],
+        "expected": "Text across Title Screen, Door Picker, HUD prompts, and Map overlay should scale proportionally (~1.25×) with root font-size while remaining cleanly wrapped and unclipped within 360px width.",
+        "actual": "0% text scaling occurs on Title Screen, 4-Door Picker, Map overlay, and Room 1 HUD; all computed font sizes remain identical in px."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-088-mobile-title-100.png",
+          "playtests/evidence/qa-088-mobile-title-125-unchanged.png",
+          "playtests/evidence/qa-088-mobile-map-125-unchanged.png"
+        ],
+        "console_errors": [],
+        "run_id": "mobile-android-360x800-2026-12-28"
+      },
+      "fix_direction": "Convert UI font-size declarations (Title, Door Picker, Map overlay, HUD buttons, dialogue, and prompts) from fixed px/vw to rem-based clamp() values so Android Chrome large-text settings scale legibly without horizontal overflow.",
+      "created_at": "2026-12-28T10:19:00Z",
+      "updated_at": "2026-12-28T10:19:00Z"
+    },
+    {
+      "id": "QA-089",
+      "title": "Mobile (360×800 Android Chrome): Top-left MAP HUD button is undersized (51×33px, 11.88px text) and low-contrast on sunlit rock, and #act interact button (41px height) is below 44px touch-target minimum",
+      "finding_class": "probable_usability_issue",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "mobile-360x800-map-and-act-buttons-below-44px-low-contrast",
+      "location": {
+        "room": "before (The Proving Ground, mobile 360x800)",
+        "world": 0,
+        "door": "begin",
+        "precise_location": "Top-left button#menu ('Map') and bottom-center button#act ('Stand beside Leba' / 'Talk to Chartru’el') in Room 1 at 360×800 DPR 2"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Measured directly via DOM getBoundingClientRect() and computed styles during live coarse-pointer Android Chrome playtest on RTX 4060 Ti (60.3 FPS). button#menu measured 51×33 CSS px with 11.88px muted lavender text (rgb(185,170,200)) on rgba(12,7,20,0.6), blending into sunlit cliff rock; button#act measured 165×41 and 164×41 CSS px."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "button#menu ('Map') at (14, 12) measured 51×33 CSS px (height 11px below WCAG/Android 44×44 touch target guideline), fontSize 11.88px, color rgb(185,170,200), background rgba(12,7,20,0.6) (playtests/evidence/qa-089-mobile-hud-map-act-targets.png).",
+          "button#act ('Stand beside Leba' and 'Talk to Chartru’el') measured 165×41 and 164×41 CSS px (3px below 44px minimum height) (playtests/evidence/qa-089-mobile-ceremony-talk-target.png)."
+        ],
+        "inferences": [
+          "On a small Android phone held outdoors or at arm's length (e.g. Samsung Galaxy A11), the 33px-tall faint MAP button is easy to miss visually and awkward to tap reliably."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Open https://pbchrist.github.io/templu/ on Android Chrome (360×800, pointer: coarse).",
+          "Tap Begin to enter The Proving Ground (before).",
+          "Inspect top-left MAP button and walk to Leba / Chartru’el to reveal bottom-center #act button."
+        ],
+        "expected": "Primary mobile HUD buttons (MAP and #act) should be at least 44×44 CSS px with high-contrast scrim and >= 14px legible text.",
+        "actual": "MAP button is 51×33 CSS px with 11.88px low-contrast text over bright textured rock; #act button is 41px tall."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-089-mobile-hud-map-act-targets.png",
+          "playtests/evidence/qa-089-mobile-ceremony-talk-target.png"
+        ],
+        "console_errors": [],
+        "run_id": "mobile-android-360x800-2026-12-28"
+      },
+      "fix_direction": "Give button#menu min-width: 48px, min-height: 44px, >= 14px bright cream text, and a darker scrim/border on mobile; bump button#act min-height to >= 48px with slightly larger padding.",
+      "created_at": "2026-12-28T10:19:00Z",
+      "updated_at": "2026-12-28T10:19:00Z"
+    },
+    {
+      "id": "QA-090",
+      "title": "Mobile (360×800 Android Chrome): Invisible left-thumb walk zone shows no virtual joystick/thumb visual feedback on touch-hold, and fine-pointer touch devices fall back to unplayable WASD/SPACE prompts",
+      "finding_class": "probable_usability_issue",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "Controls/3D",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "mobile-360x800-no-visual-joystick-and-fine-pointer-touch-fallback",
+      "location": {
+        "room": "before (The Proving Ground, mobile 360x800)",
+        "world": 0,
+        "door": "begin",
+        "precise_location": "Left-half touch movement zone during touchstart/touchmove hold, and touch-capable mobile viewport when matchMedia('(pointer: coarse)') is false"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified in two live runs on RTX 4060 Ti at 360×800 DPR 2: (1) With pointer: coarse + maxTouchPoints=5, left-thumb walking works smoothly at 60.3 FPS, but holding the left thumb at (80,680) renders zero joystick ring/nub or deadzone feedback (qa-090-mobile-touch-hold-no-joystick.png). (2) On a touch-capable 360×800 viewport where ontouchstart is true but (pointer: coarse) is false (e.g. Android tablet with mouse or Chromebook touchscreen), the game displays desktop '[W][A][S][D] to walk' / '[SPACE] to go on' prompts and left-thumb drag rotates the camera instead of walking (qa-090-mobile-fine-pointer-wasd-fallback.png)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "With (pointer: coarse) = true, prompt updates to 'Left thumb walks. Right thumb looks around.' and left-thumb drag walks Sory'n smoothly to Leba, but DOM and screenshot during active touchStart hold show zero visual joystick/ring indicator (playtests/evidence/qa-090-mobile-touch-hold-no-joystick.png).",
+          "With ontouchstart = true and is_mobile = true at 360×800 when (pointer: coarse) = false, HUD shows '[W][A][S][D] to walk.' and '[SPACE] to go on.' and dragging left-bottom (80,680 -> 80,580) tilts the 3D camera skyward instead of walking (playtests/evidence/qa-090-mobile-fine-pointer-wasd-fallback.png)."
+        ],
+        "inferences": [
+          "Mobile touch movement appears gated solely on matchMedia('(pointer: coarse)'), and relies on an invisible touch zone without an on-touch thumb ring."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Open https://pbchrist.github.io/templu/ on Android Chrome (360×800, pointer: coarse), tap Begin, and hold/drag left thumb on bottom-left.",
+          "Observe no visual joystick ring or directional nub appears while holding.",
+          "Separately, open at 360×800 with touch enabled but pointer: fine (hybrid touch device) and attempt left-thumb walk drag."
+        ],
+        "expected": "A subtle translucent floating joystick ring/nub should appear under the left thumb while held, and touch-drag movement should activate on actual touchstart events even on hybrid fine-pointer touch devices.",
+        "actual": "No visual joystick feedback appears on touch-hold, and hybrid touch devices with pointer: fine receive desktop WASD/SPACE prompts with no touch walking."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-090-mobile-touch-hold-no-joystick.png",
+          "playtests/evidence/qa-090-mobile-fine-pointer-wasd-fallback.png"
+        ],
+        "console_errors": [],
+        "run_id": "mobile-android-360x800-2026-12-28"
+      },
+      "fix_direction": "Render a subtle translucent floating ring + thumb nub at the left-thumb touchstart origin while active, and switch input mode dynamically on first touchstart event rather than gating strictly on (pointer: coarse).",
+      "created_at": "2026-12-28T10:19:00Z",
+      "updated_at": "2026-12-28T10:19:00Z"
     }
   ],
   "human_tickets": [],
