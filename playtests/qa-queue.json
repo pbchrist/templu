@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T17:07:00Z",
+  "updated_at": "2026-12-28T17:48:00Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -4253,6 +4253,63 @@
       "fix_direction": "Seal the Tol Manor brick basement stairwell collision bounds (overlap/thicken wall colliders along the stair run and landing junction) and add an out-of-bounds safety respawn check if the player leaves the manor interior envelope.",
       "created_at": "2026-12-28T17:07:00Z",
       "updated_at": "2026-12-28T17:07:00Z"
+    },
+    {
+      "id": "QA-094",
+      "title": "Grand Hall (The Cracked Hammer, w=1): Clicking GO ON to resume a mid-room Hall save crashes the Chrome renderer tab (Target crashed) — permanent save-state brick",
+      "finding_class": "verified_functional_bug",
+      "severity": "Blocker",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "hall-go-on-resume-mid-room-renderer-target-crashed-save-brick",
+      "location": {
+        "room": "hall (Grand Hall / The Cracked Hammer)",
+        "world": 1,
+        "door": "both",
+        "precise_location": "Title screen GO ON resume when localStorage['nyandor-game'].now.place === 'hall' with rooms.hall = { begun: true, pike: 'mended', learned: true }"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced 4/4 consecutive times during Door 3 (Both) Leg 14 on RTX 4060 Ti (8,410 MiB free VRAM, 12 GiB available system RAM): once on the existing Leg 8-13 daemon (run-1798475461-70e0ab02) and 3 times on brand-new fresh Chrome sessions (run-1798479911-cb583bed, run-1798479941-d418846e, run-1798479998-8fc435d6). Clicking GO ON loads a white-washed canvas with a broken image icon in top-left, dimmed MAP button, and a faded standalone 'THE CRACKED HAMMER / Which have you read?' overlay leaking through (qa-094-hall-resume-crash.png), then freezes/crashes the Chrome renderer within 2-6 seconds ('Error: Page.evaluate: Target crashed')."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Saved Door 3 (Both) state in localStorage['nyandor-game'] had place='hall', w=1, turns=0, solved=['before','rock','morning','street'], rooms.hall={'begun':true,'pike':'mended','learned':true}.",
+          "After reloading https://pbchrist.github.io/templu/ and clicking GO ON, attempt 1 (existing daemon) rendered a solid white canvas with a broken image icon in top-left and disabled MAP (playtests/evidence/qa-094-hall-resume-white.png) and deadlocked the renderer.",
+          "Attempts 2, 3, and 4 on freshly restarted Chrome sessions (RTX 4060 Ti with 8,410 MiB free VRAM and 12 GiB available RAM) reproduced the crash 100% of the time: attempt 3 captured a faded 'THE CRACKED HAMMER / Which have you read? / Neither book / The Furbidden Voyd / The Divergent Path / SECOND PUZZLE / SOUND ON' overlay leaking over a white background at T+1.5s (playtests/evidence/qa-094-hall-resume-crash.png) before hanging, and attempts 2 and 4 terminated with 'Error: Page.evaluate: Target crashed' even without calling telemetry during load.",
+          "A player in this state cannot resume via GO ON; their only unbricked title-screen option is START AGAIN (wiping all progress)."
+        ],
+        "inferences": [
+          "Resuming into 'hall' via GO ON with mid-room state (begun=true, pike='mended', learned=true) either triggers an infinite/re-entrant initialization loop or WebGL context/resource exhaustion inside the Cracked Hammer iframe during restore, crashing the renderer tab and briefly exposing the iframe's standalone title overlay."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Play Door 3 (Both) through before, rock, morning, and street into Grand Hall (hall / The Cracked Hammer), mend the pike-head, and learn the Rift (rooms.hall = { begun: true, pike: 'mended', learned: true }, turns: 0).",
+          "Reload https://pbchrist.github.io/templu/ (e.g., after a WebGL Context Lost QA-057 or closing/reopening the tab).",
+          "On the title screen ('You were at the great hall. You have met 9 cats.'), click GO ON.",
+          "Wait 2-6 seconds and observe the screen and tab responsiveness."
+        ],
+        "expected": "GO ON cleanly restores Sory'n inside the Grand Hall with WebGL rendering at 60 FPS, pike='mended' and learned=true preserved, and no standalone iframe title overlay.",
+        "actual": "The screen turns white with a broken image icon in the top-left, disabled MAP, and a faded standalone 'THE CRACKED HAMMER / Which have you read?' overlay leaking through, then the browser renderer tab freezes/crashes ('Page.evaluate: Target crashed') 4/4 times — permanently bricking the save."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-094-hall-resume-crash.png",
+          "playtests/evidence/qa-094-hall-resume-white.png"
+        ],
+        "console_errors": [
+          "Error: Page.evaluate: Target crashed"
+        ],
+        "run_id": "run-1798479998-8fc435d6"
+      },
+      "fix_direction": "Debug the Grand Hall (hall / The Cracked Hammer) GO ON resume path when rooms.hall has mid-room progress (begun=true, pike='mended', learned=true): prevent the standalone iframe title overlay from rendering/initializing in wrapper mode, fix whatever infinite loop or WebGL/memory spike crashes the renderer on restore, and add automated save/resume regression coverage for every room's mid-progress state.",
+      "created_at": "2026-12-28T17:48:00Z",
+      "updated_at": "2026-12-28T17:48:00Z"
     }
   ],
   "human_tickets": [],
