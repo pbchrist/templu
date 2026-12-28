@@ -51,6 +51,13 @@ class Tests(unittest.TestCase):
         r=self.run_frames([Image.new("L",(160,100),0),Image.new("L",(160,100),255)],{"keys":["w"]})
         self.assertEqual(r["reason"],"scene_change")
 
+    def test_high_contrast_translation_not_scene_cut(self):
+        from PIL import ImageChops
+        x=texture()
+        frames=[ImageChops.offset(x,i*7,0) for i in range(10)]
+        r=self.run_frames(frames,{"keys":["w"],"duration_ms":650})
+        self.assertEqual(r["reason"],"duration")
+
     def test_watch(self):
         x=Image.new("L",(160,100),20); y=x.copy()
         ImageDraw.Draw(y).rectangle((15,10,70,30),fill=200)

@@ -80,6 +80,16 @@ def difference(before, after, box):
     return sum(hist[20:]) / (delta.width * delta.height), ImageStat.Stat(delta).mean[0]
 
 
+def histogram_shift(before, after):
+    # Coarse luminance distribution changes differentiate many hard cuts from
+    # ordinary camera translation across high-contrast scenery.
+    def bins(img):
+        h = region(img, (.05,.08,.95,.92)).histogram()
+        total = sum(h)
+        return [sum(h[i:i+16])/total for i in range(0,256,16)]
+    return sum(abs(a-b) for a,b in zip(bins(before),bins(after)))/2
+
+
 def spatial_motion(before, after):
     # Exclude screen margins; require distributed motion instead of one animated sprite.
     scores = []
@@ -137,7 +147,7 @@ def drive(command, capture, down, up, wait, clock=time.perf_counter):
             if gap > max(500, 3*command.sample_ms):
                 reason = "capture_slow"
                 break
-            if changed > .72 and mean > 24:
+            if changed > .72 and mean > 24 and histogram_shift(previous, current) > .30:
                 reason = "scene_change"
                 break
             if command.watch and watched > .24:
