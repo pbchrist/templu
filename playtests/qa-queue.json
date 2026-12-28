@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T00:15:05Z",
+  "updated_at": "2026-12-28T00:54:35Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2332,6 +2332,95 @@
           ],
           "observed_action": "Tested both Archives door (W1/W2) and side staircase (W1) after completing pike and hammer puzzles.",
           "timestamp": "2026-12-28T00:15:05Z"
+        }
+      ]
+    },
+    {
+      "title": "Pressing E on Grand Hall '[E] Up the stairs' after rift-turning from World 1 while carrying the candle causes total permanent input freeze",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-square-stair-freeze-after-rift-turn-holding-candle",
+      "location": {
+        "room": "hall (W2)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall square-stair alcove ('[E] Up the stairs') in World 2 (w=0) immediately after turning rift from World 1 while holding the candle"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed during blind playtest: picked up the candle in World 1 (step_4495.png), triggered 'Out here there's too much light.' (step_4504.png), turned the rift to World 2 (step_4507.png, turns=10/size=10), walked to '[E] Up the stairs' (step_4530.png), and pressed E. Both '[E] Up the stairs' and the HINT button vanished (step_4533.png), room stayed 'hall', and all movement/camera/cancel inputs (W/A/S/D, ArrowRight, Space, Escape) stopped responding permanently (step_4550.png) with 64 FPS and zero console/page errors. Only MAP -> STOP HERE -> GO ON recovered (step_4561.png), after which '[E] Up the stairs' in World 2 properly displayed 'Magicians only.' without freezing (step_4564.png)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_4495.png: Picked up the candle in World 1 Grand Hall ('It shows what was covered up.').",
+          "step_4504.png: Carrying candle to the right wall showed 'Out here there's too much light.'.",
+          "step_4507.png: Rift-turned from World 1 to World 2 (w=0, pink tunic) while holding the candle; candle vanished visually.",
+          "step_4530.png: Walked into the square-stair alcove showing '[E] Up the stairs' and HINT button.",
+          "step_4533.png & step_4550.png: Pressing E hid '[E] Up the stairs' and HINT, did not change room (place='hall'), and permanently froze all keyboard inputs (D, W, Space, Escape, ArrowRight) while canvas remained at ~64 FPS with 0 pageerrors.",
+          "step_4561.png & step_4564.png: MAP -> STOP HERE -> GO ON restored control; pressing E on '[E] Up the stairs' in World 2 then cleanly showed 'Magicians only.' with no freeze."
+        ],
+        "simulated_judgments": [
+          "A blind player following the candle clue ('Out here there's too much light.') naturally rift-turns while holding the candle and tries the stair alcove; hitting a silent total input freeze with no error forces a manual MAP reload."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), reach Templu Grand Hall (hall/square) in World 1 after unlocking the Archives stairwell and learning the R rift-pull.",
+        "Pick up the candle from the stool to the right of the stone door ('[E] Take the candle').",
+        "While holding the candle, perform a rift turn (hold R + drag left-to-right) from World 1 to World 2.",
+        "Walk into the square-stair alcove on the far wall until '[E] Up the stairs' appears and press E.",
+        "Attempt to move or turn with W/A/S/D, ArrowLeft/ArrowRight, Space, or Escape."
+      ],
+      "fix_direction": "Ensure carried-item state (candle) is cleanly cleared or transferred across a rift turn and cannot leave the interaction/transition lock stuck when triggering a blocked door or stair prompt ('Magicians only.').",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall (W2)",
+        "timestamp": "2026-12-28T00:52:00Z",
+        "observed_action": "Picked up candle in W1, rift-turned to W2, walked to '[E] Up the stairs' and pressed E.",
+        "expected": "Either transition up the stairs or display 'Magicians only.' and immediately return control to the player.",
+        "actual": "'[E] Up the stairs' and HINT vanished, room stayed 'hall', and all movement/camera/cancel keys permanently froze until MAP -> STOP HERE -> GO ON.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_4495.png",
+          "/workspace/playtests/door2-shots/step_4504.png",
+          "/workspace/playtests/door2-shots/step_4507.png",
+          "/workspace/playtests/door2-shots/step_4530.png",
+          "/workspace/playtests/door2-shots/step_4533.png",
+          "/workspace/playtests/door2-shots/step_4550.png",
+          "/workspace/playtests/door2-shots/step_4561.png",
+          "/workspace/playtests/door2-shots/step_4564.png"
+        ],
+        "repro_rate": "Once",
+        "console_errors": []
+      },
+      "id": "QA-065",
+      "fingerprint": "32e5ac205c0fa7c2",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall square-stair alcove ('[E] Up the stairs') in World 2 (w=0) immediately after turning rift from World 1 while holding the candle",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_4495.png",
+            "/workspace/playtests/door2-shots/step_4504.png",
+            "/workspace/playtests/door2-shots/step_4507.png",
+            "/workspace/playtests/door2-shots/step_4530.png",
+            "/workspace/playtests/door2-shots/step_4533.png",
+            "/workspace/playtests/door2-shots/step_4550.png",
+            "/workspace/playtests/door2-shots/step_4561.png",
+            "/workspace/playtests/door2-shots/step_4564.png"
+          ],
+          "observed_action": "Picked up candle in W1, rift-turned to W2, walked to '[E] Up the stairs' and pressed E.",
+          "timestamp": "2026-12-28T00:52:00Z"
         }
       ]
     }
