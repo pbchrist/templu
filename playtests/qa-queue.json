@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T11:41:00Z",
+  "updated_at": "2026-12-28T17:07:00Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -4196,6 +4196,63 @@
       "fix_direction": "Swing the bedroom door flush against the wall (or outward into the hall), or add an invisible blocker across the behind-door wedge / shift the white nightstand slightly toward the bed so Sory'n's collider cannot wedge between the door edge and nightstand.",
       "created_at": "2026-12-28T11:41:00Z",
       "updated_at": "2026-12-28T11:41:00Z"
+    },
+    {
+      "id": "QA-093",
+      "title": "Tol Manor (Basement Stairwell, w=1): Wall/stair collider seam allows Sory'n to clip out-of-bounds into exterior void and permanently softlock (Map disabled, cannot re-enter)",
+      "finding_class": "verified_functional_bug",
+      "severity": "Blocker",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-basement-stairwell-collider-seam-oob-void-softlock",
+      "location": {
+        "room": "manor (Tol Manor — brick basement stairwell off green-tiled washroom)",
+        "world": 1,
+        "door": "both",
+        "precise_location": "Upper wall/stairwell seam while climbing back up from the brick basement stair landing toward the green-tiled washroom"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Observed live during Door 3 (Both) Leg 10 on RTX 4060 Ti (run-1798475461-70e0ab02). While climbing back up the brick basement stairs via standard WASD /player/motor navigation, Sory'n clipped cleanly through the stairwell wall seam into the dark void outside the manor (qa093-manor-basement-seam.png -> qa093-manor-oob-void.png -> qa093-manor-oob-exterior.png). All attempts to walk back through the exterior wall stalled (qa093-manor-oob-wall-stall.png), MAP remained dimmed/inaccessible, and only forcing a full URL reload (/observer/goto) recovered the session."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Starting from the brick basement stair landing off the green-tiled washroom in Tol Manor (place='manor', rooms.manor={'at':'seen','blank':1}, w=1), standard WASD navigation climbing back up the stairwell clipped Sory'n through a geometry/collider seam (playtests/evidence/qa093-manor-basement-seam.png -> qa093-manor-oob-void.png).",
+          "After clipping out-of-bounds, Sory'n stood outside the exterior walls of Tol Manor in the unplayable void (playtests/evidence/qa093-manor-oob-exterior.png).",
+          "Sustained movement back into the exterior walls stalled (possible_stall) with no path back inside and MAP visually dimmed/blocked (playtests/evidence/qa093-manor-oob-wall-stall.png).",
+          "Only reloading the live URL (preserving localStorage) recovered Sory'n to the room spawn."
+        ],
+        "inferences": [
+          "The brick basement stairwell wall/floor collision mesh has a gap or unsealed seam at the stair-wall junction that lets the player capsule pass outside the interior bounds while exterior faces remain solid from the outside."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Once",
+        "steps": [
+          "In Tol Manor (place='manor', w=1), descend into the brick basement stairwell off the green-tiled washroom.",
+          "Turn around and climb back up the brick stairs along the stairwell wall edge using standard WASD movement.",
+          "Observe Sory'n clipping through the stairwell wall seam into the void outside the manor.",
+          "Attempt to walk back inside through the exterior wall or use MAP."
+        ],
+        "expected": "Stairwell walls and ceiling/floor junctions are sealed with continuous colliders so Sory'n cannot clip out-of-bounds into the exterior void.",
+        "actual": "Sory'n clips through the basement stairwell seam into the exterior void and is permanently softlocked outside the manor until the page is reloaded."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa093-manor-basement-seam.png",
+          "playtests/evidence/qa093-manor-oob-void.png",
+          "playtests/evidence/qa093-manor-oob-exterior.png",
+          "playtests/evidence/qa093-manor-oob-wall-stall.png"
+        ],
+        "console_errors": [],
+        "run_id": "run-1798475461-70e0ab02"
+      },
+      "fix_direction": "Seal the Tol Manor brick basement stairwell collision bounds (overlap/thicken wall colliders along the stair run and landing junction) and add an out-of-bounds safety respawn check if the player leaves the manor interior envelope.",
+      "created_at": "2026-12-28T17:07:00Z",
+      "updated_at": "2026-12-28T17:07:00Z"
     }
   ],
   "human_tickets": [],
