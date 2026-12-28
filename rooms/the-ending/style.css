@@ -3,7 +3,7 @@
 @font-face{font-family:"IM Fell English";font-style:italic;src:url(../cracked-hammer/fonts/im-fell-english-latin-400-italic.woff2) format("woff2");font-display:swap}
 :root{--ink:#0c0714;--gold:#e8c27a;--cream:#f6ecd6;--mute:#b9aac8;--page:#e9dcc0;--pen:#2c1b14;--cap:"Cinzel",Georgia,serif;--body:"IM Fell English",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--cream);font:400 20px/1.45 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--cream);-webkit-tap-highlight-color:transparent;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{font:400 1.25rem/1.45 var(--body)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus{outline:none}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 kbd{font:400 .74em/1 var(--cap);display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .45em;margin-right:.3em;border:1px solid #e8c27a99;border-radius:4px;background:#0c0714cc;color:var(--gold)}
@@ -30,7 +30,14 @@ body.busy #hint{opacity:0}
 .small button,.small a{color:var(--cream);text-decoration:underline;text-underline-offset:.25em;min-width:44px;min-height:44px}
 .small a{display:inline-grid;place-content:center}
 #other{position:fixed;inset:0;z-index:30;background:#000}#other iframe{width:100%;height:100%;border:0}#other #back{position:absolute;right:16px;top:16px}#other #back.ready{background:var(--gold);color:#201005}
-@media (pointer:coarse){.mouse{display:none}.thumb{display:block}html,body{font-size:18px}}
+@media (pointer:coarse){.mouse{display:none}.thumb{display:block}body{font-size:1.125rem}}
 @media (pointer:coarse){#act{bottom:calc(max(5vh,30px) + 56px)}}
 @media (max-width:640px){#roll{width:11em;top:9vh;bottom:56vh;font-size:.9em}#casebook{top:auto;bottom:88px;max-height:44vh}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+
+/* QA-POLISH */
+#hint{padding:.45em 1.2em;background:#0a0612cc;border:1px solid #e8c27a44;border-radius:6px;box-shadow:0 4px 16px #0008}
+#card.on{background:#080510b8}
+#act{min-height:46px;padding:.45em 1.05em .45em .7em}
+#joy{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:2px solid #e8c27a77;background:#0c07144d;pointer-events:none;z-index:7;opacity:0;transition:opacity .12s}#joy.on{opacity:1}#joy i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#e8c27a99;border:1px solid #fff3d6cc}
+html.touch #rift{display:block}html.touch .mouse{display:none}html.touch .thumb{display:block}

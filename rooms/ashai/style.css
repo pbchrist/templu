@@ -13,3 +13,10 @@
 @media (max-width:520px){#book{padding:1.2em 1.1em}#offer{font-size:1.2em}}
 #fade.slow{transition-duration:3s}
 #talk.on~#act{margin-bottom:6.2em}
+
+/* QA-POLISH */
+#hint{padding:.45em 1.2em;background:#0a0612cc;border:1px solid #e8c27a44;border-radius:6px;box-shadow:0 4px 16px #0008}
+#card.on{background:#080510b8}
+#act{min-height:46px;padding:.45em 1.05em .45em .7em}
+#joy{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:2px solid #e8c27a77;background:#0c07144d;pointer-events:none;z-index:7;opacity:0;transition:opacity .12s}#joy.on{opacity:1}#joy i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#e8c27a99;border:1px solid #fff3d6cc}
+html.touch #rift{display:block}html.touch .mouse{display:none}html.touch .thumb{display:block}

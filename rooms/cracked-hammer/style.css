@@ -2,7 +2,7 @@
 @font-face{font-family:"IM Fell English";src:url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{--ink:#0c0714;--gold:#e8c27a;--cream:#f6ecd6;--mute:#b9aac8;--cap:"Cinzel",Georgia,serif;--body:"IM Fell English",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font:400 20px/1.45 var(--body);-webkit-tap-highlight-color:transparent;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);-webkit-tap-highlight-color:transparent;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{font:400 1.25rem/1.45 var(--body)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:none}:focus{outline:none}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 kbd{font:400 .74em/1 var(--cap);display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .45em;margin-right:.3em;border:1px solid #e8c27a99;border-radius:4px;background:#0c0714cc;color:var(--gold)}
@@ -15,7 +15,14 @@ body.busy #act,body.busy #rift,body.busy #hint{opacity:0;pointer-events:none}
 #card{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;z-index:8;pointer-events:none;opacity:0;transition:opacity .6s;font-size:clamp(1.3rem,3.4vw,2.1rem);padding:0 24px;gap:.8em}#card.on{opacity:1}#card p{margin:0;text-wrap:balance}#card .btn{pointer-events:auto;font-size:1rem}
 .btn{font:400 .84rem/1.2 var(--cap);padding:.95em 1.7em;border:1px solid var(--gold);background:var(--gold);color:#201005;border-radius:3px;touch-action:manipulation}.btn:hover{background:#ffe0a2}.btn:disabled{background:none;color:var(--mute);border-color:#e8c27a55;cursor:default}.btn.quiet{background:none;color:var(--cream);border-color:#e8c27a55}
 #title{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;gap:1.3em;background:#07040c;transition:opacity .7s;padding:24px}#title.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s,visibility 0s .7s}#wait,p.start{margin:0;color:var(--mute)}#title h1{font:400 clamp(2.1rem,6vw,4rem)/1.05 var(--cap);margin:0;color:var(--cream);text-wrap:balance}.keys{margin:0;color:var(--mute);line-height:2.1}.keys kbd:not(:first-child){margin-left:.35em}.row{display:flex;gap:.7em;flex-wrap:wrap;justify-content:center}.thumb{display:none}
-@media (pointer:coarse){#rift{display:block}.mouse{display:none}.thumb{display:block}html,body{font-size:18px}#talk{bottom:calc(max(6vh,34px) + 150px)}}
+@media (pointer:coarse){#rift{display:block}.mouse{display:none}.thumb{display:block}body{font-size:1.125rem}#talk{bottom:calc(max(6vh,34px) + 150px)}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 .choice{display:grid;gap:.6em;width:min(26em,calc(100vw - 48px));margin-top:.4em}.choice .btn{pointer-events:auto;font:400 1.05rem/1.35 var(--body);text-align:center;background:#0c0714d9;color:var(--cream);border-color:#e8c27a88;padding:.7em 1em}.choice .btn:hover{background:#2a1a3a}#card.low{place-content:end center;padding-bottom:max(8vh,48px);font-size:1.1rem;text-shadow:0 1px 3px #000,0 0 14px #000}
 @media (min-width:760px){#hint{max-width:min(38em,calc(100vw - 560px))}}
+
+/* QA-POLISH */
+#hint{padding:.45em 1.2em;background:#0a0612cc;border:1px solid #e8c27a44;border-radius:6px;box-shadow:0 4px 16px #0008}
+#card.on{background:#080510b8}
+#act{min-height:46px;padding:.45em 1.05em .45em .7em}
+#joy{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:2px solid #e8c27a77;background:#0c07144d;pointer-events:none;z-index:7;opacity:0;transition:opacity .12s}#joy.on{opacity:1}#joy i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#e8c27a99;border:1px solid #fff3d6cc}
+html.touch #rift{display:block}html.touch .mouse{display:none}html.touch .thumb{display:block}

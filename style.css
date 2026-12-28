@@ -2,13 +2,14 @@
 @font-face{font-family:"IM Fell English";src:url(rooms/cracked-hammer/fonts/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{--ink:#07040c;--gold:#e8c27a;--cream:#f6ecd6;--mute:#b9aac8;--cap:"Cinzel",Georgia,serif;--body:"IM Fell English",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font:400 20px/1.5 var(--body);-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--cream);-webkit-tap-highlight-color:transparent}body{font:400 1.25rem/1.5 var(--body)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}:focus{outline:none}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 #room,#room iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:var(--ink)}
 /* asleep, but the same size, so nothing has to be made again when she comes back */
 #room iframe{visibility:hidden;pointer-events:none}#room iframe.on{visibility:visible;pointer-events:auto}
 #veil{position:fixed;inset:0;z-index:5;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;display:grid;place-items:center}#veil.on{opacity:1;pointer-events:auto}#veil i{width:9px;height:9px;border-radius:50%;background:#000;opacity:0;box-shadow:0 0 0 1.5px #fff3d6,-3px 0 14px 2px #4b86ff,3px 0 14px 2px #ff8a3c;transition:opacity .5s}#veil.slow i{opacity:1;animation:wait 1.6s ease-in-out infinite alternate}@keyframes wait{to{transform:scale(1.6)}}
-#menu{position:fixed;z-index:4;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));font:400 .66rem/1 var(--cap);padding:.8em 1em;color:var(--mute);background:#0c071499;border:1px solid #e8c27a33;border-radius:3px;opacity:.55}#menu:hover,#menu:focus-visible{opacity:1;color:var(--cream)}
+#menu{position:fixed;z-index:4;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));font:400 .78rem/1 var(--cap);min-width:48px;min-height:44px;padding:.7em 1em;color:var(--cream);background:#0c0714cc;border:1px solid #e8c27a66;border-radius:4px;opacity:.88;text-shadow:0 1px 2px #000}#menu:hover,#menu:focus-visible{opacity:1;border-color:var(--gold);background:#160d24eb}
+#rift-warn{position:fixed;z-index:4;left:max(14px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 52px);display:flex;align-items:center;gap:.55em;padding:.4em .8em;border-radius:4px;background:#0c0714d9;border:1px solid #e8c27a77;color:var(--gold);font:400 .74rem/1.2 var(--cap);pointer-events:none;text-shadow:0 1px 2px #000}#rift-warn i{width:10px;height:10px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #fff3d6,-2px 0 8px 1px #4b86ff,2px 0 8px 1px #ff8a3c;flex:none}#rift-warn.crit{border-color:#ff7b4a;color:#ffd0b8;animation:riftPulse 1.4s ease-in-out infinite alternate}@keyframes riftPulse{from{opacity:.82}to{opacity:1;box-shadow:0 0 14px #ff7b4a55}}
 #title,#travel{position:fixed;inset:0;z-index:6;display:grid;align-content:center;justify-items:center;text-align:center;gap:1.1rem;padding:24px;background:var(--ink);overflow:auto;transition:opacity .7s}
 #title{align-content:safe center}#title.off,#travel.off{opacity:0;pointer-events:none}
 h1{font:400 clamp(2rem,6.4vw,4.4rem)/1.06 var(--cap);margin:0;text-wrap:balance}h2{font:400 clamp(1.5rem,4vw,2.5rem)/1.1 var(--cap);margin:0;color:var(--gold);text-wrap:balance}
@@ -20,7 +21,7 @@ h1{font:400 clamp(2rem,6.4vw,4.4rem)/1.06 var(--cap);margin:0;text-wrap:balance}
 #dot{display:grid;place-items:center;height:min(34vh,300px);width:min(34vh,300px)}#dot i{display:block;width:var(--d,8px);height:var(--d,8px);border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #fff3d6,-3px 0 14px 2px #4b86ff,3px 0 14px 2px #ff8a3c;transition:width .9s cubic-bezier(.3,1.6,.5,1),height .9s cubic-bezier(.3,1.6,.5,1)}
 details{margin-top:1rem;color:var(--mute)}summary{cursor:pointer;font:400 .74rem/2 var(--cap)}.list{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:44rem;padding:.6rem 0}.list .btn{font-size:.72rem;padding:.75em 1.1em}
 @media (max-height:480px){#news{top:12px;left:92px;font-size:.86em}#dot{height:22vh;width:22vh}#title,#travel{gap:.6rem}}
-@media (pointer:coarse){html,body{font-size:18px}}
+@media (pointer:coarse){body{font-size:1.125rem}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 /* what has just become possible */
 #news{position:fixed;z-index:4;left:max(14px,env(safe-area-inset-left));top:150px;transform:translateX(-14px);width:min(80vw,21rem);padding:.8rem 1.2rem;background:#0c0714e0;border:1px solid #e8c27a55;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}#news.on{opacity:1;transform:none}#news b{display:block;font:400 .95rem/1.3 var(--cap);color:var(--gold)}#news span{font-size:1.02rem;line-height:1.35}

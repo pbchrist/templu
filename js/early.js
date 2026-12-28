@@ -4,7 +4,19 @@
 import { DefaultLoadingManager, ImageLoader, Texture, TextureLoader } from '../rooms/cracked-hammer/vendor/three.module.js';
 import { SMALL, LATE, PACKED } from './small.js';
 const root = new URL('../', import.meta.url).href, small = new Map(Object.entries(SMALL)), late = new Set(LATE), queue = [], was = TextureLoader.prototype.load; let open = false, busy = 0;
-const packs = new Map(), fetched = window.fetch, name = (u) => { const at = new URL(window.__moved?.[u] || u, document.baseURI).href; return at.startsWith(root) ? at.slice(root.length) : ''; };
+const MAX_TEX = 2048;
+const packs = new Map(), rawFetch = window.fetch, name = (u) => { const at = new URL(window.__moved?.[u] || u, document.baseURI).href; return at.startsWith(root) ? at.slice(root.length) : ''; };
+// Throttle concurrent network fetches to 6 so Chromium never rejects bursts with net::ERR_INSUFFICIENT_RESOURCES.
+let activeF = 0; const waitF = [];
+function fetched(u, o) {
+  return new Promise((res, rej) => {
+    const run = () => {
+      activeF++;
+      rawFetch(u, o).then((r) => r.arrayBuffer().then((b) => new Response(b, { status: r.status, statusText: r.statusText, headers: r.headers }))).then(res, rej).finally(() => { activeF--; if (waitF.length) waitF.shift()(); });
+    };
+    if (activeF < 6) run(); else waitF.push(run);
+  });
+}
 /** The bytes of one packed file. A pack that fails to arrive is asked for once more, then forgotten so the next asker can try. */
 async function slice(k) {
   const [p, a, n] = PACKED[k], url = `${root}p/${p}.bin`, get = () => fetched(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.arrayBuffer(); });
@@ -31,17 +43,34 @@ TextureLoader.prototype.load = function (u, ok, prog, no) {
   if (late.has(k)) { const t = new Texture(); add({ t, at, k, rank: 3, then: ok }); return t; }
   if (!small.has(k)) return PACKED[k] ? unpack(k, ok, no) : was.call(this, u, ok, prog, no);
   const twin = `s/${small.get(k)}.webp`, then = (t) => { ok?.(t); add({ t, at, k, rank: rank(k) }); };
-  return PACKED[twin] ? unpack(twin, then, no) : was.call(this, root + twin, then, prog, no);
+  return PACKED[twin] ? unpack(twin, then, no) : was.call(this, root + twin, then, no);
 };
 function add(q) { queue.push(q); if (open) next(); }
-function start() { if (open) return; open = true; queue.sort((a, b) => a.rank - b.rank); for (let i = 0; i < 4; i++) next(); }
+function start() { if (open) return; open = true; queue.sort((a, b) => a.rank - b.rank); next(); }
 async function next() {
-  if (busy >= 4 || !queue.length) return; busy++; const q = queue.shift(), im = new Image(); im.decoding = 'async'; im.src = q.at;
-  try { await im.decode(); await turn(); q.t.dispose(); q.t.image = im; q.t.needsUpdate = true; q.then?.(q.t); } catch { /* the twin stays */ }
-  busy--; next();
+  if (busy >= 1 || !queue.length || window.__disposed) return; busy++; const q = queue.shift();
+  try {
+    const im = new Image(); im.decoding = 'async'; im.src = q.at;
+    await im.decode();
+    if (window.__disposed) return;
+    let out = im;
+    const w = im.naturalWidth || im.width || 0, h = im.naturalHeight || im.height || 0;
+    if (Math.max(w, h) > MAX_TEX) {
+      const s = MAX_TEX / Math.max(w, h);
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(w * s));
+      cv.height = Math.max(1, Math.round(h * s));
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      out = cv;
+    }
+    await turn();
+    if (window.__disposed) return;
+    q.t.dispose(); q.t.image = out; q.t.needsUpdate = true; q.then?.(q.t);
+  } catch { /* the twin stays */ }
+  finally { busy--; next(); }
 }
 /** One picture a frame goes to the graphics card, so a step never stalls behind ten of them. */
-let last = Promise.resolve(); const turn = () => last = last.then(() => new Promise((ok) => { const t = setTimeout(ok, 120); requestAnimationFrame(() => { clearTimeout(t); setTimeout(ok, 24); }); }));
-addEventListener('here', () => { window.__early.here = performance.now(); setTimeout(start, 500); }, { once: true });
+let last = Promise.resolve(); const turn = () => last = last.then(() => new Promise((ok) => { const t = setTimeout(ok, 140); requestAnimationFrame(() => { clearTimeout(t); setTimeout(ok, 60); }); }));
+addEventListener('here', () => { window.__early.here = performance.now(); setTimeout(start, 800); }, { once: true });
 setTimeout(start, 30000);
 window.__early = { get left() { return queue.length + busy; } };
