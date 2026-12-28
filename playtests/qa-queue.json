@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T04:19:00-06:00",
+  "updated_at": "2026-12-28T11:23:54Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -630,13 +630,13 @@
         ],
         "observed_action": "Turn back to World 1 (R + drag right) as required to sign the book out at K'aelen's desk.",
         "expected": "TRY THIS PLACE AGAIN guarantees the player has enough remaining rift turns to complete the current room (or the rift-turn budget resets per room / clamps safely below the cap on retry).",
-        "actual": "Turn 2 (size: 21 -> 22) immediately triggers ONE TURN TOO MANY again (d1_2696_second_turn_test.png → d1_2697_second_turn_after.png). Confirmed in read-only post-blind check of js/game.js: Try this place again executes now = copy(mark), restoring the room-entry snapshot with size: 20 unchanged. Because there is no way to reduce size and the Archives requires 2 turns, the player is trapped in an infinite fail loop and forced to click THE FIRST PAGE → Start again, wiping their entire multi-hour save.",
+        "actual": "Turn 2 (size: 21 -> 22) immediately triggers ONE TURN TOO MANY again (d1_2696_second_turn_test.png \u2192 d1_2697_second_turn_after.png). Confirmed in read-only post-blind check of js/game.js: Try this place again executes now = copy(mark), restoring the room-entry snapshot with size: 20 unchanged. Because there is no way to reduce size and the Archives requires 2 turns, the player is trapped in an infinite fail loop and forced to click THE FIRST PAGE \u2192 Start again, wiping their entire multi-hour save.",
         "timestamp": "2026-12-27T00:00:00Z",
         "related_tickets": []
       },
       "epistemic_basis": {
         "verified_facts": [
-          "Turn 2 (size: 21 -> 22) immediately triggers ONE TURN TOO MANY again (d1_2696_second_turn_test.png → d1_2697_second_turn_after.png). Confirmed in read-only post-blind check of js/game.js: Try this place again executes now = copy(mark), restoring the room-entry snapshot with size: 20 unchanged. Because there is no way to reduce size and the Archives requires 2 turns, the player is trapped in an infinite fail loop and forced to click THE FIRST PAGE → Start again, wiping their entire multi-hour save."
+          "Turn 2 (size: 21 -> 22) immediately triggers ONE TURN TOO MANY again (d1_2696_second_turn_test.png \u2192 d1_2697_second_turn_after.png). Confirmed in read-only post-blind check of js/game.js: Try this place again executes now = copy(mark), restoring the room-entry snapshot with size: 20 unchanged. Because there is no way to reduce size and the Archives requires 2 turns, the player is trapped in an infinite fail loop and forced to click THE FIRST PAGE \u2192 Start again, wiping their entire multi-hour save."
         ],
         "simulated_judgments": [],
         "human_observations": []
@@ -818,13 +818,13 @@
         ],
         "observed_action": "Attempt to reach Uncle's notes inside the gold cage using blind human stealth play.",
         "expected": "Clear visual/in-world cues for how to lure K'aelen out of the gold cage, how stealth/cover works, and which objects inside the cage are required.",
-        "actual": "After 180+ honest blind moves (d1_2430–d1_2612), blind play remained stuck behind repeated untelegraphed instant resets. Logged blind first, then verified read-only in rooms/archives/js/main.js as a signposting/design flaw (not a hard softlock): b4 relies on three invisible rules: (1) K'aelen only detects the player in World 1 (S4.w === ONE4), (2) luring K'aelen out of the gold cage (S4.alone) requires standing still >0.9s inside an unmarked coordinate box (x > 5.9, z ∈ [-79.85, -78.35]) while he is caged, and (3) both Open your uncle's box and Open the drawer inside the cage must be completed before returning to the stairs.",
+        "actual": "After 180+ honest blind moves (d1_2430\u2013d1_2612), blind play remained stuck behind repeated untelegraphed instant resets. Logged blind first, then verified read-only in rooms/archives/js/main.js as a signposting/design flaw (not a hard softlock): b4 relies on three invisible rules: (1) K'aelen only detects the player in World 1 (S4.w === ONE4), (2) luring K'aelen out of the gold cage (S4.alone) requires standing still >0.9s inside an unmarked coordinate box (x > 5.9, z \u2208 [-79.85, -78.35]) while he is caged, and (3) both Open your uncle's box and Open the drawer inside the cage must be completed before returning to the stairs.",
         "timestamp": "2026-12-27T00:00:00Z",
         "related_tickets": []
       },
       "epistemic_basis": {
         "verified_facts": [
-          "After 180+ honest blind moves (d1_2430–d1_2612), blind play remained stuck behind repeated untelegraphed instant resets. Logged blind first, then verified read-only in rooms/archives/js/main.js as a signposting/design flaw (not a hard softlock): b4 relies on three invisible rules: (1) K'aelen only detects the player in World 1 (S4.w === ONE4), (2) luring K'aelen out of the gold cage (S4.alone) requires standing still >0.9s inside an unmarked coordinate box (x > 5.9, z ∈ [-79.85, -78.35]) while he is caged, and (3) both Open your uncle's box and Open the drawer inside the cage must be completed before returning to the stairs."
+          "After 180+ honest blind moves (d1_2430\u2013d1_2612), blind play remained stuck behind repeated untelegraphed instant resets. Logged blind first, then verified read-only in rooms/archives/js/main.js as a signposting/design flaw (not a hard softlock): b4 relies on three invisible rules: (1) K'aelen only detects the player in World 1 (S4.w === ONE4), (2) luring K'aelen out of the gold cage (S4.alone) requires standing still >0.9s inside an unmarked coordinate box (x > 5.9, z \u2208 [-79.85, -78.35]) while he is caged, and (3) both Open your uncle's box and Open the drawer inside the cage must be completed before returning to the stairs."
         ],
         "simulated_judgments": [],
         "human_observations": []
@@ -1055,7 +1055,7 @@
           "playtests/door1-shots/d1_2685_b4_stairs_w1_done.png"
         ],
         "observed_action": "Observe: HUD / Map modal rift-turn count.",
-        "expected": "An on-screen rift-stability meter or clear warning when only 2–3 turns remain before ONE TURN TOO MANY. *Actual:* No HUD counter or cap is ever shown; the Map modal only states \"The world has turned 18 times\" with no max, so ONE TURN TOO MANY hits as a total surprise and wipes room progress.",
+        "expected": "An on-screen rift-stability meter or clear warning when only 2\u20133 turns remain before ONE TURN TOO MANY. *Actual:* No HUD counter or cap is ever shown; the Map modal only states \"The world has turned 18 times\" with no max, so ONE TURN TOO MANY hits as a total surprise and wipes room progress.",
         "actual": "No HUD counter or cap is ever shown; the Map modal only states \"The world has turned 18 times\" with no max, so ONE TURN TOO MANY hits as a total surprise and wipes room progress.",
         "timestamp": "2026-12-27T00:00:00Z",
         "related_tickets": []
@@ -1440,13 +1440,13 @@
         ],
         "observed_action": "Observe: b4 entrance spiral stairs and HINT.",
         "expected": "See ticket in playtests/templu-2026-12-27.md",
-        "actual": "After completing both the drawer candle-reveal and Uncle's box in World 2, standing at the b4 entrance spiral stairs shows no [E] Up, and out prompt (d1_2674–d1_2681) and clicking HINT still repeats \"Stay one aisle behind him. Move when he moves.\" (d1_2682_b4_hint.png) instead of telling the player to exit or return to World 1.",
+        "actual": "After completing both the drawer candle-reveal and Uncle's box in World 2, standing at the b4 entrance spiral stairs shows no [E] Up, and out prompt (d1_2674\u2013d1_2681) and clicking HINT still repeats \"Stay one aisle behind him. Move when he moves.\" (d1_2682_b4_hint.png) instead of telling the player to exit or return to World 1.",
         "timestamp": "2026-12-27T00:00:00Z",
         "related_tickets": []
       },
       "epistemic_basis": {
         "verified_facts": [
-          "After completing both the drawer candle-reveal and Uncle's box in World 2, standing at the b4 entrance spiral stairs shows no [E] Up, and out prompt (d1_2674–d1_2681) and clicking HINT still repeats \"Stay one aisle behind him. Move when he moves.\" (d1_2682_b4_hint.png) instead of telling the player to exit or return to World 1."
+          "After completing both the drawer candle-reveal and Uncle's box in World 2, standing at the b4 entrance spiral stairs shows no [E] Up, and out prompt (d1_2674\u2013d1_2681) and clicking HINT still repeats \"Stay one aisle behind him. Move when he moves.\" (d1_2682_b4_hint.png) instead of telling the player to exit or return to World 1."
         ],
         "simulated_judgments": [],
         "human_observations": []
@@ -1627,7 +1627,7 @@
         "room": "manor",
         "world": 1,
         "door": "fv",
-        "precise_location": "Tol Manor — Sory'n's bedroom desk and canopy/curtains"
+        "precise_location": "Tol Manor \u2014 Sory'n's bedroom desk and canopy/curtains"
       },
       "confidence": {
         "level": "high",
@@ -1673,7 +1673,7 @@
           "agent": "Playtest Director",
           "persona": "Book 1 Reader (The Furbidden Voyd)",
           "door": "fv",
-          "precise_location": "Tol Manor — Sory'n's bedroom desk and canopy/curtains",
+          "precise_location": "Tol Manor \u2014 Sory'n's bedroom desk and canopy/curtains",
           "artifact_pointers": [
             "/workspace/playtests/door2-shots/step_1166.png",
             "/workspace/playtests/door2-shots/step_1174.png"
@@ -1696,7 +1696,7 @@
         "room": "manor",
         "world": 1,
         "door": "fv",
-        "precise_location": "Tol Manor — grand staircase upper/mid landing"
+        "precise_location": "Tol Manor \u2014 grand staircase upper/mid landing"
       },
       "confidence": {
         "level": "high",
@@ -1743,7 +1743,7 @@
           "agent": "Playtest Director",
           "persona": "Book 1 Reader (The Furbidden Voyd)",
           "door": "fv",
-          "precise_location": "Tol Manor — grand staircase upper/mid landing",
+          "precise_location": "Tol Manor \u2014 grand staircase upper/mid landing",
           "artifact_pointers": [
             "/workspace/playtests/door2-shots/step_1202.png",
             "/workspace/playtests/door2-shots/step_1206.png"
@@ -2460,7 +2460,7 @@
       "reproduction_steps": [
         "In Door 2 (The Furbidden Voyd), enter The creek while in w=1 (purple Guild robe).",
         "Perform a rift turn in-place inside The creek from w=1 to w=0 (red/pink collar, no Guild robe).",
-        "Walk down the creek path and banks — observe that Doye does not spawn.",
+        "Walk down the creek path and banks \u2014 observe that Doye does not spawn.",
         "Open Map (M), fast-travel to The great hall, then open Map and fast-travel back to The creek while still in w=0.",
         "Observe that Doye immediately spawns ahead on the dirt path with 'Go down to the creek with Doye.'."
       ],
@@ -2684,7 +2684,7 @@
         "Go downstairs to the kitchen, take the honey jar, and hide it (rooms.manor.honey=true).",
         "Return upstairs and press [E] on 'Tell them the plan'; observe '[3] Y'saris has a stomachache' now appears and successfully lures Father down to the kitchen."
       ],
-      "fix_direction": "Add a brief diegetic line from the twins (or Father's muffled complaint) after a failed lie — e.g. mentioning Y'saris's stomachaches or how Father always drops everything to fetch honey from the kitchen when they're sick — so players can deduce the kitchen-honey plan without opening HINT.",
+      "fix_direction": "Add a brief diegetic line from the twins (or Father's muffled complaint) after a failed lie \u2014 e.g. mentioning Y'saris's stomachaches or how Father always drops everything to fetch honey from the kitchen when they're sick \u2014 so players can deduce the kitchen-honey plan without opening HINT.",
       "evidence": {
         "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
         "room": "manor/servants (W0)",
@@ -3256,7 +3256,7 @@
       "human_validation": "pending",
       "defect_signature": "hud-hint-button-click-steals-keyboard-focus-from-3d-canvas",
       "location": {
-        "room": "manor/servants (W0, Ground-Floor Parlor — applies globally to 3D rooms with HINT HUD)",
+        "room": "manor/servants (W0, Ground-Floor Parlor \u2014 applies globally to 3D rooms with HINT HUD)",
         "world": 0,
         "door": "fv",
         "precise_location": "Top-right HINT HUD button (1227, 42 at 1280x800) while standing inside Tol Manor ground-floor left-wing parlor"
@@ -3405,14 +3405,14 @@
       },
       "confidence": {
         "level": "high",
-        "rationale": "Experienced puzzle player (Door 2 / Book 1 Reader persona) spent 45+ minutes across 5 consecutive blind playtest legs (Legs 22–26) after distracting Father at the kitchen window, exploring both floors, upstairs bedrooms, and walk-in closet without any clear in-world signposting distinguishing Father's laboratory door or prompting the Rift-drag entry mechanic."
+        "rationale": "Experienced puzzle player (Door 2 / Book 1 Reader persona) spent 45+ minutes across 5 consecutive blind playtest legs (Legs 22\u201326) after distracting Father at the kitchen window, exploring both floors, upstairs bedrooms, and walk-in closet without any clear in-world signposting distinguishing Father's laboratory door or prompting the Rift-drag entry mechanic."
       },
       "epistemic_basis": {
         "verified_facts": [
-          "After distracting Father in the kitchen (manor.at='window', honey=true), an experienced puzzle player spent 5 blind legs (Legs 22–26, 45+ minutes) searching upstairs and downstairs for Father's laboratory.",
+          "After distracting Father in the kitchen (manor.at='window', honey=true), an experienced puzzle player spent 5 blind legs (Legs 22\u201326, 45+ minutes) searching upstairs and downstairs for Father's laboratory.",
           "Upstairs contains multiple identical-looking wood doors leading into decorative bedrooms and a cramped walk-in closet where the camera clips into hanging clothes, with no nameplate, distinctive trim, light-under-door cue, or proximity prompt distinguishing the laboratory door.",
           "Even after clicking HINT ('Stand at the laboratory door. Hold the Rift and drag it all the way across, walk in, then do the same to come back.'), no in-world marker identifies which door is the laboratory door.",
-          "[POST-BLIND-LOG CODE DIAGNOSIS — rooms/tol-manor/js/main.js inspected ONLY AFTER logging QA-079]: Design/signposting flaw, NOT a code bug. Father's laboratory door is located at WAY2.labDoor=[8.25, 3.1] at the far east end of the z=3.1 upstairs corridor (whereas the bedroom/walk-in closet at z=-5.4 is on the opposite branch). In World 1 (w=0) the door is intentionally locked and requires standing at [8.25, 3.1] and dragging the Rift across to World 2 (w=1) where it is open, entering labIn=[10.55, 3.1], noting the missing binder gap (GAP2=6), and dragging the Rift back to World 1 inside the lab. There is no bug blocking the collider, but zero spatial signposting at the upstairs junction (upper=[-3.3, 1.5]) or door trim/plaque/proximity prompt distinguishes the laboratory door from decorative upstairs doors."
+          "[POST-BLIND-LOG CODE DIAGNOSIS \u2014 rooms/tol-manor/js/main.js inspected ONLY AFTER logging QA-079]: Design/signposting flaw, NOT a code bug. Father's laboratory door is located at WAY2.labDoor=[8.25, 3.1] at the far east end of the z=3.1 upstairs corridor (whereas the bedroom/walk-in closet at z=-5.4 is on the opposite branch). In World 1 (w=0) the door is intentionally locked and requires standing at [8.25, 3.1] and dragging the Rift across to World 2 (w=1) where it is open, entering labIn=[10.55, 3.1], noting the missing binder gap (GAP2=6), and dragging the Rift back to World 1 inside the lab. There is no bug blocking the collider, but zero spatial signposting at the upstairs junction (upper=[-3.3, 1.5]) or door trim/plaque/proximity prompt distinguishes the laboratory door from decorative upstairs doors."
         ],
         "simulated_judgments": [
           "Most players will either wander Tol Manor indefinitely or quit out of frustration before finding the laboratory door and realizing they must stand at a specific closed door and drag the Rift across it."
@@ -3424,7 +3424,7 @@
         "Climb the grand staircase to the second floor and try to locate Father's laboratory blind without consulting source code.",
         "Observe multiple identical wooden doors, decorative bedrooms, a tight walk-in closet, and no visual signposting or proximity prompt identifying the laboratory door."
       ],
-      "fix_direction": "Visually distinguish Father's laboratory door (distinctive heavy/iron-bound door, brass plaque, warm alchemical/lantern glow under the threshold, or a subtle Rift shimmer) and show a clear proximity prompt when standing before it (e.g., 'Father's laboratory — locked. Use the Rift to slip through.').",
+      "fix_direction": "Visually distinguish Father's laboratory door (distinctive heavy/iron-bound door, brass plaque, warm alchemical/lantern glow under the threshold, or a subtle Rift shimmer) and show a clear proximity prompt when standing before it (e.g., 'Father's laboratory \u2014 locked. Use the Rift to slip through.').",
       "player_experience_dimension": [
         "puzzle_clarity",
         "spatial_signposting",
@@ -3434,7 +3434,7 @@
         "run_id": "door2_motor_leg21-1798434099-76f50652",
         "room": "manor/servants (W0, Upstairs)",
         "timestamp": "2026-12-28T06:08:02Z",
-        "observed_action": "Explored Tol Manor upstairs and downstairs across 5 blind legs (Legs 22–26) without finding any clearly signposted laboratory door.",
+        "observed_action": "Explored Tol Manor upstairs and downstairs across 5 blind legs (Legs 22\u201326) without finding any clearly signposted laboratory door.",
         "expected": "Clear visual affordances and signposting guide the player straight to Father's laboratory door once Father is distracted.",
         "actual": "Experienced puzzle player stalled 45+ minutes across identical wooden doors, decorative bedrooms, and a cramped walk-in closet.",
         "artifact_pointers": [
@@ -3475,7 +3475,7 @@
         "room": "manor/servants (W0, Father's Laboratory)",
         "world": 0,
         "door": "fv",
-        "precise_location": "Tol Manor upstairs laboratory — spare table with mountain of parchment (16.75, 6) and low freestanding 9-binder shelf (z=-0.23, x~11.95)"
+        "precise_location": "Tol Manor upstairs laboratory \u2014 spare table with mountain of parchment (16.75, 6) and low freestanding 9-binder shelf (z=-0.23, x~11.95)"
       },
       "confidence": {
         "level": "high",
@@ -3486,7 +3486,7 @@
           "In Father's laboratory (World 1 / w=0, Father lured away to the kitchen), HINT explicitly says: 'Start with the mountain of parchment on the spare table.'",
           "Walking squarely up to the front edge of the spare table covered in the mountain of parchment (qa-080-manor-lab-parchment-no-prompt.png) displays no [E] interaction prompt and ignores E, Space, Enter, and canvas clicks.",
           "Walking up to the prominent 3-bay wall bookcase displays only downstairs ambient dialogue (Y'SARIS: 'Mama mixes it up.') with no [E] prompt to inspect or pull binders.",
-          "[POST-BLIND-LOG CODE DIAGNOSIS — rooms/tol-manor/js/main.js inspected ONLY AFTER logging QA-080]: Design/trigger-geometry flaw in offers() (NOT a broken state machine). (1) 'Search the pile' requires S3.w===ONE7 (w=0), inLab(me.p), S3.away, !S3.leaves, !S3.searched, and a circular radius check at(16.75, 6, 1.7, UP2) centered on a wide rectangular table — approaching the front/outer edge of the table easily falls outside r=1.7m with zero feedback. (2) 'Pull out this binder' is NOT on the large 3-bay wall bookcase; it is on the low freestanding shelf at z=-0.23 (x~11.95) and only fires when me.p.z is strictly in (-1.6, -0.2) AND Math.abs(b.x - me.p.x) < 0.151m per binder. (3) In World 2 (w=1), offers() skips all laboratory puzzle prompts silently."
+          "[POST-BLIND-LOG CODE DIAGNOSIS \u2014 rooms/tol-manor/js/main.js inspected ONLY AFTER logging QA-080]: Design/trigger-geometry flaw in offers() (NOT a broken state machine). (1) 'Search the pile' requires S3.w===ONE7 (w=0), inLab(me.p), S3.away, !S3.leaves, !S3.searched, and a circular radius check at(16.75, 6, 1.7, UP2) centered on a wide rectangular table \u2014 approaching the front/outer edge of the table easily falls outside r=1.7m with zero feedback. (2) 'Pull out this binder' is NOT on the large 3-bay wall bookcase; it is on the low freestanding shelf at z=-0.23 (x~11.95) and only fires when me.p.z is strictly in (-1.6, -0.2) AND Math.abs(b.x - me.p.x) < 0.151m per binder. (3) In World 2 (w=1), offers() skips all laboratory puzzle prompts silently."
         ],
         "simulated_judgments": [
           "Players who follow the HINT verbatim and stand right in front of the parchment table or search the main wall bookcase will conclude the lab is bugged or softlocked."
@@ -3551,7 +3551,7 @@
         "room": "manor/kitchen (W0, Tol Manor Kitchen)",
         "world": 0,
         "door": "fv",
-        "precise_location": "Tol Manor ground-floor kitchen — low shelf by the dining-room arch (4 black tuna cans) and Welsh dresser beside the dining-room doorway (tan salt sack between blue and cream jars)"
+        "precise_location": "Tol Manor ground-floor kitchen \u2014 low shelf by the dining-room arch (4 black tuna cans) and Welsh dresser beside the dining-room doorway (tan salt sack between blue and cream jars)"
       },
       "confidence": {
         "level": "high",
@@ -3620,7 +3620,7 @@
           "Holding R and dragging the mouse horizontally in the Tol Manor kitchen shifted w=0 to w=1 immediately, allowing the player to enter the candlelit dining room, see Father's w=1 dinner scene, and solve 'five' (playtests/evidence/qa-082-manor-w1-dining-after-r-drag.png, playtests/evidence/qa-082-manor-solved-reset.png)."
         ],
         "inferences": [
-          "Players returning to Tol Manor after a multi-room stretch without using the Rift—or players who misremember the gesture as a single keypress—have no HUD prompt or HINT reminder that Rift requires holding R + mouse drag."
+          "Players returning to Tol Manor after a multi-room stretch without using the Rift\u2014or players who misremember the gesture as a single keypress\u2014have no HUD prompt or HINT reminder that Rift requires holding R + mouse drag."
         ],
         "open_questions": []
       },
@@ -3649,7 +3649,7 @@
     },
     {
       "id": "QA-083",
-      "title": "Tol Manor (RUN HOME, w=1): Hold R + drag across 93% of viewport width (x=80..1270) still fails with 'Not far enough — drag across the screen.' and simultaneously spins the 3D camera",
+      "title": "Tol Manor (RUN HOME, w=1): Hold R + drag across 93% of viewport width (x=80..1270) still fails with 'Not far enough \u2014 drag across the screen.' and simultaneously spins the 3D camera",
       "finding_class": "verified_functional_bug",
       "severity": "Critical",
       "priority": "P1",
@@ -3665,13 +3665,13 @@
       },
       "confidence": {
         "level": "high",
-        "rationale": "Reproduced 3/3 times during Door 2 Leg 37 blind playtesting on RTX 4060 Ti (62+ FPS). Starting the pointer directly inside the left-edge purple-ringed Rift orb at x=80..90, y=500..515 and dragging smoothly to x=1260..1270 (1170-1190px, ~93% of the 1280px viewport) visibly carried the orb to the far right edge, yet releasing consistently displayed 'Not far enough — drag across the screen.' while leaving w=1 and turns=23 unchanged and spinning the 3D camera during the drag."
+        "rationale": "Reproduced 3/3 times during Door 2 Leg 37 blind playtesting on RTX 4060 Ti (62+ FPS). Starting the pointer directly inside the left-edge purple-ringed Rift orb at x=80..90, y=500..515 and dragging smoothly to x=1260..1270 (1170-1190px, ~93% of the 1280px viewport) visibly carried the orb to the far right edge, yet releasing consistently displayed 'Not far enough \u2014 drag across the screen.' while leaving w=1 and turns=23 unchanged and spinning the 3D camera during the drag."
       },
       "epistemic_basis": {
         "verified_facts": [
           "Holding R in Tol Manor grand hall (place='manor', w=1, turns=23, size=21) reveals the purple-ringed Rift orb on the left edge of the 1280x800 viewport.",
           "Dragging from inside the orb (x=80, y=500 -> x=1270, y=500 and x=90, y=515 -> x=1260, y=515, ~91-93% of viewport width) visibly moves the orb across the screen to the right edge (playtests/evidence/qa-083-manor-w1-hold-r-drag-end.png).",
-          "Releasing after the full-screen drag consistently shows 'Not far enough — drag across the screen.' and does not turn the world (w remains 1, turns remains 23) (playtests/evidence/qa-083-manor-w1-not-far-enough-1.png, playtests/evidence/qa-083-manor-w1-not-far-enough-clean.png).",
+          "Releasing after the full-screen drag consistently shows 'Not far enough \u2014 drag across the screen.' and does not turn the world (w remains 1, turns remains 23) (playtests/evidence/qa-083-manor-w1-not-far-enough-1.png, playtests/evidence/qa-083-manor-w1-not-far-enough-clean.png).",
           "During the Hold R + drag gesture, mouse movement is not suppressed from camera look/orbit, causing the 3D camera to spin while dragging the orb."
         ],
         "inferences": [
@@ -3687,8 +3687,8 @@
           "Press and hold left mouse button inside the orb and drag horizontally across the full 1280px viewport to x=1260..1270, then release.",
           "Observe the on-screen message, camera rotation, and world state (w, turns)."
         ],
-        "expected": "Dragging the Rift orb smoothly from the left edge across ~85-93% of the viewport completes the Rift turn cleanly (without rotating the 3D camera during the drag), or if Rift turning is intentionally locked in this room/beat, displays an accurate in-world message rather than 'Not far enough — drag across the screen.'",
-        "actual": "The 3D camera spins during the drag, the orb reaches the far right edge, and releasing shows 'Not far enough — drag across the screen.' with w=1 and turns=23 unchanged."
+        "expected": "Dragging the Rift orb smoothly from the left edge across ~85-93% of the viewport completes the Rift turn cleanly (without rotating the 3D camera during the drag), or if Rift turning is intentionally locked in this room/beat, displays an accurate in-world message rather than 'Not far enough \u2014 drag across the screen.'",
+        "actual": "The 3D camera spins during the drag, the orb reaches the far right edge, and releasing shows 'Not far enough \u2014 drag across the screen.' with w=1 and turns=23 unchanged."
       },
       "evidence": {
         "screenshots": [
@@ -3779,7 +3779,7 @@
       "epistemic_basis": {
         "verified_facts": [
           "Standing at the wooden stool at the end of the green-and-white striped kitchen table (place='manor', w=1) and pressing R opens the Rift overlay with prompt 'Move the mouse to drag the crack. [R] to let it seal.' (playtests/evidence/qa-085-manor-w1-stool-rift-black-interior.png).",
-          "Pixel inspection of the center 300x300 region inside the Rift circle shows uniform RGB [9, 2, 0] (min=[9,2,0], max=[9,2,0], mean=[9,2,0]) — zero alternate-world geometry, table, stool, or bowl is visible inside the Rift.",
+          "Pixel inspection of the center 300x300 region inside the Rift circle shows uniform RGB [9, 2, 0] (min=[9,2,0], max=[9,2,0], mean=[9,2,0]) \u2014 zero alternate-world geometry, table, stool, or bowl is visible inside the Rift.",
           "Sweeping the mouse across the viewport (x=150..1050, y=350..450) causes the outer rim glow to flip between orange and blue and dismisses the top prompt, yet the interior remains 100% solid flat #090200 black and sealing with R leaves RUN HOME unsolved.",
           "The in-game HINT reads: 'Ask Kolso and your mother, then try the Rift on the stool at the end of the kitchen table.' Opening the Rift after asking Kolso produces a completely black portal interior with no visual feedback of what the crack is revealing."
         ],
@@ -3814,7 +3814,7 @@
     },
     {
       "id": "QA-086",
-      "title": "Tol Manor (RUN HOME, w=1): Progression blocked — Mother's '[E] Where's Hort?' prompt repeats Sory'n's line with no reply or state change, and stool Rift fails to solve RUN HOME",
+      "title": "Tol Manor (RUN HOME, w=1): Progression blocked \u2014 Mother's '[E] Where's Hort?' prompt repeats Sory'n's line with no reply or state change, and stool Rift fails to solve RUN HOME",
       "finding_class": "verified_functional_bug",
       "severity": "Blocker",
       "priority": "P1",
@@ -3876,7 +3876,7 @@
     },
     {
       "id": "QA-087",
-      "title": "Archives (THE FURBIDDEN STACKS, w=1): Global 24-turn limit causes permanent softlock/death loop — 'TRY THIS PLACE AGAIN' restores turns=23 (0 safe turns remaining)",
+      "title": "Archives (THE FURBIDDEN STACKS, w=1): Global 24-turn limit causes permanent softlock/death loop \u2014 'TRY THIS PLACE AGAIN' restores turns=23 (0 safe turns remaining)",
       "finding_class": "verified_functional_bug",
       "severity": "Blocker",
       "priority": "P1",
@@ -3892,12 +3892,12 @@
       },
       "confidence": {
         "level": "high",
-        "rationale": "Reproduced live on RTX 4060 Ti at 62.58–63.73 FPS (0 missed frames, 0 pageerrors) during Door 2 Leg 45 blind playtest. Turning the world from W1 -> W0 in Archives incremented turns from 23 to 24 and triggered the 'ONE TURN TOO MANY' fail overlay. Clicking 'TRY THIS PLACE AGAIN' returned the player to archives (W=1) with turns=23 (0 safe world turns remaining), creating an inescapable death loop on any future world turn."
+        "rationale": "Reproduced live on RTX 4060 Ti at 62.58\u201363.73 FPS (0 missed frames, 0 pageerrors) during Door 2 Leg 45 blind playtest. Turning the world from W1 -> W0 in Archives incremented turns from 23 to 24 and triggered the 'ONE TURN TOO MANY' fail overlay. Clicking 'TRY THIS PLACE AGAIN' returned the player to archives (W=1) with turns=23 (0 safe world turns remaining), creating an inescapable death loop on any future world turn."
       },
       "epistemic_basis": {
         "verified_facts": [
           "Pre-turn telemetry in Archives: place='archives', w=1, turns=23, over=null, solved=['before','rock','morning','street','hammer','gold','archives','five','brine'].",
-          "Executing hold-R + full-width drag (x=80..1250) turned W=1 -> W=0 and incremented turns to 24, immediately triggering the 'ONE TURN TOO MANY — The memory of an Era dissolved like breath on glass.' screen with buttons 'TRY THIS PLACE AGAIN' and 'THE FIRST PAGE' (playtests/evidence/qa087_one_turn_too_many.png).",
+          "Executing hold-R + full-width drag (x=80..1250) turned W=1 -> W=0 and incremented turns to 24, immediately triggering the 'ONE TURN TOO MANY \u2014 The memory of an Era dissolved like breath on glass.' screen with buttons 'TRY THIS PLACE AGAIN' and 'THE FIRST PAGE' (playtests/evidence/qa087_one_turn_too_many.png).",
           "Clicking 'TRY THIS PLACE AGAIN' returned the player to place='archives', w=1, turns=23, over=null (playtests/evidence/qa087_after_try_again_turns23.png), leaving 0 safe world turns for the remainder of the game."
         ],
         "inferences": [
@@ -3914,7 +3914,7 @@
           "Click 'TRY THIS PLACE AGAIN'."
         ],
         "expected": "Clicking 'TRY THIS PLACE AGAIN' should roll back enough turns (or grant a minimum per-room turn budget) so the player can attempt the room's required world turn without immediately dying again.",
-        "actual": "Clicking 'TRY THIS PLACE AGAIN' restores place='archives', w=1, turns=23 — leaving 0 safe turns remaining and trapping the player in an infinite 'ONE TURN TOO MANY' loop whenever they turn the world."
+        "actual": "Clicking 'TRY THIS PLACE AGAIN' restores place='archives', w=1, turns=23 \u2014 leaving 0 safe turns remaining and trapping the player in an infinite 'ONE TURN TOO MANY' loop whenever they turn the world."
       },
       "evidence": {
         "screenshots": [
@@ -3932,7 +3932,7 @@
     },
     {
       "id": "QA-088",
-      "title": "Mobile (360×800 Android Chrome): Root 1.25× large-text scaling (html font-size: 125%) is ignored across Title Screen, 4-Door Picker, Map overlay, and Room 1 HUD",
+      "title": "Mobile (360\u00d7800 Android Chrome): Root 1.25\u00d7 large-text scaling (html font-size: 125%) is ignored across Title Screen, 4-Door Picker, Map overlay, and Room 1 HUD",
       "finding_class": "verified_functional_bug",
       "severity": "Major",
       "priority": "P2",
@@ -3944,16 +3944,16 @@
         "room": "title / map / before (mobile 360x800)",
         "world": 0,
         "door": "begin",
-        "precise_location": "Title Screen & 4-Door Picker, Map parchment overlay, and Room 1 (The Proving Ground / before) HUD at 360×800 DPR 2 with html { font-size: 125% }"
+        "precise_location": "Title Screen & 4-Door Picker, Map parchment overlay, and Room 1 (The Proving Ground / before) HUD at 360\u00d7800 DPR 2 with html { font-size: 125% }"
       },
       "confidence": {
         "level": "high",
-        "rationale": "Reproduced live on Beastmaster RTX 4060 Ti at 360×800 DPR 2 (Android Chrome SM-A115U UA). Injecting html { font-size: 125% !important } changed documentElement computed font-size from 16px to 20px, yet produced 0.0% pixel diff on Title Screen and Map overlay and 0px computed font-size change on Room 1 HUD text (Title: 40px, Door buttons: 16.8px, Map text: 21px, Room 1 HUD prompt: 18px, MAP button: 11.88px)."
+        "rationale": "Reproduced live on Beastmaster RTX 4060 Ti at 360\u00d7800 DPR 2 (Android Chrome SM-A115U UA). Injecting html { font-size: 125% !important } changed documentElement computed font-size from 16px to 20px, yet produced 0.0% pixel diff on Title Screen and Map overlay and 0px computed font-size change on Room 1 HUD text (Title: 40px, Door buttons: 16.8px, Map text: 21px, Room 1 HUD prompt: 18px, MAP button: 11.88px)."
       },
       "epistemic_basis": {
         "verified_facts": [
-          "Title Screen 1.0× vs 1.25× root font-size produced 0.0% pixel diff (playtests/evidence/qa-088-mobile-title-100.png vs qa-088-mobile-title-125-unchanged.png); Begin/door buttons remained 16.8px and title remained 40px.",
-          "Map overlay 1.0× vs 1.25× root font-size produced 0.0% pixel diff (playtests/evidence/qa-088-mobile-map-125-unchanged.png); 'The Proving Ground' and body text remained 21px, Stop Here/Back remained 16.8px.",
+          "Title Screen 1.0\u00d7 vs 1.25\u00d7 root font-size produced 0.0% pixel diff (playtests/evidence/qa-088-mobile-title-100.png vs qa-088-mobile-title-125-unchanged.png); Begin/door buttons remained 16.8px and title remained 40px.",
+          "Map overlay 1.0\u00d7 vs 1.25\u00d7 root font-size produced 0.0% pixel diff (playtests/evidence/qa-088-mobile-map-125-unchanged.png); 'The Proving Ground' and body text remained 21px, Stop Here/Back remained 16.8px.",
           "Inside Room 1 iframe (rooms/before/index.html), injecting html { font-size: 125% !important } left #hint at 18px and #menu (MAP) at 11.88px."
         ],
         "inferences": [
@@ -3964,11 +3964,11 @@
       "repro": {
         "rate": "Always",
         "steps": [
-          "Open https://pbchrist.github.io/templu/ on Android Chrome (360×800 viewport, DPR 2).",
+          "Open https://pbchrist.github.io/templu/ on Android Chrome (360\u00d7800 viewport, DPR 2).",
           "Simulate Android system large-text scaling by setting html { font-size: 125% }.",
           "Inspect Title Screen, 4-Door Picker, Room 1 (before) HUD, and Map overlay."
         ],
-        "expected": "Text across Title Screen, Door Picker, HUD prompts, and Map overlay should scale proportionally (~1.25×) with root font-size while remaining cleanly wrapped and unclipped within 360px width.",
+        "expected": "Text across Title Screen, Door Picker, HUD prompts, and Map overlay should scale proportionally (~1.25\u00d7) with root font-size while remaining cleanly wrapped and unclipped within 360px width.",
         "actual": "0% text scaling occurs on Title Screen, 4-Door Picker, Map overlay, and Room 1 HUD; all computed font sizes remain identical in px."
       },
       "evidence": {
@@ -3986,7 +3986,7 @@
     },
     {
       "id": "QA-089",
-      "title": "Mobile (360×800 Android Chrome): Top-left MAP HUD button is undersized (51×33px, 11.88px text) and low-contrast on sunlit rock, and #act interact button (41px height) is below 44px touch-target minimum",
+      "title": "Mobile (360\u00d7800 Android Chrome): Top-left MAP HUD button is undersized (51\u00d733px, 11.88px text) and low-contrast on sunlit rock, and #act interact button (41px height) is below 44px touch-target minimum",
       "finding_class": "probable_usability_issue",
       "severity": "Minor-Cosmetic",
       "priority": "P3",
@@ -3998,16 +3998,16 @@
         "room": "before (The Proving Ground, mobile 360x800)",
         "world": 0,
         "door": "begin",
-        "precise_location": "Top-left button#menu ('Map') and bottom-center button#act ('Stand beside Leba' / 'Talk to Chartru’el') in Room 1 at 360×800 DPR 2"
+        "precise_location": "Top-left button#menu ('Map') and bottom-center button#act ('Stand beside Leba' / 'Talk to Chartru\u2019el') in Room 1 at 360\u00d7800 DPR 2"
       },
       "confidence": {
         "level": "high",
-        "rationale": "Measured directly via DOM getBoundingClientRect() and computed styles during live coarse-pointer Android Chrome playtest on RTX 4060 Ti (60.3 FPS). button#menu measured 51×33 CSS px with 11.88px muted lavender text (rgb(185,170,200)) on rgba(12,7,20,0.6), blending into sunlit cliff rock; button#act measured 165×41 and 164×41 CSS px."
+        "rationale": "Measured directly via DOM getBoundingClientRect() and computed styles during live coarse-pointer Android Chrome playtest on RTX 4060 Ti (60.3 FPS). button#menu measured 51\u00d733 CSS px with 11.88px muted lavender text (rgb(185,170,200)) on rgba(12,7,20,0.6), blending into sunlit cliff rock; button#act measured 165\u00d741 and 164\u00d741 CSS px."
       },
       "epistemic_basis": {
         "verified_facts": [
-          "button#menu ('Map') at (14, 12) measured 51×33 CSS px (height 11px below WCAG/Android 44×44 touch target guideline), fontSize 11.88px, color rgb(185,170,200), background rgba(12,7,20,0.6) (playtests/evidence/qa-089-mobile-hud-map-act-targets.png).",
-          "button#act ('Stand beside Leba' and 'Talk to Chartru’el') measured 165×41 and 164×41 CSS px (3px below 44px minimum height) (playtests/evidence/qa-089-mobile-ceremony-talk-target.png)."
+          "button#menu ('Map') at (14, 12) measured 51\u00d733 CSS px (height 11px below WCAG/Android 44\u00d744 touch target guideline), fontSize 11.88px, color rgb(185,170,200), background rgba(12,7,20,0.6) (playtests/evidence/qa-089-mobile-hud-map-act-targets.png).",
+          "button#act ('Stand beside Leba' and 'Talk to Chartru\u2019el') measured 165\u00d741 and 164\u00d741 CSS px (3px below 44px minimum height) (playtests/evidence/qa-089-mobile-ceremony-talk-target.png)."
         ],
         "inferences": [
           "On a small Android phone held outdoors or at arm's length (e.g. Samsung Galaxy A11), the 33px-tall faint MAP button is easy to miss visually and awkward to tap reliably."
@@ -4017,12 +4017,12 @@
       "repro": {
         "rate": "Always",
         "steps": [
-          "Open https://pbchrist.github.io/templu/ on Android Chrome (360×800, pointer: coarse).",
+          "Open https://pbchrist.github.io/templu/ on Android Chrome (360\u00d7800, pointer: coarse).",
           "Tap Begin to enter The Proving Ground (before).",
-          "Inspect top-left MAP button and walk to Leba / Chartru’el to reveal bottom-center #act button."
+          "Inspect top-left MAP button and walk to Leba / Chartru\u2019el to reveal bottom-center #act button."
         ],
-        "expected": "Primary mobile HUD buttons (MAP and #act) should be at least 44×44 CSS px with high-contrast scrim and >= 14px legible text.",
-        "actual": "MAP button is 51×33 CSS px with 11.88px low-contrast text over bright textured rock; #act button is 41px tall."
+        "expected": "Primary mobile HUD buttons (MAP and #act) should be at least 44\u00d744 CSS px with high-contrast scrim and >= 14px legible text.",
+        "actual": "MAP button is 51\u00d733 CSS px with 11.88px low-contrast text over bright textured rock; #act button is 41px tall."
       },
       "evidence": {
         "screenshots": [
@@ -4038,7 +4038,7 @@
     },
     {
       "id": "QA-090",
-      "title": "Mobile (360×800 Android Chrome): Invisible left-thumb walk zone shows no virtual joystick/thumb visual feedback on touch-hold, and fine-pointer touch devices fall back to unplayable WASD/SPACE prompts",
+      "title": "Mobile (360\u00d7800 Android Chrome): Invisible left-thumb walk zone shows no virtual joystick/thumb visual feedback on touch-hold, and fine-pointer touch devices fall back to unplayable WASD/SPACE prompts",
       "finding_class": "probable_usability_issue",
       "severity": "Minor-Cosmetic",
       "priority": "P3",
@@ -4054,12 +4054,12 @@
       },
       "confidence": {
         "level": "high",
-        "rationale": "Verified in two live runs on RTX 4060 Ti at 360×800 DPR 2: (1) With pointer: coarse + maxTouchPoints=5, left-thumb walking works smoothly at 60.3 FPS, but holding the left thumb at (80,680) renders zero joystick ring/nub or deadzone feedback (qa-090-mobile-touch-hold-no-joystick.png). (2) On a touch-capable 360×800 viewport where ontouchstart is true but (pointer: coarse) is false (e.g. Android tablet with mouse or Chromebook touchscreen), the game displays desktop '[W][A][S][D] to walk' / '[SPACE] to go on' prompts and left-thumb drag rotates the camera instead of walking (qa-090-mobile-fine-pointer-wasd-fallback.png)."
+        "rationale": "Verified in two live runs on RTX 4060 Ti at 360\u00d7800 DPR 2: (1) With pointer: coarse + maxTouchPoints=5, left-thumb walking works smoothly at 60.3 FPS, but holding the left thumb at (80,680) renders zero joystick ring/nub or deadzone feedback (qa-090-mobile-touch-hold-no-joystick.png). (2) On a touch-capable 360\u00d7800 viewport where ontouchstart is true but (pointer: coarse) is false (e.g. Android tablet with mouse or Chromebook touchscreen), the game displays desktop '[W][A][S][D] to walk' / '[SPACE] to go on' prompts and left-thumb drag rotates the camera instead of walking (qa-090-mobile-fine-pointer-wasd-fallback.png)."
       },
       "epistemic_basis": {
         "verified_facts": [
           "With (pointer: coarse) = true, prompt updates to 'Left thumb walks. Right thumb looks around.' and left-thumb drag walks Sory'n smoothly to Leba, but DOM and screenshot during active touchStart hold show zero visual joystick/ring indicator (playtests/evidence/qa-090-mobile-touch-hold-no-joystick.png).",
-          "With ontouchstart = true and is_mobile = true at 360×800 when (pointer: coarse) = false, HUD shows '[W][A][S][D] to walk.' and '[SPACE] to go on.' and dragging left-bottom (80,680 -> 80,580) tilts the 3D camera skyward instead of walking (playtests/evidence/qa-090-mobile-fine-pointer-wasd-fallback.png)."
+          "With ontouchstart = true and is_mobile = true at 360\u00d7800 when (pointer: coarse) = false, HUD shows '[W][A][S][D] to walk.' and '[SPACE] to go on.' and dragging left-bottom (80,680 -> 80,580) tilts the 3D camera skyward instead of walking (playtests/evidence/qa-090-mobile-fine-pointer-wasd-fallback.png)."
         ],
         "inferences": [
           "Mobile touch movement appears gated solely on matchMedia('(pointer: coarse)'), and relies on an invisible touch zone without an on-touch thumb ring."
@@ -4069,9 +4069,9 @@
       "repro": {
         "rate": "Always",
         "steps": [
-          "Open https://pbchrist.github.io/templu/ on Android Chrome (360×800, pointer: coarse), tap Begin, and hold/drag left thumb on bottom-left.",
+          "Open https://pbchrist.github.io/templu/ on Android Chrome (360\u00d7800, pointer: coarse), tap Begin, and hold/drag left thumb on bottom-left.",
           "Observe no visual joystick ring or directional nub appears while holding.",
-          "Separately, open at 360×800 with touch enabled but pointer: fine (hybrid touch device) and attempt left-thumb walk drag."
+          "Separately, open at 360\u00d7800 with touch enabled but pointer: fine (hybrid touch device) and attempt left-thumb walk drag."
         ],
         "expected": "A subtle translucent floating joystick ring/nub should appear under the left thumb while held, and touch-drag movement should activate on actual touchstart events even on hybrid fine-pointer touch devices.",
         "actual": "No visual joystick feedback appears on touch-hold, and hybrid touch devices with pointer: fine receive desktop WASD/SPACE prompts with no touch walking."
@@ -4087,6 +4087,59 @@
       "fix_direction": "Render a subtle translucent floating ring + thumb nub at the left-thumb touchstart origin while active, and switch input mode dynamically on first touchstart event rather than gating strictly on (pointer: coarse).",
       "created_at": "2026-12-28T10:19:00Z",
       "updated_at": "2026-12-28T10:19:00Z"
+    },
+    {
+      "id": "QA-091",
+      "title": "Rock (The Twisted Tree, w=1): Laying a paw on the bark locks camera and WASD with zero on-screen [E] prompt while silently requiring 4x E presses to complete the ritual",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "rock-twisted-tree-bark-ritual-locks-controls-no-e-prompt-4x-e",
+      "location": {
+        "room": "rock (The Twisted Tree)",
+        "world": 1,
+        "door": "both",
+        "precise_location": "Twisted tree trunk after triggering [E] Lay a paw on the bark"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified live in Door 3 (Both) on RTX 4060 Ti (run-1798453435-0153433a). Immediately after pressing [E] on Lay a paw on the bark, WASD movement and camera control lock with zero on-screen keybind/interact prompt (qa-091-rock-bark.png). Pressing E silently advances the ritual across 4 discrete E presses before Soryn raises both paws with sparkles and releases control (qa-091-rock-e4.png)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After pressing E on Lay a paw on the bark in rock (w=1), player WASD movement and camera rotation are locked and no [E] or action prompt is rendered on the HUD (playtests/evidence/qa-091-rock-bark.png).",
+          "Pressing E four times without any HUD prompt completes the tree ritual animation (playtests/evidence/qa-091-rock-e4.png) and unlocks movement."
+        ],
+        "inferences": [
+          "A blind player whose camera and movement freeze with no prompt will assume a softlock/input freeze rather than knowing to press E four times."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Enter rock (The Twisted Tree) in World 1.",
+          "Approach the twisted tree trunk and press [E] on Lay a paw on the bark.",
+          "Observe that WASD and camera control lock while no HUD prompt appears.",
+          "Press E four times to finish the ritual and regain movement."
+        ],
+        "expected": "Either an explicit on-screen [E] prompt (e.g., [E] Push deeper / [E] Keep holding \u2014 1/4..4/4) or automatic progression should communicate what input is required while movement is locked.",
+        "actual": "Controls lock with zero on-screen prompt; only blind repeated E presses (4x) advance and exit the locked state."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-091-rock-bark.png",
+          "playtests/evidence/qa-091-rock-e4.png"
+        ],
+        "console_errors": [],
+        "run_id": "run-1798453435-0153433a"
+      },
+      "fix_direction": "Display a clear on-screen [E] prompt (or pulse/counter) during the locked bark ritual, or allow Space/Click as well as E with visible progress feedback.",
+      "created_at": "2026-12-28T11:23:54Z",
+      "updated_at": "2026-12-28T11:23:54Z"
     }
   ],
   "human_tickets": [],
