@@ -3172,6 +3172,79 @@
           "timestamp": "2026-12-28T04:18:41Z"
         }
       ]
+    },
+    {
+      "title": "Tol Manor upstairs wing lacks study/lab signposting and has an unpassable ajar doorway with no feedback",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-upstairs-missing-study-signposting-and-unpassable-ajar-door",
+      "location": {
+        "room": "manor/servants (W0, Upstairs Hallway)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs red-carpet hallway, decorative bedrooms, and ajar dark doorway at the far end of the corridor"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Observed directly during blind Door 2 Leg 22 playthrough on the RTX 4060 Ti visual motor controller; captured in playtests/evidence/qa-076-manor-upstairs-trap.png."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After distracting Father in Tol Manor, neither diegetic cues nor the HUD indicate whether Father's study/lab is upstairs or downstairs.",
+          "The grand staircase naturally draws blind players upstairs into richly decorated non-interactive bedrooms (including a quill-and-scrolls desk with no interact prompt).",
+          "At the far end of the upstairs red-carpet hallway, an ajar dark doorway appears passable but blocks movement with zero prompt, message, or audio/visual feedback."
+        ],
+        "simulated_judgments": [
+          "An experienced puzzle player navigating blind treats the grand staircase and open ajar doorway as the primary path to Father's study, wasting significant time probing dead-end upstairs rooms."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 (Book 1 Reader / 'The Furbidden Voyd'), enter Tol Manor and distract Father.",
+        "Climb the grand staircase to the upstairs red-carpet hallway.",
+        "Inspect the upstairs bedrooms (including the desk with quill and scrolls) and observe zero interact prompts or directional cues toward the downstairs study/lab.",
+        "Walk into the ajar dark doorway at the far end of the upstairs hallway and observe the player stalls with no prompt or feedback."
+      ],
+      "fix_direction": "Add clear diegetic signposting toward the downstairs study/lab (e.g., a brief spoken/environmental cue or visible light/label at the ground-floor study door), and either close the non-enterable upstairs ajar door firmly or give it a clear locked/decorative feedback cue.",
+      "player_experience_dimension": [
+        "clarity_of_goals",
+        "spatial_navigation",
+        "affordance_clarity"
+      ],
+      "evidence": {
+        "run_id": "door2_motor_leg21-1798434099-76f50652",
+        "room": "manor/servants (W0, Upstairs Hallway)",
+        "timestamp": "2026-12-28T05:26:58Z",
+        "observed_action": "Climbed the grand staircase after distracting Father, explored the upstairs bedrooms, and attempted to walk through the ajar dark doorway at the end of the red-carpet hall.",
+        "expected": "Clear signposting toward Father's study/lab, and any visually ajar doorway should either be passable or provide explicit locked/blocked feedback.",
+        "actual": "No cue points downstairs to the study/lab; upstairs decorative rooms lack prompts, and the ajar doorway stalls the player with zero feedback.",
+        "artifact_pointers": [
+          "playtests/evidence/qa-076-manor-upstairs-trap.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-076",
+      "fingerprint": "a7c9e2b4d6f80176",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2_motor_leg21-1798434099-76f50652",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor upstairs red-carpet hallway and far ajar dark doorway",
+          "artifact_pointers": [
+            "playtests/evidence/qa-076-manor-upstairs-trap.png"
+          ],
+          "observed_action": "Explored Tol Manor upstairs wing looking for Father's study/lab and walked into the ajar dark doorway at the far end of the corridor.",
+          "timestamp": "2026-12-28T05:26:58Z"
+        }
+      ]
     }
   ],
   "human_tickets": [],
