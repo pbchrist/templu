@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T03:01:17Z",
+  "updated_at": "2026-12-28T03:16:21Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2802,6 +2802,144 @@
           ],
           "observed_action": "Climbed the first flight of the Tol Manor servants' staircase from the kitchen level toward the upstairs hallway.",
           "timestamp": "2026-12-28T03:01:17Z"
+        }
+      ]
+    },
+    {
+      "title": "Father's W2 lab paper-pile interact prompt does not trigger from the front edge of the spare table",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-lab-w2-paper-pile-front-edge-no-interact-prompt",
+      "location": {
+        "room": "manor/servants (W0, Father's Lab)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs Father's Laboratory in W2 (w=0), front edge of the spare table holding the mountain of parchment"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed during blind Door 2 Leg 13 playtest immediately after Rift-turning into Father's locked lab."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Standing directly against the front edge of the spare table facing the mountain of parchment showed no [E] interact prompt (leg13_40_at_paper_pile.png).",
+          "After clicking HINT ('Somewhere in this mess.' -> 'Start with the mountain of parchment on the spare table.') and walking around to the back/side corner near the vise and globe, the '[E] Search the pile' prompt finally appeared (leg13_43_far_side_lab_hint2.png)."
+        ],
+        "simulated_judgments": [
+          "The interact trigger radius or anchor point for the parchment pile appears offset toward the rear/vise side of the table, causing players approaching naturally from the main desk to assume the pile is non-interactive."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "Enter Father's Lab via W1 (open door) and Rift Turn to W2 (w=0) inside the lab.",
+        "Walk directly to the front edge of the spare table holding the mountain of parchment and observe no '[E] Search the pile' prompt appears.",
+        "Walk around to the far/vise side of the spare table and observe '[E] Search the pile' triggers."
+      ],
+      "fix_direction": "Center the parchment-pile interact trigger on the spare table and expand its radius so players approaching from the front or either side get '[E] Search the pile'.",
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0, Father's Lab)",
+        "timestamp": "2026-12-28T03:16:21Z",
+        "observed_action": "Approached the front edge of the spare table holding the mountain of parchment in Father's W2 lab, then walked around to the rear/vise side.",
+        "expected": "Approaching the spare table with the mountain of parchment from any accessible side should display '[E] Search the pile'.",
+        "actual": "Standing directly at the front edge of the spare table displays no interact prompt; the player must walk around to the rear/vise side to trigger '[E] Search the pile'.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg13_40_at_paper_pile.png",
+          "/workspace/playtests/door2-shots/leg13_43_far_side_lab_hint2.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-071",
+      "fingerprint": "833033b5b631ddb2",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor upstairs Father's Laboratory in W2 (w=0), front edge of the spare table holding the mountain of parchment",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg13_40_at_paper_pile.png",
+            "/workspace/playtests/door2-shots/leg13_43_far_side_lab_hint2.png"
+          ],
+          "observed_action": "Approached the front edge of the spare table holding the mountain of parchment in Father's W2 lab, then walked around to the rear/vise side.",
+          "timestamp": "2026-12-28T03:16:21Z"
+        }
+      ]
+    },
+    {
+      "title": "Margin-note overlay text in Father's W2 lab lacks contrast scrim over bright parchment pile",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-lab-w2-margin-note-overlay-low-contrast-scrim",
+      "location": {
+        "room": "manor/servants (W0, Father's Lab)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor Father's Lab (w=0) overlay shown upon pressing [E] Search the pile"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Captured directly in live gameplay screenshot leg13_44_search_pile.png."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Pressing [E] Search the pile displays light/white serif overlay text ('P was right, but the fool chased minnows. He NEVER SAW THE OCEAN!!!' / 'Your father's handwriting, in the margin.') directly over the bright sunlit parchment mountain and pale stone wall with no dark scrim or backdrop (leg13_44_search_pile.png)."
+        ],
+        "simulated_judgments": [
+          "On desktop the left portion of the text blends into the cream parchment pile; on small mobile screens or with larger text sizes this will be significantly harder to read."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Father's Lab (W2, w=0), trigger '[E] Search the pile' from the far/vise side of the spare table.",
+        "Observe the white narrative overlay text rendered directly over the bright parchment pile and sunlit limestone wall."
+      ],
+      "fix_direction": "Add a subtle dark translucent scrim or stronger drop-shadow behind centered narrative inspection overlays.",
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0, Father's Lab)",
+        "timestamp": "2026-12-28T03:16:21Z",
+        "observed_action": "Triggered '[E] Search the pile' in Father's W2 lab and inspected the margin-note narrative overlay.",
+        "expected": "Narrative overlay text should sit over a subtle dark gradient scrim or strong text shadow so every word remains crisp against bright 3D geometry.",
+        "actual": "White serif text renders directly over bright cream parchment and sunlit limestone with low contrast on the left side.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg13_44_search_pile.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-072",
+      "fingerprint": "fd73938583cde350",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor Father's Lab (w=0) overlay shown upon pressing [E] Search the pile",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg13_44_search_pile.png"
+          ],
+          "observed_action": "Triggered '[E] Search the pile' in Father's W2 lab and inspected the margin-note narrative overlay.",
+          "timestamp": "2026-12-28T03:16:21Z"
         }
       ]
     }
