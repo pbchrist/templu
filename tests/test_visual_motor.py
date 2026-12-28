@@ -61,6 +61,24 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.run_frames([texture()],{"keys":["w","d"]},fail=True)
 
+    def test_report_does_not_fake_human_parity(self):
+        from tools.qa_harness.motor_report import report
+        r=report([{"event":"player_motor","inference_think_ms":500,
+                   "motor":{"sample_gaps_ms":[140]*30,"motion_ms":4200,"wall_ms":4500,
+                            "reason":"duration","keys_released":True}}])
+        self.assertEqual(r["candidate_latency_gate"],"pass")
+        self.assertFalse(r["human_like_navigation_verified"])
+        self.assertEqual(r["sample_gap_p95_ms"],140)
+
+    def test_capture_latency_stops(self):
+        clock=VirtualClock(); held=set()
+        def capture():
+            clock.wait(.55)
+            return png(texture())
+        r=drive(Drive.parse({"keys":["w"],"duration_ms":2500}),capture,held.add,held.remove,clock.wait,clock)
+        self.assertEqual(r["reason"],"capture_slow")
+        self.assertFalse(held)
+
     def test_bad_payload(self):
         for b in ({"keys":["F12"]},{"keys":["w"],"duration_ms":99999},
                   {"keys":["w"],"url":"secret"}, {"keys":["w"],"watch":[0,0,1,float("nan")]},
