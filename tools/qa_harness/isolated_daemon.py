@@ -36,7 +36,7 @@ DEFAULT_PLAYER_PORT = 19881
 DEFAULT_OBSERVER_PORT = 19882
 
 ALLOWED_LORE_BACKGROUNDS = ("Begin", "Book One", "Both")
-ALLOWED_PLAYER_OPS = frozenset({"health", "screenshot", "input"})
+ALLOWED_PLAYER_OPS = frozenset({"health", "screenshot", "input", "motor"})
 ALLOWED_PLAYER_INPUT_ACTIONS = frozenset({
     "key_down",
     "key_up",
@@ -318,6 +318,17 @@ class MockBrowserBackend:
             "frame_times_ms": compute_frame_stats(self._base_frame_samples, long_tasks=0),
         }
 
+    def motor_drive(self, command):
+        # Mock uses an entirely static screen; useful for testing stall detection.
+        try:
+            from .visual_motor import drive
+        except ImportError:
+            from visual_motor import drive
+        return drive(command, lambda: _make_png_bytes(160, 100),
+                     lambda key: self.input_history.append({"action": "key_down", "payload": {"key": key}}),
+                     lambda key: self.input_history.append({"action": "key_up", "payload": {"key": key}}),
+                     time.sleep)
+
     def collect_telemetry(self) -> dict[str, Any]:
         return {
             "url": self.url,
@@ -381,6 +392,21 @@ class PlaywrightBrowserBackend:
 
     def perform_input(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         return self._dispatch(lambda: self._impl_perform_input(*args, **kwargs))
+
+    def motor_drive(self, command):
+        try:
+            from .visual_motor import drive
+        except ImportError:
+            from visual_motor import drive
+
+        # No _measure_frames(), page.evaluate(), DOM, URL, or storage on this path.
+        # Capture and input remain on the existing Playwright owner thread.
+        return self._dispatch(lambda: drive(
+            command,
+            lambda: self.page.screenshot(type="png", timeout=650, scale="css"),
+            self.page.keyboard.down, self.page.keyboard.up,
+            lambda seconds: self.page.wait_for_timeout(seconds * 1000),
+        ))
 
     def collect_telemetry(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         return self._dispatch(lambda: self._impl_collect_telemetry(*args, **kwargs))
@@ -819,6 +845,44 @@ class IsolatedPlaytestController:
                 if reported_think_ms is not None
                 else measured_think_ms
             )
+
+            if op == "motor":
+                try:
+                    try:
+                        from .visual_motor import Drive
+                    except ImportError:
+                        from visual_motor import Drive
+                    command = Drive.parse(payload)
+                except ImportError:
+                    return 503, {"error": "Motor dependency unavailable; install requirements-motor.txt"}
+                except ValueError as exc:
+                    return 400, {"error": str(exc)}
+                self.step_count += 1
+                result = self.backend.motor_drive(command)
+                evidence = {}
+                for label in ("first", "final"):
+                    raw = result.pop(f"{label}_raw")
+                    out = self.player_dir / f"motor_{self.step_count:06d}_{label}.png"
+                    # Exclusive creation, never overwrite an existing screenshot.
+                    with out.open("xb") as f:
+                        f.write(raw)
+                    evidence[label] = {"path": str(out), "sha256": hashlib.sha256(raw).hexdigest()}
+                    if label == "final" and payload.get("include_base64"):
+                        evidence[label]["image_base64"] = base64.b64encode(raw).decode("ascii")
+                self.last_player_response_at = time.perf_counter()
+                self._append_trace({
+                    "event": "player_motor", "step": self.step_count,
+                    "keys": list(command.keys), "requested_ms": command.duration_ms,
+                    "evidence": {k: {i: j for i, j in v.items() if i != "image_base64"} for k, v in evidence.items()},
+                    "motor": result,
+                    "inference_think_ms": inference_think_ms,
+                    "wall_elapsed_ms": round((self.last_player_response_at-self.session_started_at)*1000, 3),
+                })
+                # Return only screen-derived feedback, not any observer telemetry.
+                return 200, {"ok": True, "step": self.step_count, "reason": result["reason"],
+                             "keys_released": result["keys_released"], "motion_ms": result["motion_ms"],
+                             "wall_ms": result["wall_ms"], "sample_count": result["sample_count"],
+                             "p95_sample_gap_ms": result["p95_sample_gap_ms"], "evidence": evidence}
 
             if op == "screenshot":
                 raw_name = str(payload.get("name", f"step_{self.step_count:04d}.png"))
