@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T00:54:35Z",
+  "updated_at": "2026-12-28T01:26:15Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2421,6 +2421,155 @@
           ],
           "observed_action": "Picked up candle in W1, rift-turned to W2, walked to '[E] Up the stairs' and pressed E.",
           "timestamp": "2026-12-28T00:52:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Turning world from W1 (w=1) to W0 (w=0) inside The creek fails to spawn Doye until leaving and re-entering via Map",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "creek-in-place-rift-turn-w1-to-w0-doye-missing-until-reenter",
+      "location": {
+        "room": "archives/creek (W2)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "The creek behind Tol Manor (place='archives', door='creek') in World 2 (w=0, red/pink collar without Guild robe) after turning rift in-place from World 1 (w=1)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed during blind playtest: entered The creek in w=1, performed an in-place rift turn to w=0 (size=12, turns=12). Doye did not spawn and archives.met stayed ['b2','f3','f2','creek'] across multiple steps (step_5058.png, step_5067.png). After fast-traveling to The great hall and back to The creek via Map in w=0 (0 turns spent), Doye immediately spawned on the dirt path with 'Go down to the creek with Doye.' and archives.met added 'doye' (step_5154.png), leading to the Denidrata Sol diary / notched-parchment cutscene (step_5181.png, step_5188.png)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_5058.png & step_5067.png: Standing at The creek in w=0 immediately after an in-place rift turn from w=1; Doye is not present and archives.met is ['b2','f3','f2','creek'].",
+          "step_5154.png: After fast-traveling out to The great hall and back to The creek in w=0 via Map, Doye immediately spawns on the creek path with objective 'Go down to the creek with Doye.' and archives.met updates to ['b2','f3','f2','creek','doye'].",
+          "step_5181.png & step_5188.png: Following Doye completes the Denidrata Sol diary / silt page-notch cutscene, setting archives.creek=true and adding 'notch' to archives.met."
+        ],
+        "simulated_judgments": [
+          "A blind player who reaches The creek in w=1, reads the Map/Hint ('he'd only tell the Sory'n who never got a robe'), and turns to w=0 right at the creek will see an empty creek and either wander off-path or burn extra rift turns unnecessarily."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), enter The creek while in w=1 (purple Guild robe).",
+        "Perform a rift turn in-place inside The creek from w=1 to w=0 (red/pink collar, no Guild robe).",
+        "Walk down the creek path and banks — observe that Doye does not spawn.",
+        "Open Map (M), fast-travel to The great hall, then open Map and fast-travel back to The creek while still in w=0.",
+        "Observe that Doye immediately spawns ahead on the dirt path with 'Go down to the creek with Doye.'."
+      ],
+      "fix_direction": "Re-evaluate creek NPC spawn and cutscene trigger state immediately when a rift turn completes inside The creek (w=1 -> w=0) so Doye spawns in-place without requiring a Map reload.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "archives/creek (W2)",
+        "timestamp": "2026-12-28T01:26:15Z",
+        "observed_action": "Performed in-place rift turn from w=1 to w=0 inside The creek, searched creek banks, then bounced to The great hall and back via Map.",
+        "expected": "Doye spawns immediately upon turning to w=0 inside The creek.",
+        "actual": "Creek stays empty until leaving and re-entering via Map in w=0.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_5058.png",
+          "/workspace/playtests/door2-shots/step_5154.png",
+          "/workspace/playtests/door2-shots/step_5181.png",
+          "/workspace/playtests/door2-shots/step_5188.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-066",
+      "fingerprint": "4d342afe71a2d85a",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "The creek behind Tol Manor (place='archives', door='creek') in World 2 (w=0, red/pink collar without Guild robe) after turning rift in-place from World 1 (w=1)",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_5058.png",
+            "/workspace/playtests/door2-shots/step_5154.png",
+            "/workspace/playtests/door2-shots/step_5181.png",
+            "/workspace/playtests/door2-shots/step_5188.png"
+          ],
+          "observed_action": "Performed in-place rift turn from w=1 to w=0 inside The creek, searched creek banks, then bounced to The great hall and back via Map.",
+          "timestamp": "2026-12-28T01:26:15Z"
+        }
+      ]
+    },
+    {
+      "title": "Camera clips into dense tree canopy and FPS drops from ~63 to 22-31 FPS near creek bank foliage",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "Controls/3D",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "creek-bank-camera-canopy-clip-and-foliage-fps-drop",
+      "location": {
+        "room": "archives/creek (W2)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "The creek off-path foliage and tree canopy along the bank (place='archives', door='creek')"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed during blind playtest: rotating the camera near the creek-bank ferns and trees clipped the camera fully inside the tree canopy (step_5077.png), blocking visibility of the player character and path, while derived FPS dropped from ~63 FPS on the path to 22.23 FPS (step_5058.png) and 29.54-31.44 FPS (step_5067.png, step_5074.png)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_5058.png: Derived FPS dropped to 22.23 FPS while standing in dense creek-bank ferns.",
+          "step_5077.png: Dragging camera right near creek bank trees clipped the third-person camera fully inside tree foliage, completely occluding the player cat and surrounding path."
+        ],
+        "simulated_judgments": [
+          "Players exploring off the main creek path lose visual orientation when the camera clips into overhead leaves, compounded by a >50% framerate drop."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "Enter The creek behind Tol Manor in Door 2.",
+        "Walk slightly off the dirt path into the ferns/trees beside the creek bank.",
+        "Drag the mouse to rotate the camera toward the trees and observe foliage occlusion and FPS."
+      ],
+      "fix_direction": "Add camera collision or canopy alpha fade for creek-bank trees and reduce dense foliage overdraw near the creek path.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "archives/creek (W2)",
+        "timestamp": "2026-12-28T01:26:15Z",
+        "observed_action": "Explored creek bank foliage and rotated camera while searching for Doye.",
+        "expected": "Third-person camera avoids clipping into tree canopies and framerate stays near 60 FPS.",
+        "actual": "Camera clips fully inside tree canopy blocking view (step_5077.png) and FPS drops to 22.23-31.44 FPS.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_5058.png",
+          "/workspace/playtests/door2-shots/step_5077.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-067",
+      "fingerprint": "45b73349851e1d93",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "The creek off-path foliage and tree canopy along the bank (place='archives', door='creek')",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_5058.png",
+            "/workspace/playtests/door2-shots/step_5077.png"
+          ],
+          "observed_action": "Explored creek bank foliage and rotated camera while searching for Doye.",
+          "timestamp": "2026-12-28T01:26:15Z"
         }
       ]
     }

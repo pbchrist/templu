@@ -38,6 +38,8 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-063 | `confirmed_technical_defect` | Major | high | hall (W2) (W2) | 1 | not_required | open | — | World 2 Grand Hall Archives door shows World 1 'First-years wait to be sent for.' with no Usher present and mismatched HINT |
 | QA-064 | `probable_usability_issue` | Major | high | hall (W1) (W1) | 1 | not_required | open | — | Post-hammer Grand Hall progression lacks visual signposting for the 'masons' way' while both exits refuse entry |
 | QA-065 | `confirmed_technical_defect` | Critical | high | hall (W2) (W0) | 1 | not_required | open | — | Pressing E on Grand Hall '[E] Up the stairs' after rift-turning from World 1 while carrying the candle causes total permanent input freeze |
+| QA-066 | `confirmed_technical_defect` | Major | high | archives/creek (W2) (W0) | 1 | not_required | open | — | Turning world from W1 (w=1) to W0 (w=0) inside The creek fails to spawn Doye until leaving and re-entering via Map |
+| QA-067 | `confirmed_technical_defect` | Minor-Cosmetic | high | archives/creek (W2) (W0) | 1 | not_required | open | — | Camera clips into dense tree canopy and FPS drops from ~63 to 22-31 FPS near creek bank foliage |
 
 ## Human QA Queue (`HQA-*`)
 
