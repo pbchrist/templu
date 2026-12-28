@@ -3646,6 +3646,62 @@
       "fix_direction": "Add a subtle, non-intrusive Rift gesture reminder (e.g., '[Hold R + Drag] to part the Rift') when the player taps R without dragging or reaches a Rift-required beat after a delay, and ensure HINT clarifies the Rift affordance if the player stalls in Tol Manor dusk.",
       "created_at": "2026-12-28T07:57:23Z",
       "updated_at": "2026-12-28T07:57:23Z"
+    },
+    {
+      "id": "QA-083",
+      "title": "Tol Manor (RUN HOME, w=1): Hold R + drag across 93% of viewport width (x=80..1270) still fails with 'Not far enough — drag across the screen.' and simultaneously spins the 3D camera",
+      "finding_class": "verified_functional_bug",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Controls/3D",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-hold-r-drag-full-viewport-not-far-enough-and-camera-spin",
+      "location": {
+        "room": "manor/grand_hall (RUN HOME beat, w=1)",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor checkered grand hall (w=1) during RUN HOME beat after solving 'brine' (9 solved rooms)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced 3/3 times during Door 2 Leg 37 blind playtesting on RTX 4060 Ti (62+ FPS). Starting the pointer directly inside the left-edge purple-ringed Rift orb at x=80..90, y=500..515 and dragging smoothly to x=1260..1270 (1170-1190px, ~93% of the 1280px viewport) visibly carried the orb to the far right edge, yet releasing consistently displayed 'Not far enough — drag across the screen.' while leaving w=1 and turns=23 unchanged and spinning the 3D camera during the drag."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Holding R in Tol Manor grand hall (place='manor', w=1, turns=23, size=21) reveals the purple-ringed Rift orb on the left edge of the 1280x800 viewport.",
+          "Dragging from inside the orb (x=80, y=500 -> x=1270, y=500 and x=90, y=515 -> x=1260, y=515, ~91-93% of viewport width) visibly moves the orb across the screen to the right edge (playtests/evidence/qa-083-manor-w1-hold-r-drag-end.png).",
+          "Releasing after the full-screen drag consistently shows 'Not far enough — drag across the screen.' and does not turn the world (w remains 1, turns remains 23) (playtests/evidence/qa-083-manor-w1-not-far-enough-1.png, playtests/evidence/qa-083-manor-w1-not-far-enough-clean.png).",
+          "During the Hold R + drag gesture, mouse movement is not suppressed from camera look/orbit, causing the 3D camera to spin while dragging the orb."
+        ],
+        "inferences": [
+          "Either the Rift drag completion threshold is unreachable/miscalculated at 1280x800 when starting from the orb center, or camera-drag input conflicts with/cancels the Rift drag distance measurement."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Start Door 2 (The Furbidden Voyd) and reach Tol Manor grand hall (w=1) during the RUN HOME beat (9 solved rooms: before..brine).",
+          "Hold the R key until the purple-ringed Rift orb appears at the left edge (~x=80, y=500).",
+          "Press and hold left mouse button inside the orb and drag horizontally across the full 1280px viewport to x=1260..1270, then release.",
+          "Observe the on-screen message, camera rotation, and world state (w, turns)."
+        ],
+        "expected": "Dragging the Rift orb smoothly from the left edge across ~85-93% of the viewport completes the Rift turn cleanly (without rotating the 3D camera during the drag), or if Rift turning is intentionally locked in this room/beat, displays an accurate in-world message rather than 'Not far enough — drag across the screen.'",
+        "actual": "The 3D camera spins during the drag, the orb reaches the far right edge, and releasing shows 'Not far enough — drag across the screen.' with w=1 and turns=23 unchanged."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-083-manor-w1-hold-r-drag-end.png",
+          "playtests/evidence/qa-083-manor-w1-not-far-enough-1.png",
+          "playtests/evidence/qa-083-manor-w1-not-far-enough-clean.png"
+        ],
+        "console_errors": [],
+        "run_id": "door2_motor_leg21-1798434099-76f50652"
+      },
+      "fix_direction": "Suppress 3D camera mouse-look while Hold R + drag is active, and calibrate the Rift drag completion threshold (e.g., 60-70% of viewport width measured from pointerdown x) so a normal across-screen drag reliably completes at 1280x800 (and on narrower viewports).",
+      "created_at": "2026-12-28T08:31:49Z",
+      "updated_at": "2026-12-28T08:31:49Z"
     }
   ],
   "human_tickets": [],

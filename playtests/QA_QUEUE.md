@@ -64,3 +64,4 @@ _No imported human QA tickets yet (`playtests/human-qa/tickets.json` not present
 _No cross-links yet._
 | QA-081 | Major | P2 | Puzzle/Signposting | open | pending | Tol Manor kitchen tuna cans and salt sack lack visual affordance/glint, omit pickup prompt/toast on salt, and leave all 4 tuna cans rendered after taking 2 |
 | QA-082 | Major | P2 | Puzzle/Signposting | open | pending | Tol Manor dusk Rift transition lacks on-screen keybind/drag affordance (requires holding R + mouse drag; Space gives zero feedback in kitchen/dining room) |
+| QA-083 | Critical | P1 | Controls/3D | open | pending | Tol Manor (RUN HOME, w=1): Hold R + drag across 93% of viewport width (x=80..1270) still fails with 'Not far enough — drag across the screen.' and simultaneously spins the 3D camera |
