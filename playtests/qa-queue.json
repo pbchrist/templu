@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T01:26:15Z",
+  "updated_at": "2026-12-28T01:41:20Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2570,6 +2570,77 @@
           ],
           "observed_action": "Explored creek bank foliage and rotated camera while searching for Doye.",
           "timestamp": "2026-12-28T01:26:15Z"
+        }
+      ]
+    },
+    {
+      "title": "Casebook overlay pagination ('2 of 2') overlaps live NPC dialogue subtitle in The Archives",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "casebook-overlay-pagination-overlaps-npc-subtitle",
+      "location": {
+        "room": "archives/stair (W1)",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "The Archives stacks (place='archives', door='stair', w=1) near '[E] Take Nyandsong & Stonebinding' shelf while Doye's subtitle is active"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed during live blind playtest: pressing [C] to open the Casebook while Doye's subtitle ('DOYE / And this one?') was on screen rendered the subtitle directly over the '2 of 2' page indicator between the BACK and ON buttons (leg6_casebook.png)."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "leg6_resume.png: Standing at the Archives bookshelf with 'DOYE: And this one?' and '[E] Take Nyandsong & Stonebinding' visible.",
+          "leg6_casebook.png: After pressing [C] to open the Casebook, the bottom NPC subtitle ('DOYE / And this one?') remains visible and directly overlaps the '2 of 2' pagination text between the BACK and ON buttons."
+        ],
+        "simulated_judgments": [
+          "On smaller viewports (such as mobile Chrome with large text), overlapping modal pagination controls and live subtitles will make the page indicator and adjacent buttons harder to read."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), enter The Archives in w=1 and approach the bookshelf where Doye says 'And this one?' next to '[E] Take Nyandsong & Stonebinding'.",
+        "Press [C] to open the Casebook while Doye's subtitle is displayed.",
+        "Observe the bottom center of the Casebook overlay between the BACK and ON buttons."
+      ],
+      "fix_direction": "Hide or pause bottom NPC subtitle banners while modal overlays (Casebook, Map) are open, or raise the modal overlay z-index with a scrim.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "archives/stair (W1)",
+        "timestamp": "2026-12-28T01:41:20Z",
+        "observed_action": "Pressed [C] to inspect Casebook clues while standing near Doye at the Archives bookshelf.",
+        "expected": "Casebook overlay hides or cleanly layers above live NPC subtitles so '2 of 2' and navigation buttons are unobstructed.",
+        "actual": "Doye's subtitle ('DOYE / And this one?') renders directly on top of the '2 of 2' pagination label.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg6_resume.png",
+          "/workspace/playtests/door2-shots/leg6_casebook.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-068",
+      "fingerprint": "f6a99e6d5c1936ff",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "The Archives stacks (place='archives', door='stair', w=1) near '[E] Take Nyandsong & Stonebinding' shelf while Doye's subtitle is active",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg6_resume.png",
+            "/workspace/playtests/door2-shots/leg6_casebook.png"
+          ],
+          "observed_action": "Pressed [C] to inspect Casebook clues while standing near Doye at the Archives bookshelf.",
+          "timestamp": "2026-12-28T01:41:20Z"
         }
       ]
     }

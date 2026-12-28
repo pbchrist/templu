@@ -40,6 +40,7 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-065 | `confirmed_technical_defect` | Critical | high | hall (W2) (W0) | 1 | not_required | open | — | Pressing E on Grand Hall '[E] Up the stairs' after rift-turning from World 1 while carrying the candle causes total permanent input freeze |
 | QA-066 | `confirmed_technical_defect` | Major | high | archives/creek (W2) (W0) | 1 | not_required | open | — | Turning world from W1 (w=1) to W0 (w=0) inside The creek fails to spawn Doye until leaving and re-entering via Map |
 | QA-067 | `confirmed_technical_defect` | Minor-Cosmetic | high | archives/creek (W2) (W0) | 1 | not_required | open | — | Camera clips into dense tree canopy and FPS drops from ~63 to 22-31 FPS near creek bank foliage |
+| QA-068 | `confirmed_technical_defect` | Minor-Cosmetic | high | archives/stair (W1) (W1) | 1 | not_required | open | — | Casebook overlay pagination ('2 of 2') overlaps live NPC dialogue subtitle in The Archives |
 
 ## Human QA Queue (`HQA-*`)
 
