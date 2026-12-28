@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T03:16:21Z",
+  "updated_at": "2026-12-28T03:41:54Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2940,6 +2940,82 @@
           ],
           "observed_action": "Triggered '[E] Search the pile' in Father's W2 lab and inspected the margin-note narrative overlay.",
           "timestamp": "2026-12-28T03:16:21Z"
+        }
+      ]
+    },
+    {
+      "title": "No in-world cue after keeping promise to the twins in Tol Manor; eating before leaving is only revealed via HINT",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-post-twins-promise-missing-breakfast-cue",
+      "location": {
+        "room": "manor/servants (W0, Upstairs Hallway)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs hallway (w=0) immediately after completing '[E] Keep your promise' with the twins"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified directly in live Door 2 playthrough across screenshots leg15_twins_promise_cutscene.png, leg15_post_promise_no_cue.png, and leg15_hint_empty_stomach.png."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After triggering '[E] Keep your promise' with the twins in the upstairs hallway (leg15_twins_promise_cutscene.png), the cutscene completes and returns control to the player in the empty upstairs hallway with no on-screen objective, environmental cue, or dialogue mentioning food/breakfast (leg15_post_promise_no_cue.png).",
+          "Clicking the HINT button displays: 'You can't leave on an empty stomach.' (leg15_hint_empty_stomach.png).",
+          "The save state remains rooms.manor = {'at': 'window', 'honey': true} with zero console errors."
+        ],
+        "simulated_judgments": [
+          "A methodical player who just finished the twins' promise cutscene has no in-world indication that they must go downstairs to eat before leaving Tol Manor, creating avoidable aimless wandering unless they press HINT."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd), complete the Father's Lab margin note and return to the Tol Manor upstairs hallway (W2, w=0).",
+        "Approach the twins and press '[E] Keep your promise', then advance through the full magic-lesson cutscene.",
+        "Observe the upstairs hallway once control returns: no visual, audio, or narrative cue points downstairs to eat.",
+        "Click HINT and observe the message: 'You can't leave on an empty stomach.'"
+      ],
+      "fix_direction": "Add a brief, natural closing line at the end of the twins' cutscene (e.g., Sory'n's stomach growling or a remark about grabbing food downstairs before slipping out) or a subtle sensory cue from the kitchen/dining room so players don't need HINT to learn the next beat.",
+      "player_experience_dimension": [
+        "clarity_of_goals",
+        "progress_feedback"
+      ],
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0, Upstairs Hallway)",
+        "timestamp": "2026-12-28T03:37:00Z",
+        "observed_action": "Completed '[E] Keep your promise' with the twins in W2 Tol Manor upstairs hallway, inspected the post-cutscene state, then clicked HINT.",
+        "expected": "A natural in-world cue or closing line should direct the player downstairs to eat before trying to leave Tol Manor.",
+        "actual": "Control returns in the upstairs hallway with zero cues; only clicking HINT reveals 'You can't leave on an empty stomach.'",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg15_twins_promise_cutscene.png",
+          "/workspace/playtests/door2-shots/leg15_post_promise_no_cue.png",
+          "/workspace/playtests/door2-shots/leg15_hint_empty_stomach.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-073",
+      "fingerprint": "533df7c0d158c6db",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor upstairs hallway (w=0) immediately after completing '[E] Keep your promise' with the twins",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg15_twins_promise_cutscene.png",
+            "/workspace/playtests/door2-shots/leg15_post_promise_no_cue.png",
+            "/workspace/playtests/door2-shots/leg15_hint_empty_stomach.png"
+          ],
+          "observed_action": "Completed '[E] Keep your promise' with the twins in W2 Tol Manor upstairs hallway, inspected the post-cutscene state, then clicked HINT.",
+          "timestamp": "2026-12-28T03:37:00Z"
         }
       ]
     }

@@ -45,6 +45,7 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-070 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor/servants (W0) (W0) | 1 | pending | open | — | Tol Manor servants' staircase mid-landing displays large dark elliptical shadow/projection artifact across plaster wall and stair opening |
 | QA-071 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor/servants (W0, Father's Lab) (W0) | 1 | pending | open | — | Father's W2 lab paper-pile interact prompt does not trigger from the front edge of the spare table |
 | QA-072 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor/servants (W0, Father's Lab) (W0) | 1 | pending | open | — | Margin-note overlay text in Father's W2 lab lacks contrast scrim over bright parchment pile |
+| QA-073 | `probable_usability_issue` | Major | high | manor/servants (W0, Upstairs Hallway) (W0) | 1 | pending | open | — | No in-world cue after keeping promise to the twins in Tol Manor; eating before leaving is only revealed via HINT |
 
 ## Human QA Queue (`HQA-*`)
 
