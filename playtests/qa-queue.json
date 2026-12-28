@@ -3317,6 +3317,76 @@
           "timestamp": "2026-12-28T05:49:59Z"
         }
       ]
+    },
+    {
+      "title": "Tol Manor HINT overlay text has low contrast against light floral wallpaper",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Minor-Cosmetic",
+      "priority": "P3",
+      "category": "UI/Mobile",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "tol-manor-hint-overlay-low-contrast-against-floral-wallpaper",
+      "location": {
+        "room": "manor/servants (W0, Upstairs Bedroom / Hallway)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Top-center HINT text overlay while facing light floral damask wallpaper and wall sconce in Tol Manor upstairs"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly captured in playtests/evidence/qa-078-manor-hint-contrast.png during Door 2 Leg 25: the light white/gray HINT text ('Stand at the laboratory door. Hold the Rift and drag it all the way across, walk in, then do the same to come back.') renders without a dark background scrim/pill and washes out against the bright floral wallpaper and wall sconce."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Clicking HINT in Tol Manor displays pale/white top-center text with only a subtle drop shadow and no dark backdrop container.",
+          "Over Tol Manor's light cream/tan floral wallpaper and lit wall sconce, the letters blend into the background and are difficult to read at 1280x800 (and would be even harder on mobile with larger text)."
+        ],
+        "simulated_judgments": [
+          "Players relying on HINT to understand puzzle mechanics in bright rooms like Tol Manor will struggle to read critical instructions quickly before the hint fades."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 ('The Furbidden Voyd'), enter Tol Manor and go upstairs where the bright cream/tan floral damask wallpaper and lit wall sconces fill the upper viewport.",
+        "Click the top-right HINT HUD button.",
+        "Try to read the top-center hint text overlaid directly on the wallpaper and sconce."
+      ],
+      "fix_direction": "Add a semi-opaque dark backdrop pill (e.g., rgba(12, 10, 14, 0.72) with padding and subtle border-radius) behind the HINT overlay text, or strengthen the text outline/shadow so it meets WCAG AA contrast against bright rooms.",
+      "player_experience_dimension": [
+        "ui_readability",
+        "accessibility_contrast"
+      ],
+      "evidence": {
+        "run_id": "door2_motor_leg21-1798434099-76f50652",
+        "room": "manor/servants (W0, Upstairs)",
+        "timestamp": "2026-12-28T06:04:19Z",
+        "observed_action": "Clicked HINT in Tol Manor upstairs facing light floral wallpaper and wall sconce.",
+        "expected": "HINT text is crisp and high-contrast against any room background.",
+        "actual": "White/pale HINT text lacks a dark backing scrim and washes out against the cream floral wallpaper and lit sconce.",
+        "artifact_pointers": [
+          "playtests/evidence/qa-078-manor-hint-contrast.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-078",
+      "fingerprint": "c9e1a4d6f8b01278",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2_motor_leg21-1798434099-76f50652",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor upstairs bedroom/closet doorway facing light floral wallpaper and sconce",
+          "artifact_pointers": [
+            "playtests/evidence/qa-078-manor-hint-contrast.png"
+          ],
+          "observed_action": "Clicked HINT and captured screenshot showing washed-out white text over light wallpaper.",
+          "timestamp": "2026-12-28T06:04:19Z"
+        }
+      ]
     }
   ],
   "human_tickets": [],

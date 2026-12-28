@@ -51,6 +51,7 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-076 | `probable_usability_issue` | Major | high | manor/servants (W0, Upstairs Hallway) (W0) | 1 | pending | open | — | Tol Manor upstairs wing lacks study/lab signposting and has an unpassable ajar doorway with no feedback |
 
 | QA-077 | `confirmed_technical_defect` | Major | high | manor/servants (W0, Ground-Floor Parlor) (W0) | 1 | pending | open | — | Clicking the HINT HUD button steals keyboard focus from the 3D canvas, freezing WASD/Arrow movement until the canvas is clicked again |
+| QA-078 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor/servants (W0, Upstairs) (W0) | 1 | not_required | open | — | Tol Manor HINT overlay text has low contrast against light floral wallpaper |
 
 ## Human QA Queue (`HQA-*`)
 
