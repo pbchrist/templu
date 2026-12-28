@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T04:23:36Z",
+  "updated_at": "2026-12-28T07:45:17Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -3536,6 +3536,62 @@
           "timestamp": "2026-12-28T06:38:05Z"
         }
       ]
+    },
+    {
+      "id": "QA-081",
+      "title": "Tol Manor kitchen tuna cans and salt sack lack visual affordance/glint, omit pickup prompt/toast on salt, and leave all 4 tuna cans rendered after taking 2",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-kitchen-tuna-salt-no-affordance-or-visual-update",
+      "location": {
+        "room": "manor/kitchen (W0, Tol Manor Kitchen)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor ground-floor kitchen — low shelf by the dining-room arch (4 black tuna cans) and Welsh dresser beside the dining-room doorway (tan salt sack between blue and cream jars)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Door 2 (Book 1 Reader / A Link to the Past puzzle player) searched the kitchen counters, island, hutch, and sink with zero visual glint, highlight, or proximity [E] prompt on either the tuna cans or the salt. Only after clicking HINT ('Two cans on the low shelf by the arch, and the salt on the dresser at the far side') were both triggers located."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Initial HINT in Tol Manor kitchen says 'The kitchen, down the back stairs. Tuna.' Neither the 4 small dark-black tuna cans on the bottom shelf by the arch nor the tan salt sack on the dark Welsh dresser have any glint, outline, or floating [E] interact prompt when approached.",
+          "Pressing E beside the low shelf by the arch collects the two tuna cans, but all 4 dark tuna cans remain visually unchanged on the shelf afterward (playtests/evidence/qa-081-manor-kitchen-tuna-cans-remain.png).",
+          "Pressing E in front of the Welsh dresser beside the dining room doorway removes the tan salt sack and triggers Father's monologue ~2-3 seconds later, with no immediate pickup toast or HUD confirmation on keypress (playtests/evidence/qa-081-manor-kitchen-salt-dresser.png).",
+          "Subsequent HINT ('Two cans on the low shelf by the arch, and the salt on the dresser at the far side') still lists both items even after the tuna cans were already collected (playtests/evidence/qa-081-manor-kitchen-tuna-hint.png)."
+        ],
+        "inferences": [
+          "Without a proximity [E] prompt, subtle glint, or visual disappearance of taken cans, players rely on HINT or blind E-spam around dark kitchen props, and cannot tell whether the tuna pickup registered."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Start Door 2 (The Furbidden Voyd) and progress Tol Manor to the kitchen dusk sequence (w=0).",
+          "Walk around the kitchen counters, island, low shelf by the dining-room arch, and Welsh dresser without using HINT.",
+          "Press E at the low shelf by the arch (tuna), check whether any cans disappear or HINT updates.",
+          "Press E at the Welsh dresser beside the dining-room doorway (salt) and observe lack of immediate pickup confirmation before Father's monologue starts."
+        ],
+        "expected": "Both interactive kitchen items (tuna cans and salt) show a clear proximity [E] prompt or subtle visual glint; taking 2 cans visibly removes 2 cans and updates HINT to mention only the salt; taking salt shows immediate confirmation feedback.",
+        "actual": "Neither item has a visual glint or proximity [E] prompt; all 4 dark cans remain on the shelf after taking 2; HINT still mentions both items after tuna is taken; taking salt shows no immediate toast before Father's monologue begins."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-081-manor-kitchen-tuna-hint.png",
+          "playtests/evidence/qa-081-manor-kitchen-salt-dresser.png",
+          "playtests/evidence/qa-081-manor-kitchen-tuna-cans-remain.png"
+        ],
+        "console_errors": [],
+        "run_id": "door2_motor_leg21-1798434099-76f50652"
+      },
+      "fix_direction": "Add clear proximity [E] prompts and subtle warm highlights/glints to the tuna cans and salt sack; visually hide/remove 2 of the 4 tuna cans and update HINT once tuna is collected; show brief pickup feedback when salt is collected.",
+      "created_at": "2026-12-28T07:45:17Z",
+      "updated_at": "2026-12-28T07:45:17Z"
     }
   ],
   "human_tickets": [],

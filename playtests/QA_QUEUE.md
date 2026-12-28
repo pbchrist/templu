@@ -62,3 +62,4 @@ _No imported human QA tickets yet (`playtests/human-qa/tickets.json` not present
 ## Cross-Links (`QA-*` ↔ `HQA-*`)
 
 _No cross-links yet._
+| QA-081 | Major | P2 | Puzzle/Signposting | open | pending | Tol Manor kitchen tuna cans and salt sack lack visual affordance/glint, omit pickup prompt/toast on salt, and leave all 4 tuna cans rendered after taking 2 |
