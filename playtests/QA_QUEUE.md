@@ -46,6 +46,8 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-071 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor/servants (W0, Father's Lab) (W0) | 1 | pending | open | — | Father's W2 lab paper-pile interact prompt does not trigger from the front edge of the spare table |
 | QA-072 | `confirmed_technical_defect` | Minor-Cosmetic | high | manor/servants (W0, Father's Lab) (W0) | 1 | pending | open | — | Margin-note overlay text in Father's W2 lab lacks contrast scrim over bright parchment pile |
 | QA-073 | `probable_usability_issue` | Major | high | manor/servants (W0, Upstairs Hallway) (W0) | 1 | pending | open | — | No in-world cue after keeping promise to the twins in Tol Manor; eating before leaving is only revealed via HINT |
+| QA-074 | `confirmed_technical_defect` | Critical | high | manor/servants (W0, Kitchen -> Map -> Street -> Manor) (W0) | 1 | pending | open | — | Tol Manor ('paper') does not persist tuna/salt completion and resets manor progress to 'The twins are waiting for your word.' on leaving and re-entering; Map text stays stale |
+| QA-075 | `probable_usability_issue` | Major | high | manor/servants (W0, Kitchen) (W0) | 1 | pending | open | — | No in-world cue to take salt from the Tol Manor kitchen dresser after eating tuna, and '[E] Take the salt' triggers while facing the sink counter away from the dresser |
 
 ## Human QA Queue (`HQA-*`)
 

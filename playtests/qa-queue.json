@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T03:41:54Z",
+  "updated_at": "2026-12-28T04:23:36Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -3016,6 +3016,160 @@
           ],
           "observed_action": "Completed '[E] Keep your promise' with the twins in W2 Tol Manor upstairs hallway, inspected the post-cutscene state, then clicked HINT.",
           "timestamp": "2026-12-28T03:37:00Z"
+        }
+      ]
+    },
+    {
+      "title": "Tol Manor ('paper') does not persist tuna/salt completion and resets manor progress to 'The twins are waiting for your word.' on leaving and re-entering; Map text stays stale",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-paper-progress-lost-on-map-exit-reentry-and-stale-map",
+      "location": {
+        "room": "manor/servants (W0, Kitchen -> Map -> Street -> Manor)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor kitchen (w=0) after eating tuna and taking salt, then fast-traveling to The street via Map and re-entering Tol Manor servants' door"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified directly in live Door 2 playthrough across localStorage snapshots and screenshots leg19_salt_taken_hint_not_here.png, leg19_map_stale_twins.png, leg19_manor_reset_on_reentry.png, and leg19_great_hall_hint_manor.png."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After completing Father's Lab, the twins' promise cutscene, eating the tuna in the W2 Tol Manor kitchen, and taking the salt from the kitchen dresser (salt sack visually disappears), clicking HINT displays 'Not here. Not yet.' (leg19_salt_taken_hint_not_here.png).",
+          "Despite completing both kitchen steps, localStorage.now.solved remains ['before','rock','morning','street','hammer','gold','archives'] ('paper' is not added) and rooms.manor remains {'at':'window','honey':true}.",
+          "Opening the Map still shows stale text under FATHER'S LABORATORY: 'His honey is where he'll never find it. The twins are upstairs, waiting for your word.' (leg19_map_stale_twins.png).",
+          "Fast-traveling to 'The street' via the Map and re-entering Tol Manor's servants' door replays Mother's intro line ('Stay out of trouble. I'll be back in a couple of hours. If you need anything, call on Hort.') and resets HINT back to 'The twins are waiting for your word.' (leg19_manor_reset_on_reentry.png).",
+          "Fast-traveling to 'The great hall' shows HINT still directing back to Tol Manor: 'Down the hill, and in by the servants' door. Go out by the front doors.' (leg19_great_hall_hint_manor.png)."
+        ],
+        "simulated_judgments": [
+          "A player who finishes the kitchen tuna + salt sequence gets an opaque 'Not here. Not yet.' hint with no confirmation that Tol Manor is done; if they use the Map to travel elsewhere and return, their manor state resets and they appear stuck repeating Tol Manor."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 (The Furbidden Voyd, W2 w=0), complete Father's Lab and '[E] Keep your promise' with the twins upstairs.",
+        "Go down to the W2 kitchen, eat the tuna, then press '[E] Take the salt' by the dresser/sink.",
+        "Click HINT and observe 'Not here. Not yet.'; inspect Map and observe stale text 'The twins are upstairs, waiting for your word.'",
+        "Click 'The street' on the Map, then press '[E] Go in' at the Tol Manor servants' door.",
+        "Observe Mother's intro dialogue replaying and HINT reverting to 'The twins are waiting for your word.' while 'paper' is still absent from solved."
+      ],
+      "fix_direction": "Persist Tol Manor post-twins / tuna / salt progression cleanly in rooms.manor (or solve 'paper' upon completing the manor sequence), update the Map entry as soon as the twins' distraction / lab / manor beats are completed, and ensure leaving via Map fast-travel never wipes unsaved in-room progress.",
+      "player_experience_dimension": [
+        "progress_feedback",
+        "clarity_of_goals"
+      ],
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0, Kitchen -> Map -> Street -> Manor)",
+        "timestamp": "2026-12-28T04:21:00Z",
+        "observed_action": "Ate tuna and took salt in W2 Tol Manor kitchen, checked HINT and Map, fast-traveled to The street and re-entered Tol Manor servants' door, then checked The great hall.",
+        "expected": "Completing the Tol Manor sequence should persist progress (and/or mark 'paper' solved), update Map text, and clearly point to the next location without resetting on exit/re-entry.",
+        "actual": "HINT says 'Not here. Not yet.', Map still says 'The twins are upstairs, waiting for your word.', 'paper' is not in solved, and re-entering Tol Manor replays Mother's intro and resets HINT to 'The twins are waiting for your word.'",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg19_salt_taken_hint_not_here.png",
+          "/workspace/playtests/door2-shots/leg19_map_stale_twins.png",
+          "/workspace/playtests/door2-shots/leg19_manor_reset_on_reentry.png",
+          "/workspace/playtests/door2-shots/leg19_great_hall_hint_manor.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-074",
+      "fingerprint": "98c5ed159355cbca",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor kitchen (w=0) after eating tuna and taking salt, then fast-traveling to The street via Map and re-entering Tol Manor servants' door",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg19_salt_taken_hint_not_here.png",
+            "/workspace/playtests/door2-shots/leg19_map_stale_twins.png",
+            "/workspace/playtests/door2-shots/leg19_manor_reset_on_reentry.png",
+            "/workspace/playtests/door2-shots/leg19_great_hall_hint_manor.png"
+          ],
+          "observed_action": "Ate tuna and took salt in W2 Tol Manor kitchen, checked HINT and Map, fast-traveled to The street and re-entered Tol Manor servants' door, then checked The great hall.",
+          "timestamp": "2026-12-28T04:21:00Z"
+        }
+      ]
+    },
+    {
+      "title": "No in-world cue to take salt from the Tol Manor kitchen dresser after eating tuna, and '[E] Take the salt' triggers while facing the sink counter away from the dresser",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "manor-kitchen-salt-missing-cue-and-offset-interact-hitbox",
+      "location": {
+        "room": "manor/servants (W0, Kitchen)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor kitchen (w=0) between the left plate dresser and the sink counter under the window"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified directly in live Door 2 playthrough in leg19_salt_prompt_facing_sink.png and leg19_salt_taken_hint_not_here.png."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After eating the tuna in the Tol Manor kitchen, no dialogue, visual highlight, or environmental cue directs the player to take the salt sack from the dresser; only clicking HINT reveals 'Salt. On the dresser.'",
+          "In leg19_salt_prompt_facing_sink.png, the cat is standing directly in front of and facing the kitchen sink under the window (several feet to the right of the plate dresser), yet '[E] Take the salt' appears and pressing E removes the salt sack on the far-left dresser."
+        ],
+        "simulated_judgments": [
+          "Players exploring blind have no reason to search for salt after eating tuna unless they press HINT, and the offset interact prompt appearing while facing the sink makes the target object visually ambiguous."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 (W2, w=0), eat the tuna in the Tol Manor kitchen.",
+        "Observe that no in-world cue mentions salt; click HINT to see 'Salt. On the dresser.'",
+        "Walk up to the kitchen sink counter under the window to the right of the plate dresser.",
+        "Observe '[E] Take the salt' appearing while facing the sink, and press E to see the salt sack disappear from the left dresser."
+      ],
+      "fix_direction": "Add a brief in-world line or visual glint pointing to the salt on the dresser after eating the tuna, and tighten/center the '[E] Take the salt' interact trigger on the salt sack on the dresser so it does not fire while facing the sink.",
+      "player_experience_dimension": [
+        "clarity_of_goals",
+        "progress_feedback"
+      ],
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "manor/servants (W0, Kitchen)",
+        "timestamp": "2026-12-28T04:18:41Z",
+        "observed_action": "Approached the kitchen counter/sink area after eating the tuna and pressed E when '[E] Take the salt' appeared.",
+        "expected": "An in-world cue should hint at taking salt, and '[E] Take the salt' should appear when facing the salt sack on the dresser.",
+        "actual": "Only HINT mentions 'Salt. On the dresser.', and '[E] Take the salt' triggers while facing the sink counter.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/leg19_salt_prompt_facing_sink.png",
+          "/workspace/playtests/door2-shots/leg19_salt_taken_hint_not_here.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-075",
+      "fingerprint": "c5f69a7daf769771",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor kitchen (w=0) between the left plate dresser and the sink counter under the window",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/leg19_salt_prompt_facing_sink.png",
+            "/workspace/playtests/door2-shots/leg19_salt_taken_hint_not_here.png"
+          ],
+          "observed_action": "Approached the kitchen counter/sink area after eating the tuna and pressed E when '[E] Take the salt' appeared.",
+          "timestamp": "2026-12-28T04:18:41Z"
         }
       ]
     }
