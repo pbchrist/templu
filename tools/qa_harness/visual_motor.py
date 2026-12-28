@@ -101,7 +101,7 @@ def spatial_motion(before, after):
     return sum(scores) / len(scores)
 
 
-def drive(command, capture, down, up, wait, clock=time.perf_counter):
+def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capture=None):
     """Run on the browser owner thread. capture() returns only rendered image bytes.
     Stop on possible stalls, abrupt scene changes, watched-region changes, or budget.
     Image motion is not proof of traversal; callers must interpret final evidence.
@@ -134,7 +134,7 @@ def drive(command, capture, down, up, wait, clock=time.perf_counter):
                             command.sample_ms / 1000 - (clock() - previous_time))))
             if clock() >= deadline:
                 break
-            raw = capture()
+            raw = (sample_capture or capture)()
             current = thumbnail(raw)
             now = clock()
             gap = (now - previous_time) * 1000

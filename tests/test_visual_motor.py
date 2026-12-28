@@ -168,4 +168,39 @@ class Tests(unittest.TestCase):
                 self.assertNotEqual(r["first_raw"],r["final_raw"])
             finally: browser.close()
 
+
+    def test_sample_capture_used_for_loop_and_png_for_evidence(self):
+        from PIL import ImageChops
+        clock = VirtualClock()
+        held = set()
+        evidence_calls = 0
+        sample_calls = 0
+        base = texture()
+        def evidence_capture():
+            nonlocal evidence_calls
+            evidence_calls += 1
+            clock.wait(0.05)
+            return png(base)
+        def sample_capture():
+            nonlocal sample_calls
+            sample_calls += 1
+            clock.wait(0.015)
+            buf = io.BytesIO()
+            ImageChops.offset(base, sample_calls * 7, 0).save(buf, format="JPEG", quality=50)
+            return buf.getvalue()
+        r = drive(
+            Drive.parse({"keys": ["w"], "duration_ms": 600, "sample_ms": 125}),
+            evidence_capture,
+            lambda k: held.add(k),
+            lambda k: held.remove(k),
+            clock.wait,
+            clock,
+            sample_capture=sample_capture,
+        )
+        self.assertEqual(held, set())
+        self.assertEqual(evidence_calls, 2)
+        self.assertGreaterEqual(sample_calls, 4)
+        self.assertTrue(r["first_raw"].startswith(b"\x89PNG"))
+        self.assertTrue(r["final_raw"].startswith(b"\x89PNG"))
+
 if __name__=="__main__": unittest.main()

@@ -225,6 +225,7 @@ class IncrementalQAPublisher:
         self._wake = threading.Event()
         self._stop = threading.Event()
         self._pending: list[dict[str, Any]] = []
+        self._needs_push: bool = False
         self._last_flush_at = time.monotonic()
         self.publish_history: list[dict[str, Any]] = []
         self._worker = threading.Thread(
@@ -264,10 +265,18 @@ class IncrementalQAPublisher:
     def flush(self, reason: str = "manual_flush") -> dict[str, Any] | None:
         with self._lock:
             if not self._pending:
-                return None
-            batch = list(self._pending)
-            self._pending.clear()
-            self._last_flush_at = time.monotonic()
+                if not (self.auto_push and self._needs_push):
+                    return None
+                self._last_flush_at = time.monotonic()
+                retry_only = True
+                batch = []
+            else:
+                batch = list(self._pending)
+                self._pending.clear()
+                self._last_flush_at = time.monotonic()
+                retry_only = False
+        if retry_only:
+            return self._retry_push(reason=reason)
         return self._git_commit_and_push(batch, reason=reason)
 
     def _run_loop(self) -> None:
@@ -287,6 +296,9 @@ class IncrementalQAPublisher:
                     elif (time.monotonic() - self._last_flush_at) >= self.batch_interval_s:
                         should_flush = True
                         reason = "batch_interval"
+                elif self.auto_push and self._needs_push and (time.monotonic() - self._last_flush_at) >= self.batch_interval_s:
+                    should_flush = True
+                    reason = "retry_push_interval"
             if should_flush:
                 self.flush(reason=reason)
 
@@ -327,11 +339,33 @@ class IncrementalQAPublisher:
             push_res = self._git(*push_args)
             pushed = push_res.returncode == 0
             push_err = push_res.stderr.strip()
+            with self._lock:
+                self._needs_push = not pushed
 
         rec = {
             "ok": (not self.auto_push) or pushed,
             "reason": reason,
             "tickets": ids,
+            "commit": sha,
+            "pushed": pushed,
+            "push_err": push_err,
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        self.publish_history.append(rec)
+        return rec
+
+    def _retry_push(self, reason: str) -> dict[str, Any]:
+        sha = self._git("rev-parse", "HEAD").stdout.strip()
+        push_args = ["push", self.remote] + ([self.branch] if self.branch else [])
+        push_res = self._git(*push_args)
+        pushed = push_res.returncode == 0
+        push_err = push_res.stderr.strip()
+        with self._lock:
+            self._needs_push = not pushed
+        rec = {
+            "ok": pushed,
+            "reason": f"{reason}_retry_push",
+            "tickets": [],
             "commit": sha,
             "pushed": pushed,
             "push_err": push_err,

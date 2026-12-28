@@ -501,6 +501,55 @@ class TestPhase1AAutomatedGitPublisher(unittest.TestCase):
         self.assertTrue(any(lk["auto_id"] == "QA-008" and lk["human_id"] == "HQA-001" for lk in saved["cross_links"]))
 
 
+    def test_offline_disconnect_and_reconnect_retry_push(self) -> None:
+        q = ConsolidatedQAQueue(self.work)
+        pub = IncrementalQAPublisher(
+            q,
+            observer_token="obs-tok",
+            expected_observer_token="obs-tok",
+            batch_size=1,
+            batch_interval_s=60.0,
+            remote="origin",
+            branch=self.branch,
+            auto_push=True,
+        )
+        try:
+            # 1. Online publish + dedupe check
+            f1 = self._sample_finding(severity="Major", room="grand-hall", world=1, sig="gate5-dedupe", run_id="r1", shot="s1.png")
+            r1 = pub.record_finding(f1)
+            self.assertEqual(r1["action"], "created")
+            r1_dup = pub.record_finding(f1)
+            self.assertEqual(r1_dup["action"], "deduplicated")
+            self.assertEqual(r1_dup["ticket_id"], r1["ticket_id"])
+            self.assertEqual(r1_dup["repro_count"], 2)
+            time.sleep(0.5)
+
+            # 2. Simulate network disconnect
+            subprocess.run(["git", "remote", "set-url", "origin", str(self.tmp / "unreachable.git")], cwd=self.work, check=True)
+            f2 = self._sample_finding(severity="Major", room="grand-hall", world=1, sig="gate5-offline", run_id="r2", shot="s2.png")
+            r2 = pub.record_finding(f2)
+            self.assertEqual(r2["action"], "created")
+            time.sleep(0.5)
+            self.assertTrue(pub._needs_push)
+            self.assertFalse(pub.publish_history[-1]["pushed"])
+
+            # 3. Restore remote and flush -> retry push succeeds without losing local commit
+            subprocess.run(["git", "remote", "set-url", "origin", str(self.bare)], cwd=self.work, check=True)
+            retry_rec = pub.flush(reason="reconnect")
+            self.assertIsNotNone(retry_rec)
+            self.assertTrue(retry_rec["pushed"])
+            self.assertFalse(pub._needs_push)
+        finally:
+            pub.stop(flush=False)
+
+        local_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.work, text=True).strip()
+        remote_head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=self.bare, text=True).strip()
+        self.assertEqual(local_head, remote_head)
+        data = json.loads((self.work / "playtests/qa-queue.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["automated_tickets"]), 2)
+        self.assertEqual(data["automated_tickets"][0]["repro_count"], 2)
+
+
 class TestImportHumanQAStatic(unittest.TestCase):
     def test_import_human_qa_cli_and_dedup(self) -> None:
         # Build minimal valid JPEG bytes (SOI + EOI)
@@ -589,10 +638,11 @@ class PlaywrightOwnerThreadSafetyTest(unittest.TestCase):
         try:
             os.environ["TEMPLU_GPU"] = "1"
             args = build_launch_config()["args"]
-            for flag in ("--use-gl=angle", "--use-angle=vulkan", "--enable-features=Vulkan",
-                         "--disable-vulkan-surface", "--enable-gpu-rasterization"):
+            for flag in ("--use-gl=angle", "--use-angle=gl-egl",
+                         "--render-node-override=/dev/dri/renderD129", "--enable-gpu-rasterization"):
                 self.assertIn(flag, args)
             self.assertEqual(build_launch_config()["env"].get("DRI_PRIME"), "1")
+            self.assertEqual(build_launch_config()["env"].get("EGL_PLATFORM"), "gbm")
             os.environ["TEMPLU_GPU"] = "0"
             self.assertIn("--use-angle=gl-egl", build_launch_config()["args"])
         finally:
@@ -600,3 +650,42 @@ class PlaywrightOwnerThreadSafetyTest(unittest.TestCase):
                 os.environ.pop("TEMPLU_GPU", None)
             else:
                 os.environ["TEMPLU_GPU"] = old
+
+class ObserverStorageStateHandoffTest(unittest.TestCase):
+    """Observer-only storage_state_path restores save on new_session; Player cannot call it."""
+
+    def test_storage_state_restore_and_player_rejection(self) -> None:
+        from tools.qa_harness.isolated_daemon import (
+            IsolatedPlaytestController,
+            MockBrowserBackend,
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            ss_file = td_path / "door2-storage-state.json"
+            saved_val = json.dumps({"now": {"book": "fv", "solved": ["before", "rock"], "rooms": {"manor": {"at": "window", "honey": True}}}})
+            ss_file.write_text(json.dumps({
+                "cookies": [],
+                "origins": [{"origin": "https://pbchrist.github.io", "localStorage": [{"name": "nyandor-game", "value": saved_val}]}],
+            }), encoding="utf-8")
+
+            ctrl = IsolatedPlaytestController(
+                backend=MockBrowserBackend(),
+                runs_dir=td_path / "runs",
+                player_token="p-tok",
+                observer_token="o-tok",
+            )
+            # Missing file -> 400
+            code, body = ctrl.observer_do("new_session", {"lore_background": "Begin", "storage_state_path": str(td_path / "nope.json")})
+            self.assertEqual(code, 400)
+            # Valid storage_state_path -> restores localStorage and keeps it across goto
+            code, body = ctrl.observer_do("new_session", {"lore_background": "Begin", "storage_state_path": str(ss_file)})
+            self.assertEqual(code, 200)
+            code, _ = ctrl.observer_do("goto", {"url": "https://pbchrist.github.io/templu/"})
+            self.assertEqual(code, 200)
+            code, tel = ctrl.observer_do("telemetry", {})
+            self.assertEqual(code, 200)
+            self.assertEqual(tel["localStorage"]["nyandor-game"], saved_val)
+            # Player port strictly rejects new_session / storage_state_path
+            p_code, _ = ctrl.player_do("new_session", {"storage_state_path": str(ss_file)})
+            self.assertEqual(p_code, 403)
