@@ -3461,6 +3461,81 @@
           "timestamp": "2026-12-28T06:08:02Z"
         }
       ]
+    },
+    {
+      "title": "Tol Manor laboratory spare-table parchment pile and binder shelf fail to show [E] prompts from normal approach angles (tight circular/sub-band triggers + unmarked binder shelf)",
+      "finding_class": "probable_usability_issue",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-lab-parchment-pile-and-binder-shelf-missing-e-prompts",
+      "location": {
+        "room": "manor/servants (W0, Father's Laboratory)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs laboratory — spare table with mountain of parchment (16.75, 6) and low freestanding 9-binder shelf (z=-0.23, x~11.95)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Experienced puzzle player (Door 2 / Book 1 Reader persona) reached Father's laboratory in World 1 (w=0), read HINT ('Start with the mountain of parchment on the spare table'), stood squarely at the front edge of the parchment table pressing E/Space/Enter and clicking with zero [E] prompt, and inspected the large 3-bay wall bookcase with no [E] prompt."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "In Father's laboratory (World 1 / w=0, Father lured away to the kitchen), HINT explicitly says: 'Start with the mountain of parchment on the spare table.'",
+          "Walking squarely up to the front edge of the spare table covered in the mountain of parchment (qa-080-manor-lab-parchment-no-prompt.png) displays no [E] interaction prompt and ignores E, Space, Enter, and canvas clicks.",
+          "Walking up to the prominent 3-bay wall bookcase displays only downstairs ambient dialogue (Y'SARIS: 'Mama mixes it up.') with no [E] prompt to inspect or pull binders.",
+          "[POST-BLIND-LOG CODE DIAGNOSIS — rooms/tol-manor/js/main.js inspected ONLY AFTER logging QA-080]: Design/trigger-geometry flaw in offers() (NOT a broken state machine). (1) 'Search the pile' requires S3.w===ONE7 (w=0), inLab(me.p), S3.away, !S3.leaves, !S3.searched, and a circular radius check at(16.75, 6, 1.7, UP2) centered on a wide rectangular table — approaching the front/outer edge of the table easily falls outside r=1.7m with zero feedback. (2) 'Pull out this binder' is NOT on the large 3-bay wall bookcase; it is on the low freestanding shelf at z=-0.23 (x~11.95) and only fires when me.p.z is strictly in (-1.6, -0.2) AND Math.abs(b.x - me.p.x) < 0.151m per binder. (3) In World 2 (w=1), offers() skips all laboratory puzzle prompts silently."
+        ],
+        "simulated_judgments": [
+          "Players who follow the HINT verbatim and stand right in front of the parchment table or search the main wall bookcase will conclude the lab is bugged or softlocked."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 ('The Furbidden Voyd'), lure Father out of the laboratory, Rift into the laboratory in World 2, and Rift back to World 1 (w=0).",
+        "Click HINT ('Start with the mountain of parchment on the spare table') and walk squarely up to the front edge of the parchment-covered spare table.",
+        "Observe that no [E] prompt appears and E/Space/Enter/clicks do nothing. Then inspect the large 3-bay wall bookcase and observe no binder prompt."
+      ],
+      "fix_direction": "Expand the spare-table 'Search the pile' trigger from a 1.7m circle to a generous rectangular/box zone (or r>=2.3m) covering all walkable edges of the table; visually highlight the 9 binders on the low freestanding shelf (and widen the z/x trigger band) so players don't mistake the decorative 3-bay wall bookcase for the puzzle shelf.",
+      "player_experience_dimension": [
+        "puzzle_clarity",
+        "visual_affordances",
+        "interaction_hitbox"
+      ],
+      "evidence": {
+        "run_id": "door2_motor_leg21-1798434099-76f50652",
+        "room": "manor/servants (W0, Father's Laboratory)",
+        "timestamp": "2026-12-28T06:38:05Z",
+        "observed_action": "Stood squarely against the front edge of the spare table parchment pile in w=0 after reading HINT, pressing E/Space/Enter and clicking with no prompt; also checked the 3-bay wall bookcase.",
+        "expected": "Clear [E] 'Search the pile' prompt appears anywhere along the walkable perimeter of the parchment table, and the 9-binder shelf is visually signposted with forgiving trigger bounds.",
+        "actual": "No [E] prompt appeared at the front edge of the parchment table; no binder prompt appeared at the prominent 3-bay wall bookcase.",
+        "artifact_pointers": [
+          "playtests/evidence/qa-080-manor-lab-parchment-no-prompt.png",
+          "playtests/evidence/qa-080-manor-lab-hint-text.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-080",
+      "fingerprint": "e1a3c6f8b2d45680",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2_motor_leg21-1798434099-76f50652",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor Father's laboratory spare table front edge (w=0) and 3-bay bookcase",
+          "artifact_pointers": [
+            "playtests/evidence/qa-080-manor-lab-parchment-no-prompt.png",
+            "playtests/evidence/qa-080-manor-lab-hint-text.png"
+          ],
+          "observed_action": "Logged blind interaction failure per Section 2 Stuck-Player Rule prior to post-blind-log code diagnosis.",
+          "timestamp": "2026-12-28T06:38:05Z"
+        }
+      ]
     }
   ],
   "human_tickets": [],
