@@ -3387,6 +3387,80 @@
           "timestamp": "2026-12-28T06:04:19Z"
         }
       ]
+    },
+    {
+      "title": "Tol Manor laboratory door is indistinguishable from decorative rooms, stalling an experienced puzzle player for 45+ minutes across 5 blind legs",
+      "finding_class": "probable_usability_issue",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-laboratory-door-unmarked-45min-blind-progression-wall",
+      "location": {
+        "room": "manor/servants (W0, Upstairs Hallway & Wing)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs hallway, decorative bedrooms/walk-in closet, and unmarked laboratory door"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Experienced puzzle player (Door 2 / Book 1 Reader persona) spent 45+ minutes across 5 consecutive blind playtest legs (Legs 22–26) after distracting Father at the kitchen window, exploring both floors, upstairs bedrooms, and walk-in closet without any clear in-world signposting distinguishing Father's laboratory door or prompting the Rift-drag entry mechanic."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After distracting Father in the kitchen (manor.at='window', honey=true), an experienced puzzle player spent 5 blind legs (Legs 22–26, 45+ minutes) searching upstairs and downstairs for Father's laboratory.",
+          "Upstairs contains multiple identical-looking wood doors leading into decorative bedrooms and a cramped walk-in closet where the camera clips into hanging clothes, with no nameplate, distinctive trim, light-under-door cue, or proximity prompt distinguishing the laboratory door.",
+          "Even after clicking HINT ('Stand at the laboratory door. Hold the Rift and drag it all the way across, walk in, then do the same to come back.'), no in-world marker identifies which door is the laboratory door.",
+          "[POST-BLIND-LOG CODE DIAGNOSIS — rooms/tol-manor/js/main.js inspected ONLY AFTER logging QA-079]: Design/signposting flaw, NOT a code bug. Father's laboratory door is located at WAY2.labDoor=[8.25, 3.1] at the far east end of the z=3.1 upstairs corridor (whereas the bedroom/walk-in closet at z=-5.4 is on the opposite branch). In World 1 (w=0) the door is intentionally locked and requires standing at [8.25, 3.1] and dragging the Rift across to World 2 (w=1) where it is open, entering labIn=[10.55, 3.1], noting the missing binder gap (GAP2=6), and dragging the Rift back to World 1 inside the lab. There is no bug blocking the collider, but zero spatial signposting at the upstairs junction (upper=[-3.3, 1.5]) or door trim/plaque/proximity prompt distinguishes the laboratory door from decorative upstairs doors."
+        ],
+        "simulated_judgments": [
+          "Most players will either wander Tol Manor indefinitely or quit out of frustration before finding the laboratory door and realizing they must stand at a specific closed door and drag the Rift across it."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 ('The Furbidden Voyd'), enter Tol Manor and distract Father so he goes to the kitchen window.",
+        "Climb the grand staircase to the second floor and try to locate Father's laboratory blind without consulting source code.",
+        "Observe multiple identical wooden doors, decorative bedrooms, a tight walk-in closet, and no visual signposting or proximity prompt identifying the laboratory door."
+      ],
+      "fix_direction": "Visually distinguish Father's laboratory door (distinctive heavy/iron-bound door, brass plaque, warm alchemical/lantern glow under the threshold, or a subtle Rift shimmer) and show a clear proximity prompt when standing before it (e.g., 'Father's laboratory — locked. Use the Rift to slip through.').",
+      "player_experience_dimension": [
+        "puzzle_clarity",
+        "spatial_signposting",
+        "progression_pacing"
+      ],
+      "evidence": {
+        "run_id": "door2_motor_leg21-1798434099-76f50652",
+        "room": "manor/servants (W0, Upstairs)",
+        "timestamp": "2026-12-28T06:08:02Z",
+        "observed_action": "Explored Tol Manor upstairs and downstairs across 5 blind legs (Legs 22–26) without finding any clearly signposted laboratory door.",
+        "expected": "Clear visual affordances and signposting guide the player straight to Father's laboratory door once Father is distracted.",
+        "actual": "Experienced puzzle player stalled 45+ minutes across identical wooden doors, decorative bedrooms, and a cramped walk-in closet.",
+        "artifact_pointers": [
+          "playtests/evidence/qa-079-tol-manor-lab-stuck.png",
+          "playtests/evidence/qa-078-manor-hint-contrast.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-079",
+      "fingerprint": "d0f2b5e7a9c12379",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2_motor_leg21-1798434099-76f50652",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor upstairs bedroom/closet/hallway after distracting Father",
+          "artifact_pointers": [
+            "playtests/evidence/qa-079-tol-manor-lab-stuck.png"
+          ],
+          "observed_action": "Logged blind progression wall per Section 2 Stuck-Player Rule prior to post-blind-log code diagnosis.",
+          "timestamp": "2026-12-28T06:08:02Z"
+        }
+      ]
     }
   ],
   "human_tickets": [],
