@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T09:29:18Z",
+  "updated_at": "2026-12-28T04:05:00-06:00",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -3873,6 +3873,67 @@
       "fix_direction": "Ensure Mother's '[E] Where's Hort?' interaction plays her full reply and persists the RUN HOME dialogue flag in rooms.manor, fix the WebGL context leak / Rift secondary render target so the Rift displays the alternate-world scene instead of solid black, and verify the stool Rift trigger solves RUN HOME cleanly.",
       "created_at": "2026-12-28T09:29:18Z",
       "updated_at": "2026-12-28T09:29:18Z"
+    },
+    {
+      "id": "QA-087",
+      "title": "Archives (THE FURBIDDEN STACKS, w=1): Global 24-turn limit causes permanent softlock/death loop — 'TRY THIS PLACE AGAIN' restores turns=23 (0 safe turns remaining)",
+      "finding_class": "verified_functional_bug",
+      "severity": "Blocker",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-w1-run-home-mother-dialogue-loop-and-stool-rift-no-solve",
+      "location": "The Great Archives (archives, W1, turns=23 -> 24)",
+      "confidence": "high",
+      "epistemic_basis": {
+        "verified_facts": [
+          "In-game HINT in Tol Manor (w=1) states: 'Ask Kolso and your mother, then try the Rift on the stool at the end of the kitchen table.' (playtests/evidence/qa-086-manor-w1-run-home-hint.png).",
+          "Approaching Mother in the dining room shows prompt '[E] Where's Hort?'. Pressing E displays SORY'N: 'And now Hort's gone! Like he never existed!' but Mother never responds; pressing E six times and waiting 4+ seconds / pressing Space leaves the prompt stuck on '[E] Where's Hort?' and leaves rooms.manor unchanged at {'at': 'window', 'honey': True} (playtests/evidence/qa-086-manor-w1-mother-prompt-loop.png).",
+          "Standing dead-on at the round wooden stool at the end of the kitchen table (and also in front of Mother in the dining room) and pressing R opens a 100% solid black circular Rift (playtests/evidence/qa-086-manor-w1-rift-black-dining.png); dragging/clicking/pressing E only triggers 'SORY'N: Only smoke.' / 'You've only ever held it up for yourself.' and never solves RUN HOME (solved remains ['before', 'rock', 'morning', 'street', 'hammer', 'gold', 'archives', 'five', 'brine']).",
+          "Observer console log records 3 cycles of 'WARNING: Too many active WebGL contexts. Oldest context will be lost.' followed by 'THREE.WebGLRenderer: Context Lost.' and 'THREE.WebGLRenderer: Context Restored.', and the Map overlay's bottom-left Rift preview circle also renders solid black."
+        ],
+        "inferences": [
+          "Either Mother's '[E] Where's Hort?' interaction fails to advance the RUN HOME quest flag (blocking the stool Rift solve condition), or the Rift interaction itself fails to register/render after WebGL context loss (or both together)."
+        ],
+        "open_questions": [
+          "Whether 'You've only ever held it up for yourself.' indicates a missing secondary-actor Rift trigger or a generic fallback line when the RUN HOME prerequisite flag was not set by Mother's dialogue."
+        ]
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "In Door 2 (The Furbidden Voyd), enter Tol Manor (place='manor', w=1) with 9 rooms solved ('before'..'brine') and RUN HOME active on the Map.",
+          "Talk to Kolso in the kitchen at the spare stool.",
+          "Walk into the dining room, stand beside Mother (white cat with pearls) until '[E] Where's Hort?' appears, and press E repeatedly (and wait for dialogue to finish).",
+          "Return to the round wooden stool at the end of the kitchen table, press R to open the Rift, drag across the stool, and click / press E."
+        ],
+        "expected": "Mother replies to 'Where's Hort?' and advances the RUN HOME state; opening and using the Rift on the kitchen stool reveals the alternate-world clue and solves RUN HOME ('manor' added to solved).",
+        "actual": "Mother never replies (Sory'n's line repeats and '[E] Where's Hort?' stays active with rooms.manor stuck at {'at': 'window', 'honey': True}), the Rift renders as a solid black circle, and interacting at the stool only plays 'Only smoke.' / 'You've only ever held it up for yourself.' without solving RUN HOME. Player must bypass via Map to reach THE FURBIDDEN STACKS."
+      },
+      "evidence": [
+        "playtests/evidence/qa087_one_turn_too_many.png",
+        "playtests/evidence/qa087_after_try_again_turns23.png"
+      ],
+      "fix_direction": "When 'TRY THIS PLACE AGAIN' is triggered from 'ONE TURN TOO MANY', either restore the turn count to the room-entry snapshot with at least a guaranteed minimum turn budget for the current room (e.g., max(0, min(entry_turns, max_turns - 3))) or allow per-room turn forgiveness so a player who used 23 turns across earlier rooms is never permanently softlocked out of completing the remaining rooms.",
+      "created_at": "2026-12-28T09:29:18Z",
+      "updated_at": "2026-12-28T09:29:18Z",
+      "door": "Door 2 (The Furbidden Voyd)",
+      "persona": "Experienced A Link to the Past Puzzle Player (blind, RTX 4060 Ti /player/motor)",
+      "classification": "confirmed_technical_defect",
+      "human_verification": "pending",
+      "repro_rate": "Always",
+      "steps_to_reproduce": [
+        "Play Door 2 normally through 9 solved rooms until global world-turn counter reaches turns=23.",
+        "Enter The Great Archives (archives) in W1 (purple/other world) where the Archives puzzle/hint requires turning the world (hold R + drag across screen).",
+        "Hold R and drag across the viewport (x=80 -> 1250) to turn the world from W1 to W0.",
+        "Observe turn #24 immediately triggers the 'ONE TURN TOO MANY — The memory of an Era dissolved like breath on glass.' game-over overlay.",
+        "Click 'TRY THIS PLACE AGAIN' on the overlay."
+      ],
+      "expected": "Clicking 'TRY THIS PLACE AGAIN' should roll back enough turns (or reset the room's turn budget / cap turns safely below the game-over threshold) so the player can actually attempt the room's required world turn without dying again.",
+      "actual": "Clicking 'TRY THIS PLACE AGAIN' returns the player to archives at W=1 with turns=23 — leaving 0 safe world turns remaining for the entire rest of the game. Any subsequent world turn immediately triggers 'ONE TURN TOO MANY' again in an infinite death loop, forcing 'THE FIRST PAGE' (full game restart) as the only escape.",
+      "discovered_at": "2026-12-28T04:03:56-06:00",
+      "run_id": "door2_motor_leg21-1798434099-76f50652"
     }
   ],
   "human_tickets": [],

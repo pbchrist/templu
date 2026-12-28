@@ -68,3 +68,4 @@ _No cross-links yet._
 | QA-084 | Major | P2 | Controls/3D | open | pending | Tol Manor upstairs master bedroom walk-in closet causes severe 90-100% third-person camera occlusion by hanging robes and tight doorway snagging |
 | QA-085 | Critical | P1 | Audio/Visual | open | pending | Tol Manor (RUN HOME, w=1): Rift portal opened on the kitchen stool renders 100% solid flat #090200 black inside the crack instead of the alternate-world view |
 | QA-086 | Blocker | P1 | Progression/Softlock | open | pending | Tol Manor (RUN HOME, w=1): Progression blocked — Mother's '[E] Where's Hort?' prompt repeats Sory'n's line with no reply or state change, and stool Rift fails to solve RUN HOME |
+| QA-087 | Blocker | P1 | Progression/Softlock | open | pending | Archives (THE FURBIDDEN STACKS, w=1): Global 24-turn limit causes permanent softlock/death loop — 'TRY THIS PLACE AGAIN' restores turns=23 (0 safe turns remaining) |
