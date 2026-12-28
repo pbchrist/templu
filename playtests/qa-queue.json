@@ -3245,6 +3245,78 @@
           "timestamp": "2026-12-28T05:26:58Z"
         }
       ]
+    },
+    {
+      "title": "Clicking the HINT HUD button steals keyboard focus from the 3D canvas, freezing WASD/Arrow movement until the canvas is clicked again",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Controls/3D",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "hud-hint-button-click-steals-keyboard-focus-from-3d-canvas",
+      "location": {
+        "room": "manor/servants (W0, Ground-Floor Parlor — applies globally to 3D rooms with HINT HUD)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Top-right HINT HUD button (1227, 42 at 1280x800) while standing inside Tol Manor ground-floor left-wing parlor"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced directly during Door 2 Leg 24 blind playthrough on the RTX 4060 Ti visual motor controller: after clicking HINT, subsequent WASD/Arrow motor commands produced zero player movement or camera rotation until a click was sent back to the 3D canvas (640, 400), after which WASD/Arrow controls immediately resumed."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Clicked the top-right HINT button via POST /player/input click_xy (1227, 42); the hint toast displayed: 'The laboratory is upstairs. He's at the kitchen window.'",
+          "Subsequent WASD and Arrow key holds produced zero visual movement or camera rotation while focus remained on the HINT button.",
+          "Sending a single click to the 3D canvas center (640, 400) immediately restored normal WASD and Arrow movement."
+        ],
+        "simulated_judgments": [
+          "A desktop player who clicks HINT and then tries to resume walking with WASD/Arrows experiences an apparent control freeze with no visual cue that they must click the 3D canvas to refocus."
+        ],
+        "human_observations": []
+      },
+      "reproduction_steps": [
+        "In Door 2 ('The Furbidden Voyd'), enter Tol Manor and click the top-right HINT HUD button with the mouse.",
+        "After the hint text appears, hold W/A/S/D or ArrowLeft/ArrowRight without clicking the 3D viewport.",
+        "Observe that the player character and camera do not move at all.",
+        "Click once inside the 3D game canvas (e.g., center of viewport) and hold W/A/S/D again; observe movement immediately resumes."
+      ],
+      "fix_direction": "Call `blur()` on the HINT (and MAP) HUD buttons after click, or return focus to the 3D game canvas/window so keyboard locomotion continues seamlessly without requiring a manual canvas click.",
+      "player_experience_dimension": [
+        "controls_responsiveness",
+        "ui_focus_management"
+      ],
+      "evidence": {
+        "run_id": "door2_motor_leg21-1798434099-76f50652",
+        "room": "manor/servants (W0, Ground-Floor Parlor)",
+        "timestamp": "2026-12-28T05:49:59Z",
+        "observed_action": "Clicked HINT HUD button at (1227, 42), then issued WASD/Arrow motor inputs before and after clicking canvas center (640, 400).",
+        "expected": "Clicking HINT displays the hint while leaving WASD/Arrow locomotion immediately usable.",
+        "actual": "Keyboard movement and camera turning remained completely unresponsive until the 3D canvas was clicked to restore focus.",
+        "artifact_pointers": [
+          "/tmp/templu-visual-motor/runs/door2_motor_leg21-1798434099-76f50652/observer/trace.jsonl"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-077",
+      "fingerprint": "b8d0f3c5e7a90177",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2_motor_leg21-1798434099-76f50652",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Tol Manor ground-floor parlor, top-right HINT button (1227, 42)",
+          "artifact_pointers": [
+            "/tmp/templu-visual-motor/runs/door2_motor_leg21-1798434099-76f50652/observer/trace.jsonl"
+          ],
+          "observed_action": "Clicked HINT, observed zero movement on WASD/Arrows, clicked canvas (640, 400), observed immediate restoration of movement.",
+          "timestamp": "2026-12-28T05:49:59Z"
+        }
+      ]
     }
   ],
   "human_tickets": [],

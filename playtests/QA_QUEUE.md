@@ -50,6 +50,8 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-075 | `probable_usability_issue` | Major | high | manor/servants (W0, Kitchen) (W0) | 1 | pending | open | — | No in-world cue to take salt from the Tol Manor kitchen dresser after eating tuna, and '[E] Take the salt' triggers while facing the sink counter away from the dresser |
 | QA-076 | `probable_usability_issue` | Major | high | manor/servants (W0, Upstairs Hallway) (W0) | 1 | pending | open | — | Tol Manor upstairs wing lacks study/lab signposting and has an unpassable ajar doorway with no feedback |
 
+| QA-077 | `confirmed_technical_defect` | Major | high | manor/servants (W0, Ground-Floor Parlor) (W0) | 1 | pending | open | — | Clicking the HINT HUD button steals keyboard focus from the 3D canvas, freezing WASD/Arrow movement until the canvas is clicked again |
+
 ## Human QA Queue (`HQA-*`)
 
 _No imported human QA tickets yet (`playtests/human-qa/tickets.json` not present or empty). Run `python3 tools/import_human_qa.py <export.json>` after Phase 1B live verification._
