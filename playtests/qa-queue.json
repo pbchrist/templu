@@ -3702,6 +3702,59 @@
       "fix_direction": "Suppress 3D camera mouse-look while Hold R + drag is active, and calibrate the Rift drag completion threshold (e.g., 60-70% of viewport width measured from pointerdown x) so a normal across-screen drag reliably completes at 1280x800 (and on narrower viewports).",
       "created_at": "2026-12-28T08:31:49Z",
       "updated_at": "2026-12-28T08:31:49Z"
+    },
+    {
+      "id": "QA-084",
+      "title": "Tol Manor upstairs master bedroom walk-in closet causes severe 90-100% third-person camera occlusion by hanging robes and tight doorway snagging",
+      "finding_class": "verified_functional_bug",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Controls/3D",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-upstairs-bedroom-walkin-closet-camera-occlusion-and-tight-doorway-snag",
+      "location": {
+        "room": "manor/upstairs_master_bedroom_closet (w=1)",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Tol Manor upstairs master bedroom walk-in closet (door adjacent to armchair/vanity alcove, containing hanging robes and scratching post)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced repeatedly across 15+ consecutive motor steps during Door 2 Leg 38 blind playtesting on RTX 4060 Ti (62+ FPS). Entering the unmarked walk-in closet immediately places the third-person camera inside hanging robe meshes (90-100% viewport occlusion), while the narrow doorway jamb, inward-swinging door, and tight floor footprint between robes and the scratching post make orienting and exiting disorienting and frustrating."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Walking into the upstairs master bedroom walk-in closet (adjacent to the armchair with purple robe and vanity alcove) places the third-person camera directly inside hanging robe geometry, occluding ~90-100% of the 1280x800 viewport (playtests/evidence/qa-084-manor-w1-closet-camera-occlusion.png).",
+          "Turning inside the closet frequently clips the camera behind robes or closet shelves, hiding both the player avatar and the doorway exit until the camera happens to align straight down the narrow aisle (playtests/evidence/qa-084-manor-w1-closet-layout-trap.png).",
+          "Exiting requires backing/maneuvering precisely through the tight doorway jamb past the open door leaf; off-angle movement snags on the door jamb or loops the avatar back into the hanging robes."
+        ],
+        "inferences": [
+          "The third-person camera collision/fade system does not pull in front of or fade hanging robe meshes in the walk-in closet, and the closet interior collider + doorway opening are tighter than comfortable for camera-relative movement."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Enter Tol Manor upstairs master bedroom (place='manor', w=1) during Door 2.",
+          "Walk through the open dark-wood doorway beside the armchair/vanity into the walk-in closet containing hanging robes and a scratching post.",
+          "Attempt to turn around and walk back out into the bedroom using normal arrow/WASD camera-relative controls."
+        ],
+        "expected": "The third-person camera either pulls cleanly inside the closet without clipping through hanging robes (or fades foreground robe meshes to transparent), and the doorway clearance allows effortless entry and exit.",
+        "actual": "Hanging robes fill 90-100% of the viewport, hiding the cat and doorway, and the narrow doorway jamb/door leaf repeatedly snags the avatar when trying to turn and leave."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-084-manor-w1-closet-camera-occlusion.png",
+          "playtests/evidence/qa-084-manor-w1-closet-layout-trap.png"
+        ],
+        "console_errors": [],
+        "run_id": "door2_motor_leg21-1798434099-76f50652"
+      },
+      "fix_direction": "Add camera collision/dither-fade on hanging robe meshes and upper closet shelves (or pull camera closer/overhead inside small alcoves), and widen the closet doorway collider clearance slightly so players cannot get disoriented or snagged on the jamb.",
+      "created_at": "2026-12-28T08:43:11Z",
+      "updated_at": "2026-12-28T08:43:11Z"
     }
   ],
   "human_tickets": [],
