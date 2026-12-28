@@ -3592,6 +3592,60 @@
       "fix_direction": "Add clear proximity [E] prompts and subtle warm highlights/glints to the tuna cans and salt sack; visually hide/remove 2 of the 4 tuna cans and update HINT once tuna is collected; show brief pickup feedback when salt is collected.",
       "created_at": "2026-12-28T07:45:17Z",
       "updated_at": "2026-12-28T07:45:17Z"
+    },
+    {
+      "id": "QA-082",
+      "title": "Tol Manor dusk Rift transition lacks on-screen keybind/drag affordance (requires holding R + mouse drag; Space gives zero feedback in kitchen/dining room)",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "tol-manor-dusk-rift-no-keybind-or-drag-affordance",
+      "location": {
+        "room": "manor/dining & manor/kitchen (W0 -> W1, Tol Manor Dusk)",
+        "world": 0,
+        "door": "fv",
+        "precise_location": "Tol Manor dining room and kitchen after Father's dusk monologue ('He's gone up. The kitchen is empty here.')"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "During Door 2 Leg 34 blind playtesting, pressing/holding Space, R (tap), Tab, Q, F, E, Shift, V, X, C, Z, 1, 2, G, T, and Enter in the dining room and kitchen produced zero Rift feedback or control reminder. Only holding R while dragging the mouse horizontally across the canvas shifted w=0 to w=1 in the kitchen."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "After Father's dusk monologue in Tol Manor (w=0), HINT reads 'He's gone up. The kitchen is empty here.' with no mention of the Rift keybind or hold-and-drag gesture.",
+          "Pressing Space, tapping R, or pressing other common keys in the dining room and kitchen gave no on-screen feedback or control reminder (after Leg 33's Space-at-window message 'Nothing in front of you is any different, over there' had suggested Space was the Rift trigger).",
+          "Holding R and dragging the mouse horizontally in the Tol Manor kitchen shifted w=0 to w=1 immediately, allowing the player to enter the candlelit dining room, see Father's w=1 dinner scene, and solve 'five' (playtests/evidence/qa-082-manor-w1-dining-after-r-drag.png, playtests/evidence/qa-082-manor-solved-reset.png)."
+        ],
+        "inferences": [
+          "Players returning to Tol Manor after a multi-room stretch without using the Rift—or players who misremember the gesture as a single keypress—have no HUD prompt or HINT reminder that Rift requires holding R + mouse drag."
+        ],
+        "open_questions": []
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Start Door 2 (The Furbidden Voyd) and reach Tol Manor dusk (w=0) after Father's dining-room monologue.",
+          "Check the HUD and HINT ('He's gone up. The kitchen is empty here.') for any Rift control reminder.",
+          "Press Space or tap R in the dining room or kitchen and observe zero feedback.",
+          "Hold R and drag the mouse horizontally in the kitchen to trigger the w=0 -> w=1 Rift shift."
+        ],
+        "expected": "When the player is in a Rift-required beat (or presses Space / taps R without dragging), the HUD or HINT subtly reminds them of the hold-R + drag Rift gesture (and clearly indicates when they are facing a Rift-valid area).",
+        "actual": "No HUD prompt or HINT mentions holding R + dragging; tapping R or pressing Space in the kitchen/dining room gives zero feedback, causing avoidable trial-and-error."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa-082-manor-w1-dining-after-r-drag.png",
+          "playtests/evidence/qa-082-manor-solved-reset.png"
+        ],
+        "console_errors": [],
+        "run_id": "door2_motor_leg21-1798434099-76f50652"
+      },
+      "fix_direction": "Add a subtle, non-intrusive Rift gesture reminder (e.g., '[Hold R + Drag] to part the Rift') when the player taps R without dragging or reaches a Rift-required beat after a delay, and ensure HINT clarifies the Rift affordance if the player stalls in Tol Manor dusk.",
+      "created_at": "2026-12-28T07:57:23Z",
+      "updated_at": "2026-12-28T07:57:23Z"
     }
   ],
   "human_tickets": [],
