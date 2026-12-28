@@ -35,6 +35,8 @@ Separates verified technical facts, simulated judgments, and human observations.
 | QA-060 | `probable_usability_issue` | Major | high | hall (W2) (W0) | 1 | not_required | open | — | Grand Hall hammer-crack water-pouring puzzle gives zero progress or timing feedback |
 | QA-061 | `confirmed_technical_defect` | Minor-Cosmetic | high | hall (W2) (W0) | 1 | not_required | open | — | Empty ladle banner says 'Empty. The basin is across the hall.' while [E] Fill the ladle instantly refills in-place |
 | QA-062 | `probable_usability_issue` | Minor-Cosmetic | high | hall (W2) (W0) | 1 | not_required | open | — | Dim low-contrast MAP button blends into bright purple/gold Grand Hall stonework |
+| QA-063 | `confirmed_technical_defect` | Major | high | hall (W2) (W2) | 1 | not_required | open | — | World 2 Grand Hall Archives door shows World 1 'First-years wait to be sent for.' with no Usher present and mismatched HINT |
+| QA-064 | `probable_usability_issue` | Major | high | hall (W1) (W1) | 1 | not_required | open | — | Post-hammer Grand Hall progression lacks visual signposting for the 'masons' way' while both exits refuse entry |
 
 ## Human QA Queue (`HQA-*`)
 

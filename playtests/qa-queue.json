@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-27T23:45:17Z",
+  "updated_at": "2026-12-28T00:15:05Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -2186,6 +2186,152 @@
           ],
           "observed_action": "Observed top-left MAP button and top-right HINT button while navigating Grand Hall.",
           "timestamp": "2026-12-27T23:45:17Z"
+        }
+      ]
+    },
+    {
+      "title": "World 2 Grand Hall Archives door shows World 1 'First-years wait to be sent for.' with no Usher present and mismatched HINT",
+      "finding_class": "confirmed_technical_defect",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Narrative/Door-Gating",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-w2-archives-door-shows-w1-first-years-refusal-no-usher-mismatched-hint",
+      "location": {
+        "room": "hall (W2)",
+        "world": 2,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall far-end stone door ('[E] The Archives') in World 2"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Directly observed in World 2 after turning the world in front of the stone door (step_3601.png, step_3604.png, step_3607.png): no Usher is present, player is in street clothes, yet [E] The Archives says 'First-years wait to be sent for.' and HINT says 'That stair isn't for you, over here.'"
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_3601.png shows World 2 far-end stone door with no Usher and active '[E] The Archives' prompt.",
+          "step_3604.png shows pressing E displays top-center banner 'First-years wait to be sent for.' despite no Usher and player wearing World 2 pink scarf.",
+          "step_3607.png shows clicking HINT at that same Archives door displays 'That stair isn't for you, over here.'"
+        ],
+        "simulated_judgments": [
+          "World 1 Usher dialogue leaking into World 2 breaks world-state logic and misleads the player into thinking an invisible NPC is still gating the door."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "Enter Templu Grand Hall on Door 2 (fv) after mending both the pike-head and World 2 mason's hammer.",
+        "Walk to the far-end stone door in World 1, then turn the world to World 2 (hold R + drag) so the Usher disappears.",
+        "Walk up to the stone door until '[E] The Archives' appears, press E, then click HINT."
+      ],
+      "fix_direction": "Gate the World 2 stone door with a World 2-appropriate message (e.g. describing the sealed stone door or mason's lock) instead of the World 1 Usher's 'First-years wait to be sent for.' line, and align HINT with the player's actual active objective.",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall (W2)",
+        "timestamp": "2026-12-28T00:15:05Z",
+        "observed_action": "Pressed E at '[E] The Archives' in World 2 with no Usher present, then clicked HINT.",
+        "expected": "World 2 door either opens once unlocked or gives a World 2-consistent sealed-door message; HINT points to how to open the Archives.",
+        "actual": "Pressing E displays 'First-years wait to be sent for.' with no Usher present, and HINT displays 'That stair isn't for you, over here.'",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_3601.png",
+          "/workspace/playtests/door2-shots/step_3604.png",
+          "/workspace/playtests/door2-shots/step_3607.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-063",
+      "fingerprint": "686aea5f9272b822",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall far-end stone door ('[E] The Archives') in World 2",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_3601.png",
+            "/workspace/playtests/door2-shots/step_3604.png",
+            "/workspace/playtests/door2-shots/step_3607.png"
+          ],
+          "observed_action": "Pressed E at '[E] The Archives' in World 2 with no Usher present, then clicked HINT.",
+          "timestamp": "2026-12-28T00:15:05Z"
+        }
+      ]
+    },
+    {
+      "title": "Post-hammer Grand Hall progression lacks visual signposting for the 'masons' way' while both exits refuse entry",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P2",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "not_required",
+      "defect_signature": "hall-post-hammer-no-signpost-for-masons-way-both-exits-refuse",
+      "location": {
+        "room": "hall (W1)",
+        "world": 1,
+        "door": "fv",
+        "precise_location": "Templu Grand Hall after pike='mended' and hammer='mended' (Archives door & side staircase)"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Verified across World 1 and World 2 after mending both pike and hammer: Archives door refuses ('First-years stay above until they're called.' / 'First-years wait to be sent for.'), side staircase refuses ('Magicians only.', step_3718.png), and World 1 HINT ('The masons must have had some way of their own.') gives no visual pointer in the hall."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "step_3618.png shows World 1 Usher refusing Archives entry ('First-years stay above until they're called.').",
+          "step_3718.png shows World 1 side staircase '[E] Up the stairs' refusing entry ('Magicians only.').",
+          "World 1 HINT says 'He won't let a first-year by. The masons must have had some way of their own.' while MAP says 'Doye's key opens the way to the Archives, two floors down. Stone door at the far end of the hall.'"
+        ],
+        "simulated_judgments": [
+          "Because both visible exits refuse the player and the hammer alcove shows no new prompt after mending, a blind player has no clear visual affordance showing where to go next."
+        ],
+        "human_observations": []
+      },
+      "player_experience_dimension": [
+        "N/A"
+      ],
+      "reproduction_steps": [
+        "Complete both Grand Hall mending puzzles (pike-head in World 1, hammer-crack in World 2).",
+        "Try the far-end '[E] The Archives' door in World 1 and World 2, and try '[E] Up the stairs' in the far-left stairwell in World 1.",
+        "Compare MAP objective ('Doye's key opens the way to the Archives...') with World 1 HINT ('The masons must have had some way of their own.')."
+      ],
+      "fix_direction": "Add a clear visual affordance (lighting cue, glint, or mason's mark) pointing to the masons' passage or next interactive object once the hammer is mended, and reconcile the MAP objective ('Doye's key') with the HINT ('masons' way').",
+      "evidence": {
+        "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+        "room": "hall (W1)",
+        "timestamp": "2026-12-28T00:15:05Z",
+        "observed_action": "Tested both Archives door (W1/W2) and side staircase (W1) after completing pike and hammer puzzles.",
+        "expected": "A clear visual cue or consistent hint/map objective guides the player to the masons' passage or Doye's key.",
+        "actual": "Both visible exits refuse entry ('First-years stay above until they're called.' and 'Magicians only.') with no obvious visual affordance pointing to the masons' way.",
+        "artifact_pointers": [
+          "/workspace/playtests/door2-shots/step_3618.png",
+          "/workspace/playtests/door2-shots/step_3718.png"
+        ],
+        "repro_rate": "Always",
+        "console_errors": []
+      },
+      "id": "QA-064",
+      "fingerprint": "542f58f85c9976c1",
+      "repro_count": 1,
+      "supporting_evidence": [
+        {
+          "run_id": "door2-furbidden-voyd-egl-1798404581-91b67f9b",
+          "agent": "Playtest Director",
+          "persona": "Book 1 Reader (The Furbidden Voyd)",
+          "door": "fv",
+          "precise_location": "Templu Grand Hall after pike='mended' and hammer='mended' (Archives door & side staircase)",
+          "artifact_pointers": [
+            "/workspace/playtests/door2-shots/step_3618.png",
+            "/workspace/playtests/door2-shots/step_3718.png"
+          ],
+          "observed_action": "Tested both Archives door (W1/W2) and side staircase (W1) after completing pike and hammer puzzles.",
+          "timestamp": "2026-12-28T00:15:05Z"
         }
       ]
     }
