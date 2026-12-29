@@ -4376,6 +4376,69 @@
       "retest_notes": [
         "Retested on 919d88d (PR #3) 2026-12-28 ~8:04 PM CT on the RTX 4060 Ti: FIXED (1/1). Clean session (no storage state), opened ?v=919d88d_fresh, clicked BOTH. Opening room 'before' rendered (place=before, book=both) and the tab stayed alive 30+ s; console 0, pageerror 0, requestfailed 0; no GL errors; iframe_count 1; derived FPS ~64. Evidence: playtests/evidence/qa095_919d88d_fresh_title.png, playtests/evidence/qa095_919d88d_fresh_before_t30.png, playtests/evidence/qa095_919d88d_telemetry.json. Run: qa095_919d88d_fresh-1798509833-83e3242b."
       ]
+    },
+    {
+      "id": "QA-096",
+      "title": "Grand Hall (Door 3, w=0): '[E] Take the hammer' prompt does nothing; E repeats Leba's gravity line; hint 'You've seen it done, over there' doesn't lead anywhere a blind player can find",
+      "finding_class": "probable_usability_issue",
+      "severity": "Critical",
+      "priority": "P1",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "door3-hall-w0-take-hammer-prompt-repeats-leba-gravity-line",
+      "location": {
+        "room": "hall (Grand Hall / The Cracked Hammer)",
+        "world": 0,
+        "door": "both",
+        "precise_location": "Cracked hammer on the dark block beside Leba, other world (w=0), turns 3"
+      },
+      "confidence": {
+        "level": "high",
+        "rationale": "Reproduced on every attempt in the Door 3 save on live build 919d88d, RTX 4060 Ti. Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Every E press only repeats Leba's line \"Don't think about gravity. Become it.\" The hammer stays on the block and no state changes. Holding E, clicking the prompt or the hammer, Enter, Space, approaching from the front or the side, and the pike-head method (water plus leaning) all failed the same way. HINT shows only \"You've seen it done, over there.\" with no visible 'over there' a blind player could find. MAP says: \"Water mended the pike-head, as long as somebody leaned on it. Where you never got a robe the same crack is in a hammer, and nobody has told that Leba about water. Turn the world in the great hall, by the block.\" The player did turn the world by the block and told Leba about the water (told list includes 'hammer'), yet the take still fails. The blind Door 3 run has been stuck here about 40 minutes across three honest legs. FPS 62-66, 0 console errors, so this is not a crash.",
+          "Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code."
+        ]
+      },
+      "repro": {
+        "rate": "Always",
+        "count": 3,
+        "steps": [
+          "Resume or reach the Door 3 (Both) Grand Hall save on live build 919d88d: place=hall, w=0 (other world), turns=3; solved before/rock/morning/street; rooms.hall={begun:true, pike:'mended', learned:true}; told includes 'hammer'.",
+          "Walk up to the cracked hammer lying on the dark block beside Leba until the prompt '[E] Take the hammer' appears.",
+          "Press E. Repeat from the front and from the side, hold E, click the prompt, click the hammer, and try Enter and Space.",
+          "Try the pike-head method the Map describes (water, plus somebody leaning on it).",
+          "Open HINT and MAP and look for the next step."
+        ],
+        "expected": "When the game shows '[E] Take the hammer', pressing E should pick up the hammer (or, if something is still missing, the prompt or dialogue should say what is missing and point to it). The hint should lead a blind player to the next action.",
+        "actual": "Every E press only repeats Leba's line \"Don't think about gravity. Become it.\" The hammer stays on the block and no state changes. Holding E, clicking the prompt or the hammer, Enter, Space, approaching from the front or the side, and the pike-head method (water plus leaning) all failed the same way. HINT shows only \"You've seen it done, over there.\" with no visible 'over there' a blind player could find. MAP says: \"Water mended the pike-head, as long as somebody leaned on it. Where you never got a robe the same crack is in a hammer, and nobody has told that Leba about water. Turn the world in the great hall, by the block.\" The player did turn the world by the block and told Leba about the water (told list includes 'hammer'), yet the take still fails. The blind Door 3 run has been stuck here about 40 minutes across three honest legs. FPS 62-66, 0 console errors, so this is not a crash."
+      },
+      "evidence": {
+        "screenshots": [
+          "playtests/evidence/qa096_l19_tell.png",
+          "playtests/evidence/qa096_l19_holdE.png",
+          "playtests/evidence/qa096_l19_keys.png",
+          "playtests/evidence/qa096_l19_hint.png",
+          "playtests/evidence/qa096_l19_map.png",
+          "playtests/evidence/qa096_step_0511.png",
+          "playtests/evidence/qa096_step_0513.png"
+        ],
+        "console_errors": [],
+        "run_ids": [
+          "door3_leg16_919d88d-1798510026-85d5167f"
+        ],
+        "save": "/workspace/playtests/door3-handoff/door3-919d88d-latest.json"
+      },
+      "fix_direction": "Make the '[E] Take the hammer' prompt honest: either let E take the hammer once the shown conditions are met, or stop showing 'Take the hammer' and show what is still required (and have Leba say it). Make the hint 'You've seen it done, over there' point at a place or action the player can actually see, and update the Map text once Leba has been told about the water. Blind finding; cause (code bug vs. missing signpost) to be settled by the post-blind code check.",
+      "created_at": "2026-12-29T02:50:00Z",
+      "updated_at": "2026-12-29T02:50:00Z",
+      "retest_notes": [
+        "Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code."
+      ],
+      "door_persona": "Door 3 — Full Series Reader (Both)"
     }
   ],
   "human_tickets": [],
