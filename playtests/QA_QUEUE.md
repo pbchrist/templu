@@ -83,6 +83,7 @@ _No cross-links yet._
 - **QA-057 cross-ref:** Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3 (see QA-094 retest above; WebGL Context Lost/Restored on hall resume).
 
 - **Retest on 919d88d, 2026-12-28 ~8:00 PM CT (RTX 4060 Ti):** QA-094 FIXED (1/1, hall GO ON resume rendered, alive 30 s, 0 errors, ~61–65 FPS; run qa094_919d88d-1798509634-adac6293). QA-095 FIXED (1/1, fresh BOTH start rendered 'before', alive 30+ s, 0 errors, ~64 FPS; run qa095_919d88d_fresh-1798509833-83e3242b). QA-057 no regression seen (1 iframe, ~61–65 FPS), street scenario not replayed. QA-091/092/093/065 NOT REACHED. Statuses left open pending full Door 3 replay.
+- **QA-083 retest:** Retest 919d88d, Door 3 Archives, Dec 28 ~10:45 PM CT: the left-turn Rift drag was repeatedly rejected with 'Not far enough. Drag it all the way left before you let go.' even on full-width drags, before one attempt succeeded (turns 5→6). Partially reproduces; STILL OPEN.
 
 
 - **QA-096 (filed 2026-12-28 ~8:50 PM CT, build 919d88d):** Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code. Evidence: `playtests/evidence/qa096_l19_tell.png`, `playtests/evidence/qa096_l19_holdE.png`, `playtests/evidence/qa096_l19_keys.png`, `playtests/evidence/qa096_l19_hint.png`, `playtests/evidence/qa096_l19_map.png`, `playtests/evidence/qa096_step_0511.png`, `playtests/evidence/qa096_step_0513.png`.

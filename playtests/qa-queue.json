@@ -3705,7 +3705,10 @@
       },
       "fix_direction": "Suppress 3D camera mouse-look while Hold R + drag is active, and calibrate the Rift drag completion threshold (e.g., 60-70% of viewport width measured from pointerdown x) so a normal across-screen drag reliably completes at 1280x800 (and on narrower viewports).",
       "created_at": "2026-12-28T08:31:49Z",
-      "updated_at": "2026-12-28T08:31:49Z"
+      "updated_at": "2026-12-28T08:31:49Z",
+      "retest_notes": [
+        "Retest 919d88d, Door 3 Archives, Dec 28 ~10:45 PM CT: the left-turn Rift drag was repeatedly rejected with 'Not far enough. Drag it all the way left before you let go.' even on full-width drags, before one attempt succeeded (turns 5→6). Partially reproduces; STILL OPEN."
+      ]
     },
     {
       "id": "QA-084",
