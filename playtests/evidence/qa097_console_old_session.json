@@ -1,0 +1,812 @@
+{
+ "console": [
+  {
+   "ts": 1798522408.7474225,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.747503,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7475593,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7476451,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7477047,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7477884,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7478473,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7479367,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7479978,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7480915,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7481656,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7482564,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.748314,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7483976,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7484558,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.748538,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7485979,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7486763,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.748732,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7488153,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7488728,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7493494,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7494116,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7494955,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7495565,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7496405,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7496984,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7497816,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7498417,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.749926,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.749988,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.750086,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7501547,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7502356,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7502947,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7503767,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7504392,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7505178,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7505767,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.7506623,
+   "type": "error",
+   "text": "THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false\n\nProgram Info Log: \n\n"
+  },
+  {
+   "ts": 1798522408.7507193,
+   "type": "warning",
+   "text": "WebGL: INVALID_OPERATION: useProgram: program not valid"
+  },
+  {
+   "ts": 1798522408.750776,
+   "type": "warning",
+   "text": "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost"
+  },
+  {
+   "ts": 1798522408.7508538,
+   "type": "log",
+   "text": "THREE.WebGLRenderer: Context Lost."
+  },
+  {
+   "ts": 1798522408.7520034,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7521718,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7523463,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7525027,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.752803,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.753605,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7537704,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.753917,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7920508,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7922864,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7925367,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7927318,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.792965,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7932339,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.793447,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7936485,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7938452,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7940183,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7942703,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7945292,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7952127,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7954643,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7957184,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7959638,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.79622,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7964604,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.796714,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7969637,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.797209,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7974522,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.797711,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7979608,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7982354,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7984552,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7986302,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7987874,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7993095,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.799466,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7996204,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7997687,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7999203,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8000827,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.800234,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8003945,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8005395,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8006852,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8008325,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8009808,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522442.907247,
+   "type": "error",
+   "text": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522442.91409,
+   "type": "warning",
+   "text": "THREE.WebGLRenderer: WEBGL_lose_context extension not supported."
+  },
+  {
+   "ts": 1798522456.633215,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x10de, DEVICE = 0x2204, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: ."
+  },
+  {
+   "ts": 1798522456.6333427,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x10de, DEVICE = 0x2204, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: ."
+  },
+  {
+   "ts": 1798522456.6334574,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x10de, DEVICE = 0x2204, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: ."
+  },
+  {
+   "ts": 1798522456.6335647,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x10de, DEVICE = 0x2204, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: ."
+  },
+  {
+   "ts": 1798522456.6336813,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x10de, DEVICE = 0x2204, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: ."
+  },
+  {
+   "ts": 1798522456.6337886,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  Could not create a WebGL context, VENDOR = 0x10de, DEVICE = 0x2204, Sandboxed = no, Optimus = no, AMD switchable = no, Reset notification strategy = 0x0000, ErrorMessage = BindToCurrentSequence failed: ."
+  },
+  {
+   "ts": 1798522456.6338775,
+   "type": "error",
+   "text": "THREE.WebGLRenderer: Error creating WebGL context."
+  }
+ ],
+ "requestfailed": [
+  {
+   "ts": 1798522408.7519445,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/props/relic-c.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7521102,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/props/fire.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7522795,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/props/fire.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7524424,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/assets/coats/stand-kaelen.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7527347,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/assets/coats/stand-doye.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7535393,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/coats/four-soryn.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7537117,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/coats/four-soryn-tunic.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522408.7538595,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/coats/four-normal.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7919557,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/index.html",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7922044,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/style.css",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7924416,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/js/moved.js",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.792653,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/fonts/cinzel-latin-400-normal.woff2",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.79287,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/fonts/im-fell-english-latin-400-normal.woff2",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7931256,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/tol-manor/assets/tex/page.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7933674,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/js/main.js",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7935796,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/vendor/three.module.js",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7937763,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/models/four.glb",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.793953,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/models/stand.glb",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.794167,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/props/ware.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7944298,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/49e7bfbe.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7951174,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/da826866.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7953682,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/93ec455d.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.795622,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/props/relic.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7958713,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/a0a9a2d7.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7961276,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/c2468048.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7963688,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/fd06ae2c.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.796616,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/street/assets/models/trees.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7968643,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/street/assets/models/trees.json",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7971175,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/models/statues.glb",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7973619,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/b3d0c05a.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7976072,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/tex-amethyst-floor-rough.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7978637,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/tex-amethyst-wall-dark.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7981327,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/tex-amethyst-floor-normal.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.798387,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/tex-amethyst-wall-normal.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7985682,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/archives/assets/light/light.json",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7987285,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/tex-amethyst-wall-rough.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7992463,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/772cf0fd.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7994072,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/14a4f166.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7995603,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/amethyst-slab.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7997108,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/tex/gold-leaf.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.7998624,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/tol-manor/assets/tex/walnut.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8000135,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/tol-manor/assets/tex/walnut-n.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.800174,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/df0e1df8.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8003364,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/tol-manor/assets/tex/book-spines-n.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8004842,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/dba7a039.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.800629,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/4c9e283c.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.8007767,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/bbcdd2bb.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522418.800925,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/p/de158517.bin",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522442.907159,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/tol-manor/assets/tex/hearth-brick.webp",
+   "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+  },
+  {
+   "ts": 1798522442.916729,
+   "method": "GET",
+   "url": "https://pbchrist.github.io/templu/rooms/cracked-hammer/assets/props/hearth-logs-n.webp",
+   "failure": "net::ERR_ABORTED"
+  }
+ ],
+ "pageerror": [
+  {
+   "ts": 1798522456.640632,
+   "text": "Error creating WebGL context."
+  }
+ ]
+}

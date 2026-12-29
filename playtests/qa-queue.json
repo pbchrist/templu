@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T17:48:00Z",
+  "updated_at": "2026-12-28T23:40:34-06:00",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -4456,6 +4456,61 @@
         ],
         "severity_change": "Critical -> Major; Priority stays P1"
       }
+    },
+    {
+      "id": "QA-097",
+      "title": "Door 3 vault and Archives: 3D view goes black/white mid-play in the vault and never recovers; GO ON resume into the vault or Archives renders black/white with Shader Error 1282 (tab stays alive)",
+      "finding_class": "verified_functional_bug",
+      "severity": "Blocker",
+      "priority": "P1",
+      "category": "Progression/Softlock",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "door3-vault-archives-black-white-3d-view-context-lost-resume",
+      "location": {
+        "room": "vault / archives",
+        "world": 1,
+        "door": "both",
+        "precise_location": "vault round chamber and diary aisle; Archives after going up from the vault"
+      },
+      "confidence": {
+        "level": "medium",
+        "rationale": "Seen in play and on 4 resumes across 2 browser sessions on 919d88d, RTX 4060 Ti. Machine swap was nearly full, so environment contribution not fully ruled out."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "At about 11:32 PM CT the vault's 3D view went black and then white and never came back; the console logged WebGL context lost at 11:32:01 PM CT with no restore, after 7x ERR_INSUFFICIENT_RESOURCES at 11:29:34 PM CT. GO ON resume into the vault then showed a white room (8x ERR_INSUFFICIENT_RESOURCES, 20x+ 'THREE.WebGLProgram: Shader Error 1282', context lost), and a later reload stuck on the loading spinner ('A WebGL context could not be created ... BindToCurrentSequence failed'). In a fresh browser, GO ON into the vault was black (Shader Error 1282 flood, ERR_INSUFFICIENT_RESOURCES, context lost/restored). Going up to the Archives gave a white Archives (33x ERR_INSUFFICIENT_RESOURCES, context lost), and GO ON into the Archives was black (45x Shader Error 1282). The tab never crashed and the HUD prompts still respond, but nothing of the room is visible, so Door 3 cannot continue. Caveat: Beastmaster swap was nearly full (about 20.7 of 24.6 GB) during the failures, and the same vault had rendered normally earlier in the same session, so machine memory pressure is not fully ruled out. The failed asset URLs return HTTP 200 via curl."
+        ],
+        "blind": true
+      },
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Play Door 3 (Both) on live build 919d88d, RTX 4060 Ti, 1280x800, to the vault (place=vault, w=1, turns 6; solved before, rock, morning, street, hammer, gold, archives). The vault renders normally.",
+          "Read the Nekonomicon on the central plinth, walk through the arch into the diary aisle, then turn back toward the round chamber.",
+          "Watch the 3D view: it goes black, then white. Only MAP, HINT and the Casebook button remain. It does not recover (waited 40+ s, pressed E).",
+          "Reload the page and click GO ON ('You were at the bottom floors.'). The vault loads white, with the prompt '[E] Up to the Archives'. A second reload + GO ON stays on the loading spinner.",
+          "Close the browser, start a fresh browser with the same Door 3 save, click GO ON. The vault loads black with '[E] Up to the Archives'.",
+          "Press E on 'Up to the Archives'. The game moves to place=archives, but the Archives renders white ('[E] The winding stair'). Reload + GO ON into the Archives renders black, and stays black after turning."
+        ],
+        "expected": "The vault and Archives keep rendering in 3D during play, and GO ON resumes the saved room with the 3D scene visible, as the Grand Hall resume did on 919d88d.",
+        "actual": "At about 11:32 PM CT the vault's 3D view went black and then white and never came back; the console logged WebGL context lost at 11:32:01 PM CT with no restore, after 7x ERR_INSUFFICIENT_RESOURCES at 11:29:34 PM CT. GO ON resume into the vault then showed a white room (8x ERR_INSUFFICIENT_RESOURCES, 20x+ 'THREE.WebGLProgram: Shader Error 1282', context lost), and a later reload stuck on the loading spinner ('A WebGL context could not be created ... BindToCurrentSequence failed'). In a fresh browser, GO ON into the vault was black (Shader Error 1282 flood, ERR_INSUFFICIENT_RESOURCES, context lost/restored). Going up to the Archives gave a white Archives (33x ERR_INSUFFICIENT_RESOURCES, context lost), and GO ON into the Archives was black (45x Shader Error 1282). The tab never crashed and the HUD prompts still respond, but nothing of the room is visible, so Door 3 cannot continue. Caveat: Beastmaster swap was nearly full (about 20.7 of 24.6 GB) during the failures, and the same vault had rendered normally earlier in the same session, so machine memory pressure is not fully ruled out. The failed asset URLs return HTTP 200 via curl."
+      },
+      "evidence": [
+        "playtests/evidence/qa097_vault_last_good.jpg",
+        "playtests/evidence/qa097_vault_black.png",
+        "playtests/evidence/qa097_vault_white.png",
+        "playtests/evidence/qa097_vault_resume_white.png",
+        "playtests/evidence/qa097_vault_resume_spinner_stuck.png",
+        "playtests/evidence/qa097_fresh_browser_vault_resume_black.png",
+        "playtests/evidence/qa097_archives_after_up_white.png",
+        "playtests/evidence/qa097_archives_resume_black.png",
+        "playtests/evidence/qa097_console_old_session.json"
+      ],
+      "fix_direction": "Treat with QA-057/QA-094/QA-095: find why the vault (and then the Archives) loses the WebGL context mid-session and why resume into those rooms fails to rebuild shaders/textures (ERR_INSUFFICIENT_RESOURCES, Shader Error 1282). Make context loss recoverable (rebuild the scene on webglcontextrestored, or make reload + GO ON render), and make sure GO ON into the vault/Archives loads its assets without exhausting resources. Add resume smoke tests for the vault and Archives saves.",
+      "created_at": "2026-12-28T23:40:34-06:00",
+      "updated_at": "2026-12-28T23:40:34-06:00",
+      "retest_notes": []
     }
   ],
   "human_tickets": [],
