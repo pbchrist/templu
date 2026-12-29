@@ -1,0 +1,21 @@
+# Assignment B — corrective: PR #4 rejected as not meeting the directive
+
+Director review of PR #4 (branch cursor/playtest-contract-enforcement-2fcf). It was independently read, not taken from your summary. Thanks for correcting my audit numbers: landmark 1/502, think mean 4.4 s, gap p95 199 ms. Those corrections are accepted.
+
+## Why it is rejected
+1. Your own limitations section says the gates would NOT have failed tonight's Door 3 trace. A gate that passes the known failure is not enforcement (directive §3, §5).
+2. Perception is brightness heuristics: the brightest patch is treated as a doorway and the brightest column as the road. Real Tol Manor has sunlight, windows, white pillars and water, and this will lock onto the sun. It was validated only on a synthetic page built to match the heuristic (tol_manor_synthetic.html), so the synthetic pass proves nothing (§6: "synthetic tests are necessary but insufficient").
+3. The executive layer is 4 hard-coded intents. There's no way for the reasoning agent to say "walk to THAT sign/door/stair" (a box it picked on the current frame) and have it tracked. That's not independent goal selection (§4.3–4.4).
+4. Stagnation counts a changed screenshot hash as progress, which you flagged yourself, so aimless wandering passes (§5).
+5. Spatial memory has no visual place recognition, so revisits aren't detected.
+
+## Required corrections (all in the same PR)
+A. Replay gate: add tests that feed tools/qa_harness/fixtures/door3-trace-run-1798523176.jsonl into the watchdog and enforcement offline. The watchdog MUST suspend within 10 simulated minutes, and the report must name the triggering metrics. Add metrics that actually describe the failure: ordinary-locomotion mean hold, the share of locomotion time vs wall time, think time between consecutive locomotion calls (footstep reasoning), stall-stop rate, and progress defined ONLY by scene change, new on-screen prompt/text, or visual place-recognition of a NEW place (not hash change). Thresholds go in contract.json with the immutability test updated through a reviewed change. Do not weaken any existing threshold.
+B. Real landmark tracking with free local tools (OpenCV template matching / ORB features / optical flow, CPU or GPU1): a `go_to(box, label)` intent where the box is chosen by the reasoning layer on the current frame. It's tracked frame to frame at <=250 ms p95 with steer correction, and stops on arrival (landmark scale/size growth), prompt text appearing, scene change, loss or stall. Keep the hard-coded intents only as fallbacks. A `explore` intent should pick unexplored openings using spatial memory. An optional local VLM endpoint (TEMPLU_LOCAL_VISION_URL) may propose landmark boxes but must not be required.
+C. Prompt/text detection: detect the game's on-screen interaction prompts and dialogue from pixels (e.g. Tesseract OCR, free). The player may read visible text; that is legitimate player information.
+D. Visual place recognition in spatial memory (e.g. ORB bag-of-features or downscaled perceptual hash with tolerance), persisted to disk, recording landmarks, routes, obstacles and failed approaches per place.
+E. Validate on REAL Templu frames: uploads/real-templu-frames.tgz contains ~40 real screenshots from tonight's Door 3 run on the live game (great hall, front doors, the street, the Sable Street sign, grass/wall stalls, map, hints). Build a labelled test set from them: landmark boxes you label by hand for the door, sign, arch and road, and prompt text present/absent. Require tracker lock and prompt-detection accuracy thresholds, and report the numbers. Additionally, run the layered runtime against the LIVE game https://pbchrist.github.io/templu/ in headless Chromium on your VM (SwiftShader is fine; label it live-VM, not Beastmaster): new game, start any door, and report what it achieves (it's fine if slow). Never use skip/warps or read game state for the player.
+F. Keep everything else from Assignment A. No game content changes. Don't claim Beastmaster qualification.
+
+## Definition of done
+Same PR updated, CI green, replay-gate test showing the Door 3 trace is suspended, real-frame accuracy numbers, a live-VM run report with screenshots committed under playtests/qualification/live-vm/, and an updated limitations list. Report failures plainly.
