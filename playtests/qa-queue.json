@@ -4381,7 +4381,7 @@
       "id": "QA-096",
       "title": "Grand Hall (Door 3, w=0): '[E] Take the hammer' prompt does nothing; E repeats Leba's gravity line; hint 'You've seen it done, over there' doesn't lead anywhere a blind player can find",
       "finding_class": "probable_usability_issue",
-      "severity": "Critical",
+      "severity": "Major",
       "priority": "P1",
       "category": "Puzzle/Signposting",
       "status": "open",
@@ -4434,11 +4434,24 @@
       },
       "fix_direction": "Make the '[E] Take the hammer' prompt honest: either let E take the hammer once the shown conditions are met, or stop showing 'Take the hammer' and show what is still required (and have Leba say it). Make the hint 'You've seen it done, over there' point at a place or action the player can actually see, and update the Map text once Leba has been told about the water. Blind finding; cause (code bug vs. missing signpost) to be settled by the post-blind code check.",
       "created_at": "2026-12-29T02:50:00Z",
-      "updated_at": "2026-12-29T02:50:00Z",
+      "updated_at": "2026-12-29T02:55:00Z",
       "retest_notes": [
-        "Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code."
+        "Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code.",
+        "Post-blind code check 2026-12-28 ~8:55 PM CT: design/signposting flaw, not a code bug. Requirement: ladle from the pool, stand over the crack, pour while Leba's weight is down. Severity Critical -> Major, P1."
       ],
-      "door_persona": "Door 3 — Full Series Reader (Both)"
+      "door_persona": "Door 3 — Full Series Reader (Both)",
+      "post_blind_code_check": {
+        "label": "code-informed, done after the blind filing",
+        "classification": "design/signposting flaw (not a code bug)",
+        "requirement": "Hammer is never taken. Mend it in place: take/fill the ladle at the pool (room.basin x7.9,z-1), stand over the crack at pourSpot (x-7.95,z-1.93) and hold E to pour only while Leba's weight opens the crack. Telling Leba is optional.",
+        "refs": [
+          "rooms/cracked-hammer/js/main.js:537 offers() id l2 ('Take the hammer' -> Leba refusal 'Don't think about gravity. Become it.')",
+          "rooms/cracked-hammer/js/main.js:537 offers() id dip / id stand, standToPour(), updatePour(), mend()",
+          "rooms/cracked-hammer/js/main.js:537 stuck()/ask() ham2 hints 1-3",
+          "js/game.js:1 WHY.hammer map text stays 'nobody has told that Leba about water' until hammer mended"
+        ],
+        "severity_change": "Critical -> Major; Priority stays P1"
+      }
     }
   ],
   "human_tickets": [],
