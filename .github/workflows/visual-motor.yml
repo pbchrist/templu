@@ -8,18 +8,20 @@ on:
       - 'tests/test_contract_immutability.py'
       - 'tests/test_enforcement_watchdog.py'
       - 'tests/test_layered_runtime_chromium.py'
+      - 'tests/test_replay_and_real_frames.py'
       - 'docs/QA_EXECUTION_CONTRACT.md'
       - '.github/workflows/visual-motor.yml'
   workflow_dispatch:
 jobs:
   pixel-control:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
       - run: pip install -r tools/qa_harness/requirements-motor.txt playwright==1.58.0
       - run: python -m playwright install --with-deps chromium
       - run: python -m unittest discover -s tests -p test_visual_motor.py -v
@@ -31,6 +33,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_layered_runtime_chromium.py -v
         env:
           TEMPLU_TEST_CHROMIUM: auto
+      - run: python -m unittest discover -s tests -p test_replay_and_real_frames.py -v
       - run: python -m tools.qa_harness.qualify --mode synthetic --out-dir playtests/qualification/ci-synthetic
         env:
           TEMPLU_TEST_CHROMIUM: auto

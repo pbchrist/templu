@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-execution-contract.v1",
-  "version": 1,
+  "version": 2,
   "issued": "2026-12-29",
   "directive_path": "docs/OWNER_DIRECTIVE_2026-12-29.md",
   "human_contract_path": "docs/QA_EXECUTION_CONTRACT.md",
@@ -70,7 +70,15 @@
     "violation_suspend_after": 5,
     "perception_sample_ms_target": 125,
     "watchdog_poll_s": 2,
-    "motor_share_min_samples": 20
+    "motor_share_min_samples": 20,
+    "ordinary_loco_mean_hold_ms_min": 2200,
+    "loco_time_vs_wall_min": 0.25,
+    "footstep_think_ms_median_max": 2000,
+    "stall_stop_rate_max": 0.12,
+    "replay_suspend_within_minutes": 10,
+    "tracker_lock_min": 0.75,
+    "prompt_accuracy_min": 0.85,
+    "tracker_p95_ms_max": 250
   },
   "ports": {
     "player": 19881,

@@ -1,0 +1,23 @@
+{
+  "trace": "tools/qa_harness/fixtures/door3-trace-run-1798523176.jsonl",
+  "suspended": true,
+  "within_10_simulated_minutes": true,
+  "first_suspend_elapsed_minutes": 2.154,
+  "first_suspend_breaches": ["repeated_failed_maneuvers"],
+  "full_trace_breaches": [
+    "repeated_failed_maneuvers",
+    "screenshot_short_locomotion_pattern",
+    "ordinary_loco_mean_hold",
+    "loco_time_vs_wall",
+    "footstep_reasoning",
+    "stall_stop_rate",
+    "progress_stagnation"
+  ],
+  "full_trace_metrics": {
+    "ordinary_loco_mean_hold_ms": 2062.6,
+    "loco_time_vs_wall": 0.1391,
+    "median_footstep_think_ms": 4813.065,
+    "stall_stop_rate": 0.1574,
+    "progress_definition": "scene_change|prompt|new_place|prompt_text"
+  }
+}

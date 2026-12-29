@@ -3,6 +3,8 @@
 
 Runs outside any agent conversation. Loads contract.json at startup, reads the
 observer trace and compliance logs, and suspends the player session on breach.
+Progress is scene change, new on-screen prompt/text, or visual recognition of a
+NEW place. A changed screenshot hash is not progress.
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ LOCOMOTION_KEYS = {
     "w", "a", "s", "d", "W", "A", "S", "D",
     "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
 }
+PROGRESS_REASONS = frozenset({"scene_change", "prompt", "arrival", "watch_change"})
 
 
 def _percentile(values: list[float], p: float) -> float | None:
@@ -47,6 +50,27 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     return out
 
 
+def _wall(event: dict[str, Any]) -> float:
+    if event.get("wall_elapsed_ms") is not None:
+        return float(event["wall_elapsed_ms"])
+    return float((event.get("timing") or {}).get("wall_elapsed_ms") or 0)
+
+
+def _is_progress(event: dict[str, Any]) -> bool:
+    if event.get("event") == "player_motor":
+        reason = (event.get("motor") or {}).get("reason")
+        if reason in PROGRESS_REASONS:
+            return True
+    if event.get("progress_kind") in {"scene_change", "prompt", "new_place", "prompt_text"}:
+        return True
+    if event.get("new_place") is True:
+        return True
+    text = event.get("prompt_text") or event.get("ocr_text")
+    if isinstance(text, str) and text.strip():
+        return True
+    return False
+
+
 def analyze_trace(
     traces: list[dict[str, Any]],
     compliance: list[dict[str, Any]],
@@ -65,11 +89,8 @@ def analyze_trace(
     puzzle_inputs = 0
     for item in inputs:
         action = item.get("action")
-        # Trace currently stores action but not always the key. Count press/key_down
-        # as potential locomotion unless later traces include the key.
         key = item.get("key") or (item.get("payload") or {}).get("key")
         if action in {"press", "key_down"} and (key is None or key in LOCOMOTION_KEYS):
-            # If key is missing, treat press as locomotion only when hold-like dispatch is long.
             dispatch = ((item.get("timing") or {}).get("input_dispatch_ms") or 0)
             if key in LOCOMOTION_KEYS or (key is None and dispatch >= 200):
                 loco_presses += 1
@@ -86,16 +107,24 @@ def analyze_trace(
     p95 = _percentile(gaps, 0.95)
 
     stalls = sum(1 for m in motors if (m.get("motor") or {}).get("reason") == "possible_stall")
+    stall_rate = (stalls / motor_n) if motor_n else 0.0
+    holds = [float(m.get("requested_ms") or (m.get("motor") or {}).get("motion_ms") or 0) for m in motors]
+    mean_hold = (sum(holds) / len(holds)) if holds else None
+    loco_ms = sum(float((m.get("motor") or {}).get("motion_ms") or 0) for m in motors)
+
     screenshot_short_motor = 0
-    motor_thinks = []
-    for i, e in enumerate(traces[:-1]):
-        if e.get("event") == "player_screenshot" and traces[i + 1].get("event") == "player_motor":
-            req = traces[i + 1].get("requested_ms") or 0
-            if req <= int(t["short_motor_ms_max"]):
-                screenshot_short_motor += 1
-    for m in motors:
-        if m.get("inference_think_ms") is not None:
-            motor_thinks.append(float(m["inference_think_ms"]))
+    footstep_thinks: list[float] = []
+    prev_motor = None
+    for i, e in enumerate(traces):
+        if e.get("event") == "player_motor":
+            if i > 0 and traces[i - 1].get("event") == "player_screenshot":
+                req = e.get("requested_ms") or 0
+                if req <= int(t["short_motor_ms_max"]):
+                    screenshot_short_motor += 1
+            if prev_motor is not None:
+                footstep_thinks.append(float(e.get("inference_think_ms") or 0))
+            prev_motor = e
+    median_footstep_think = _percentile(footstep_thinks, 0.50)
 
     think_calls = 0
     nav_ms = 0.0
@@ -112,31 +141,18 @@ def analyze_trace(
             puzzle_ms += float((e.get("timing") or {}).get("input_dispatch_ms") or 0)
 
     last_progress_ms = 0.0
-    last_sig = None
+    progress_events = 0
     for e in traces:
-        wall = e.get("wall_elapsed_ms")
-        if wall is None:
-            wall = (e.get("timing") or {}).get("wall_elapsed_ms") or 0
-        sig = None
-        if e.get("event") == "player_motor":
-            reason = (e.get("motor") or {}).get("reason")
-            if reason in {"scene_change", "prompt", "arrival", "watch_change"}:
-                last_progress_ms = float(wall)
-            sig = ((e.get("evidence") or {}).get("final") or {}).get("sha256")
-        elif e.get("event") == "player_screenshot":
-            sig = e.get("sha256")
-        if sig and sig != last_sig:
-            last_progress_ms = float(wall)
-            last_sig = sig
+        if _is_progress(e):
+            last_progress_ms = _wall(e)
+            progress_events += 1
 
-    elapsed_ms = 0.0
-    if traces:
-        last = traces[-1]
-        elapsed_ms = float(last.get("wall_elapsed_ms") or (last.get("timing") or {}).get("wall_elapsed_ms") or 0)
+    elapsed_ms = _wall(traces[-1]) if traces else 0.0
     if now_wall_ms is not None:
         elapsed_ms = now_wall_ms
     stagnation_ms = max(0.0, elapsed_ms - last_progress_ms)
     stagnation_limit_ms = float(t["stagnation_suspend_minutes"]) * 60_000
+    loco_vs_wall = (loco_ms / elapsed_ms) if elapsed_ms > 0 else 0.0
 
     minutes = max(elapsed_ms / 60_000.0, 1 / 60.0)
     reasoning_rate = think_calls / minutes
@@ -153,7 +169,8 @@ def analyze_trace(
         publish_failures = sum(1 for p in publish_history if not p.get("ok", True))
 
     breaches: list[str] = []
-    if ordinary >= int(t["motor_share_min_samples"]) and motor_share < float(t["motor_share_min"]):
+    sample_floor = int(t["motor_share_min_samples"])
+    if ordinary >= sample_floor and motor_share < float(t["motor_share_min"]):
         breaches.append("motor_share")
     if p95 is not None and len(gaps) >= 30 and p95 > float(t["p95_visual_feedback_ms_max"]):
         breaches.append("p95_visual_feedback")
@@ -161,6 +178,14 @@ def analyze_trace(
         breaches.append("repeated_failed_maneuvers")
     if screenshot_short_motor >= int(t["screenshot_short_loco_reject_after"]):
         breaches.append("screenshot_short_locomotion_pattern")
+    if motor_n >= sample_floor and mean_hold is not None and mean_hold < float(t["ordinary_loco_mean_hold_ms_min"]):
+        breaches.append("ordinary_loco_mean_hold")
+    if motor_n >= sample_floor and elapsed_ms >= 60_000 and loco_vs_wall < float(t["loco_time_vs_wall_min"]):
+        breaches.append("loco_time_vs_wall")
+    if len(footstep_thinks) >= 8 and median_footstep_think is not None and median_footstep_think > float(t["footstep_think_ms_median_max"]):
+        breaches.append("footstep_reasoning")
+    if motor_n >= sample_floor and stall_rate > float(t["stall_stop_rate_max"]):
+        breaches.append("stall_stop_rate")
     if elapsed_ms >= stagnation_limit_ms and stagnation_ms >= stagnation_limit_ms:
         breaches.append("progress_stagnation")
     if reasoning_rate > float(t["reasoning_calls_per_minute_max"]) and think_calls >= 8:
@@ -177,18 +202,59 @@ def analyze_trace(
         "p95_visual_feedback_ms": p95,
         "sample_count": len(gaps),
         "stalls": stalls,
+        "stall_stop_rate": round(stall_rate, 4),
+        "ordinary_loco_mean_hold_ms": None if mean_hold is None else round(mean_hold, 1),
+        "loco_time_ms": round(loco_ms, 1),
+        "loco_time_vs_wall": round(loco_vs_wall, 4),
         "screenshot_short_motor": screenshot_short_motor,
-        "median_motor_think_ms": _percentile(motor_thinks, 0.50),
+        "median_footstep_think_ms": median_footstep_think,
+        "median_motor_think_ms": median_footstep_think,
         "nav_ms": round(nav_ms, 1),
         "puzzle_ms": round(puzzle_ms, 1),
         "stagnation_ms": round(stagnation_ms, 1),
+        "progress_events": progress_events,
+        "progress_definition": "scene_change|prompt|new_place|prompt_text",
         "reasoning_calls": think_calls,
         "reasoning_calls_per_minute": round(reasoning_rate, 3),
         "unauthorized_or_violations": unauthorized,
         "qa_publication_failures": publish_failures,
         "screenshots": len(shots),
+        "elapsed_ms": round(elapsed_ms, 1),
         "breaches": breaches,
         "suspend": bool(breaches),
+    }
+
+
+def replay_trace(
+    traces: list[dict[str, Any]],
+    contract: dict[str, Any] | Any,
+    compliance: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Replay a trace in simulated time and return the first suspend point."""
+    compliance = compliance or []
+    first = None
+    timeline = []
+    for i, event in enumerate(traces):
+        prefix = traces[: i + 1]
+        report = analyze_trace(prefix, compliance, contract, now_wall_ms=_wall(event))
+        if report["suspend"]:
+            first = {
+                "index": i,
+                "event": event.get("event"),
+                "elapsed_ms": report["elapsed_ms"],
+                "elapsed_minutes": round(report["elapsed_ms"] / 60000.0, 3),
+                "breaches": list(report["breaches"]),
+                "metrics": report,
+            }
+            timeline.append(first)
+            break
+    limit_min = float(contract["thresholds"]["replay_suspend_within_minutes"])
+    return {
+        "suspended": first is not None,
+        "first_suspend": first,
+        "within_limit": bool(first) and first["elapsed_minutes"] <= limit_min,
+        "limit_minutes": limit_min,
+        "final": analyze_trace(traces, compliance, contract),
     }
 
 
@@ -237,9 +303,15 @@ def main() -> None:
     parser.add_argument("--observer-url", default="http://127.0.0.1:19882")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--ticket-dir", type=Path, default=None)
+    parser.add_argument("--replay-trace", type=Path, default=None)
     args = parser.parse_args()
 
     contract = load_contract()
+    if args.replay_trace:
+        traces = load_jsonl(args.replay_trace)
+        print(json.dumps(replay_trace(traces, contract), indent=2))
+        return
+
     token = os.environ.get("TEMPLU_OBSERVER_TOKEN")
     poll = float(contract["thresholds"]["watchdog_poll_s"])
     ticket_dir = args.ticket_dir or (args.runs_dir / "watchdog")

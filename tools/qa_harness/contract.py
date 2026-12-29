@@ -14,7 +14,7 @@ from types import MappingProxyType
 from typing import Any, Mapping
 
 CONTRACT_PATH = Path(__file__).resolve().parent / "contract.json"
-CONTRACT_SHA256 = "0b580db885c62a5a4b7943083b8910db33236da35200f8eaa9f290fab5369e7d"
+CONTRACT_SHA256 = "c852b2f2842bb4625d43edf2c3e0d4d87178441cc4d2af452e2345f012b2303a"
 
 # Numeric gates that must never be loosened. Tightening is allowed only with a
 # reviewed commit that updates both contract.json and CONTRACT_SHA256.
@@ -23,6 +23,10 @@ THRESHOLD_FLOORS = {
     "motor_duration_ms_min": 250,
     "ordinary_motor_duration_ms_min": 2500,
     "motor_share_min_samples": 20,
+    "ordinary_loco_mean_hold_ms_min": 2200,
+    "loco_time_vs_wall_min": 0.25,
+    "tracker_lock_min": 0.75,
+    "prompt_accuracy_min": 0.85,
 }
 THRESHOLD_CEILINGS = {
     "p95_visual_feedback_ms_max": 250,
@@ -40,6 +44,10 @@ THRESHOLD_CEILINGS = {
     "perception_sample_ms_target": 125,
     "watchdog_poll_s": 2,
     "motor_duration_ms_max": 12000,
+    "footstep_think_ms_median_max": 2000,
+    "stall_stop_rate_max": 0.12,
+    "replay_suspend_within_minutes": 10,
+    "tracker_p95_ms_max": 250,
 }
 
 

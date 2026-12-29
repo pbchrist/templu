@@ -1,0 +1,160 @@
+{
+  "lock_rate": 1.0,
+  "locks": 8,
+  "trials": 8,
+  "p95_ms": 38.5302889999366,
+  "details": [
+    {
+      "file": "door-approach-0122.jpg",
+      "label": "door",
+      "locked": true,
+      "result": {
+        "box": [
+          0.44774999618530276,
+          0.3492000198364258,
+          0.50625,
+          0.41580001831054686
+        ],
+        "cx": 0.47699999809265137,
+        "cy": 0.3825000190734863,
+        "score": 1.0,
+        "method": "orb",
+        "scale": 0.0038961001647949117,
+        "arrived": "False"
+      }
+    },
+    {
+      "file": "mv11.jpg",
+      "label": "door",
+      "locked": true,
+      "result": {
+        "box": [
+          0.4046875,
+          0.20375,
+          0.54453125,
+          0.48375
+        ],
+        "cx": 0.474609375,
+        "cy": 0.34375,
+        "score": 1.0,
+        "method": "template",
+        "scale": 0.03915625000000002,
+        "arrived": false
+      }
+    },
+    {
+      "file": "mv4.jpg",
+      "label": "arch",
+      "locked": true,
+      "result": {
+        "box": [
+          0.5046875,
+          0.02375,
+          0.92421875,
+          0.70375
+        ],
+        "cx": 0.7144531249999999,
+        "cy": 0.36375,
+        "score": 1.0,
+        "method": "template",
+        "scale": 0.28528125,
+        "arrived": false
+      }
+    },
+    {
+      "file": "leg-end-sable-sign.png",
+      "label": "sign",
+      "locked": true,
+      "result": {
+        "box": [
+          0.04296875,
+          0.04,
+          0.9630000114440918,
+          0.8586000061035156
+        ],
+        "cx": 0.5029843807220459,
+        "cy": 0.4493000030517578,
+        "score": 1.0,
+        "method": "orb",
+        "scale": 0.7531375962335587,
+        "arrived": "False"
+      }
+    },
+    {
+      "file": "mv4.jpg",
+      "label": "road",
+      "locked": true,
+      "result": {
+        "box": [
+          0.04609375,
+          0.0425,
+          0.8796601295471191,
+          0.6894000244140625
+        ],
+        "cx": 0.4628769397735596,
+        "cy": 0.3659500122070312,
+        "score": 1.0,
+        "method": "orb",
+        "scale": 0.539234111279773,
+        "arrived": "False"
+      }
+    },
+    {
+      "file": "door-approach-0122.jpg",
+      "label": "road",
+      "locked": true,
+      "result": {
+        "box": [
+          0.03125,
+          0.03875,
+          0.9734375,
+          0.88375
+        ],
+        "cx": 0.50234375,
+        "cy": 0.46125,
+        "score": 1.0,
+        "method": "orb",
+        "scale": 0.7961484375000001,
+        "arrived": "False"
+      }
+    },
+    {
+      "file": "leg-hall.jpg",
+      "label": "door",
+      "locked": true,
+      "result": {
+        "box": [
+          0.39765625,
+          0.0725,
+          0.95546875,
+          0.84125
+        ],
+        "cx": 0.6765625,
+        "cy": 0.45687500000000003,
+        "score": 1.0,
+        "method": "orb",
+        "scale": 0.42881835937500007,
+        "arrived": "False"
+      }
+    },
+    {
+      "file": "look-0117.jpg",
+      "label": "arch",
+      "locked": true,
+      "result": {
+        "box": [
+          0.484375,
+          0.38375,
+          0.784375,
+          0.62375
+        ],
+        "cx": 0.634375,
+        "cy": 0.50375,
+        "score": 1.0,
+        "method": "template",
+        "scale": 0.07200000000000002,
+        "arrived": false
+      }
+    }
+  ]
+}

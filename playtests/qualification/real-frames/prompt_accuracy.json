@@ -1,0 +1,145 @@
+{
+  "accuracy": 1.0,
+  "n": 23,
+  "correct": 23,
+  "rows": [
+    {
+      "file": "hint-0117.jpg",
+      "truth": true,
+      "pred": true,
+      "text": "at? Ree A. Pa \u201cy Down the hill, and in by the servants? door. The servants\u2019 door"
+    },
+    {
+      "file": "h1.jpg",
+      "truth": true,
+      "pred": true,
+      "text": "io: > Syrass teaches weights on the third floor, First-years only, and that mean"
+    },
+    {
+      "file": "h2.jpg",
+      "truth": true,
+      "pred": true,
+      "text": "i SS Go up the front stair to the great hall, then up the square stair in the si"
+    },
+    {
+      "file": "h3.jpg",
+      "truth": true,
+      "pred": true,
+      "text": "On the third oor, hold atthe loose pike, and let goasit sinks, \u2018 iy 8 oe _ = EOC"
+    },
+    {
+      "file": "h4.jpg",
+      "truth": true,
+      "pred": true,
+      "text": "On the third oor, hold atthe loose pike, and let goasit sinks, \u2018 iy 8 oe _ = EOC"
+    },
+    {
+      "file": "map-0117.jpg",
+      "truth": true,
+      "pred": true,
+      "text": "CN HOME ch caw! \\ Somebody cut Sol\u2019s pages out and left blank af =) ones, on pap"
+    },
+    {
+      "file": "leg-hall.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "cur.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "door-approach-0122.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "mv1.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "mv4.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "mv8.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "mv11.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "t1.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "t9.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "leg-end.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "s707.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "face-0117.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "look-0117.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "leg-end-sable-sign.png",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "leg2_start.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "mv2.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    },
+    {
+      "file": "mv5.jpg",
+      "truth": false,
+      "pred": false,
+      "text": ""
+    }
+  ]
+}

@@ -16,6 +16,8 @@ def main() -> None:
     parser.add_argument("--memory-dir", type=Path, default=Path("/tmp/templu-player-memory"))
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--intent", required=True)
+    parser.add_argument("--box", default=None, help="Normalized box l,t,r,b for go_to")
+    parser.add_argument("--label", default="landmark")
     args = parser.parse_args()
     token = os.environ.get("TEMPLU_PLAYER_TOKEN")
     if not token:
@@ -24,7 +26,8 @@ def main() -> None:
         raise SystemExit("Refusing to start: observer token must not be present in the player process")
     client = PlayerClient(args.player_url, token)
     runtime = LayeredPlayerRuntime(client, args.memory_dir, args.run_id)
-    result = runtime.execute_intent(args.intent)
+    box = [float(x) for x in args.box.split(",")] if args.box else None
+    result = runtime.execute_intent(args.intent, box=box, label=args.label)
     print(json.dumps(result, indent=2))
 
 

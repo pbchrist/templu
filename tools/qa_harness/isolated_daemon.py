@@ -413,9 +413,23 @@ class PlaywrightBrowserBackend:
         # No _measure_frames(), page.evaluate(), DOM, URL, or storage on this path.
         # Capture and input remain on the existing Playwright owner thread.
         abort_check = getattr(self, "abort_check", None)
+
+        def _evidence_png() -> bytes:
+            try:
+                return self.page.screenshot(type="png", timeout=8000, scale="css")
+            except Exception:
+                # Live WebGL on a slow VM can miss Playwright's PNG path.
+                # CDP still returns rendered pixels only; convert to PNG for evidence.
+                raw = self._fast_motor_sample()
+                from io import BytesIO
+                from PIL import Image
+                buf = BytesIO()
+                Image.open(BytesIO(raw)).convert("RGB").save(buf, format="PNG")
+                return buf.getvalue()
+
         return self._dispatch(lambda: drive(
             command,
-            lambda: self.page.screenshot(type="png", timeout=2000, scale="css"),
+            _evidence_png,
             self.page.keyboard.down, self.page.keyboard.up,
             lambda seconds: self.page.wait_for_timeout(seconds * 1000),
             sample_capture=self._fast_motor_sample,

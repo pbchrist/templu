@@ -1,4 +1,4 @@
-"""Fast screen-only perception. No DOM, storage, or hidden coordinates."""
+"""Screen-only perception: OCR prompts, optional opening fallback, place fingerprints."""
 from __future__ import annotations
 
 import base64
@@ -8,80 +8,61 @@ from typing import Any
 
 from PIL import Image, ImageStat
 
+from .ocr import detect_prompt_text
+from .places import fingerprint
+
 
 def decode_image(shot: dict[str, Any]) -> Image.Image:
     raw = base64.b64decode(shot["image_base64"])
     return Image.open(io.BytesIO(raw)).convert("RGB")
 
 
-def sample_luminance_grid(image: Image.Image, cols: int = 8, rows: int = 6) -> list[list[float]]:
-    gray = image.convert("L")
-    w, h = gray.size
-    grid: list[list[float]] = []
-    for r in range(rows):
-        row: list[float] = []
-        for c in range(cols):
-            box = (int(c * w / cols), int(r * h / rows), int((c + 1) * w / cols), int((r + 1) * h / rows))
-            row.append(ImageStat.Stat(gray.crop(box)).mean[0])
-        grid.append(row)
-    return grid
-
-
-def find_bright_opening(image: Image.Image) -> dict[str, Any] | None:
-    """Locate a brighter doorway-like region in the upper-middle of the frame."""
+def find_dark_opening(image: Image.Image) -> dict[str, Any] | None:
+    """Fallback opening finder: a darker rectangular recess, not the brightest patch."""
     gray = image.convert("L")
     w, h = gray.size
     best = None
-    for y0 in range(int(h * 0.12), int(h * 0.55), max(4, h // 30)):
-        for x0 in range(int(w * 0.15), int(w * 0.75), max(4, w // 30)):
-            x1 = min(w - 1, x0 + max(12, w // 10))
-            y1 = min(h - 1, y0 + max(16, h // 8))
+    for y0 in range(int(h * 0.12), int(h * 0.55), max(6, h // 24)):
+        for x0 in range(int(w * 0.18), int(w * 0.72), max(6, w // 24)):
+            x1 = min(w - 1, x0 + max(16, w // 9))
+            y1 = min(h - 1, y0 + max(20, h // 6))
             patch = gray.crop((x0, y0, x1, y1))
             mean = ImageStat.Stat(patch).mean[0]
-            if best is None or mean > best["mean"]:
+            # Prefer darker recesses framed by brighter surround.
+            surround = gray.crop((max(0, x0 - 8), max(0, y0 - 8), min(w, x1 + 8), min(h, y1 + 8)))
+            smean = ImageStat.Stat(surround).mean[0]
+            score = (smean - mean)
+            if best is None or score > best["score"]:
                 best = {
+                    "score": score,
                     "mean": mean,
                     "box": [x0 / w, y0 / h, x1 / w, y1 / h],
                     "cx": ((x0 + x1) / 2) / w,
                     "cy": ((y0 + y1) / 2) / h,
                 }
-    if not best or best["mean"] < 90:
+    if not best or best["score"] < 12:
         return None
     return best
 
 
 def find_road_center(image: Image.Image) -> dict[str, Any] | None:
-    """Follow a lighter road band toward the lower center of an outdoor frame."""
+    """Fallback road: a lower-center textured band, not merely the brightest column."""
     gray = image.convert("L")
     w, h = gray.size
-    band = gray.crop((0, int(h * 0.55), w, int(h * 0.92)))
+    band = gray.crop((int(w * 0.15), int(h * 0.55), int(w * 0.85), int(h * 0.95)))
     bw, bh = band.size
-    col_means = []
-    step = max(1, bw // 24)
-    for x in range(0, bw, step):
-        sl = band.crop((x, 0, min(bw, x + step), bh))
-        col_means.append((x + step / 2, ImageStat.Stat(sl).mean[0]))
-    if not col_means:
-        return None
-    cx, mean = max(col_means, key=lambda item: item[1])
-    if mean < 70:
-        return None
-    nx = cx / w
-    return {"cx": nx, "mean": mean, "box": [max(0.05, nx - 0.08), 0.58, min(0.95, nx + 0.08), 0.88]}
-
-
-def detect_prompt_band(image: Image.Image) -> bool:
-    """Heuristic: a high-contrast HUD band near the bottom often carries [E] prompts."""
-    gray = image.convert("L")
-    w, h = gray.size
-    band = gray.crop((int(w * 0.1), int(h * 0.80), int(w * 0.9), int(h * 0.97)))
-    stat = ImageStat.Stat(band)
-    return stat.stddev[0] > 28 and stat.mean[0] > 40
-
-
-def frame_signature(image: Image.Image) -> str:
-    small = image.convert("L").resize((16, 10))
-    return "".join(f"{p:02x}" for p in small.tobytes())
+    best = None
+    step = max(1, bw // 16)
+    for x in range(0, max(1, bw - step), step):
+        sl = band.crop((x, 0, min(bw, x + step * 2), bh))
+        stat = ImageStat.Stat(sl)
+        # Roads are mid-luminance and textured, not sun glare.
+        if 40 <= stat.mean[0] <= 170 and stat.stddev[0] > 12:
+            score = stat.stddev[0]
+            if best is None or score > best["score"]:
+                cx = (int(w * 0.15) + x + step) / w
+                best = {"cx": cx, "score": score, "box": [max(0.05, cx - 0.10), 0.58, min(0.95, cx + 0.10), 0.90]}
+    return best
 
 
 class Perception:
@@ -94,12 +75,16 @@ class Perception:
         if self._last_sample_at is not None:
             self.sample_intervals_ms.append((now - self._last_sample_at) * 1000.0)
         self._last_sample_at = now
-        opening = find_bright_opening(image)
+        prompt = detect_prompt_text(image)
+        opening = find_dark_opening(image)
         road = find_road_center(image)
+        fp = fingerprint(image)
         return {
             "opening": opening,
             "road": road,
-            "prompt": detect_prompt_band(image),
-            "signature": frame_signature(image),
-            "grid": sample_luminance_grid(image),
+            "prompt": prompt["present"],
+            "prompt_text": prompt.get("text") or "",
+            "prompt_detail": prompt,
+            "signature": fp["dhash"],
+            "fingerprint": fp,
         }
