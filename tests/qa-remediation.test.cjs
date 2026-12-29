@@ -71,3 +71,31 @@ test('robe guidance names world and building without altering gate condition',()
   }
   assert.ok(src('archives').includes('On the Templu’s third floor, hold at the loose pike'));
 });
+test('world indicator changes with committed world and is hidden before Rift discovery',()=>{
+  const s=fs.readFileSync(path.join(root,'js/game.js'),'utf8');
+  const a=s.indexOf('var updateWorldLabel='),b=s.indexOf('var updateRiftWarn=',a);
+  const label={hidden:true,textContent:''};
+  const ctx={now:{place:'manor',w:0},here2:{},TWO:1,$:()=>label};
+  vm.runInNewContext(s.slice(a,b)+'updateWorldLabel()',ctx);
+  assert.equal(label.textContent,'World 1');assert.equal(label.hidden,false);
+  ctx.now.w=1;vm.runInNewContext('updateWorldLabel()',ctx);
+  assert.equal(label.textContent,'World 2');
+  ctx.now.place='rock';vm.runInNewContext('updateWorldLabel()',ctx);assert.equal(label.hidden,true);
+  ctx.here2=null;vm.runInNewContext('updateWorldLabel()',ctx);assert.equal(label.hidden,true);
+});
+test('pour recorder remains bounded through 2000 samples; archived runs are bounded',()=>{
+ const s=src('cracked-hammer'),a=s.indexOf('if(run&&S3.w===ONE5&&(runT-=dt)<=0)'),b=s.indexOf('}function stuck()',a);
+ assert.ok(a>=0 && b>a);
+ const code=s.slice(a,b);
+ const ctx={run:[],S3:{w:0,ladle:true},ONE5:0,runT:0,dt:.11,me:{p:{x:-7.95,z:-1.93},yaw:.12,cat:{upright:true}}};
+ for(let i=0;i<2000;i++) vm.runInNewContext(code,ctx);
+ assert.equal(ctx.run.length,600);
+ const dir=path.join(root,'playtests/archive-2026-12-29/door3-saves');
+ let checked=0;
+ for(const n of fs.readdirSync(dir).filter(n=>n.endsWith('.json'))){
+  let s=JSON.parse(fs.readFileSync(path.join(dir,n),'utf8'));
+  if(s['nyandor-game'])s=JSON.parse(s['nyandor-game']);
+  for(const state of [s.now,s.mark])if(Array.isArray(state?.run)){assert.ok(state.run.length<=600);checked++}
+ }
+ assert.ok(checked>0);
+});
