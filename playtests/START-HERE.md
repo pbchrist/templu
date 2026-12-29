@@ -4,4 +4,4 @@
 
 Copyable URL: https://github.com/pbchrist/templu/blob/main/playtests/templu-2026-12-28.md
 
-The top of that file sets out the work order, corrected status and all 101 recorded entries. Original reproduction details and recovered transcript evidence are in the same file. Do not use historical totals as the current list.
+The top of that file sets out the work order, corrected status and all 114 recorded entries. Original reproduction details and recovered transcript evidence are in the same file. Do not use historical totals as the current list.
