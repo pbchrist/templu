@@ -4,6 +4,11 @@ on:
     paths:
       - 'tools/qa_harness/**'
       - 'tests/test_visual_motor.py'
+      - 'tests/test_phase1a_isolation.py'
+      - 'tests/test_contract_immutability.py'
+      - 'tests/test_enforcement_watchdog.py'
+      - 'tests/test_layered_runtime_chromium.py'
+      - 'docs/QA_EXECUTION_CONTRACT.md'
       - '.github/workflows/visual-motor.yml'
   workflow_dispatch:
 jobs:
@@ -21,3 +26,11 @@ jobs:
         env:
           TEMPLU_TEST_CHROMIUM: auto
       - run: python -m unittest discover -s tests -p test_phase1a_isolation.py -v
+      - run: python -m unittest discover -s tests -p test_contract_immutability.py -v
+      - run: python -m unittest discover -s tests -p test_enforcement_watchdog.py -v
+      - run: python -m unittest discover -s tests -p test_layered_runtime_chromium.py -v
+        env:
+          TEMPLU_TEST_CHROMIUM: auto
+      - run: python -m tools.qa_harness.qualify --mode synthetic --out-dir playtests/qualification/ci-synthetic
+        env:
+          TEMPLU_TEST_CHROMIUM: auto

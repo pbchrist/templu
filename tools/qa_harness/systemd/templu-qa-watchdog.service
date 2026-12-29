@@ -1,0 +1,14 @@
+[Unit]
+Description=Templu independent QA watchdog
+After=templu-qa-daemon.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/templu
+Environment=TEMPLU_OBSERVER_TOKEN=
+ExecStart=/usr/bin/python3 -m tools.qa_harness.watchdog --runs-dir %h/.cache/templu-runs --observer-url http://127.0.0.1:19882 --ticket-dir %h/.cache/templu-runs/watchdog
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

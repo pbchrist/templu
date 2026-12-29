@@ -10,6 +10,9 @@ from PIL import Image, ImageChops, ImageStat
 
 KEYS = frozenset(("w", "a", "s", "d", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"))
 SIZE = (160, 100)
+DURATION_MS_MIN = 250
+DURATION_MS_MAX = 12000
+PROMPT_WATCH = (0.08, 0.78, 0.92, 0.98)
 
 
 @dataclass(frozen=True)
@@ -20,10 +23,12 @@ class Drive:
     watch: tuple[float, float, float, float] | None
     landmark: tuple[float, float, float, float] | None = None
     steer: tuple[str, str] | None = None
+    stop_on_prompt: bool = False
+    stop_on_arrival: bool = False
 
     @classmethod
     def parse(cls, body):
-        allowed = {"keys", "duration_ms", "sample_ms", "watch", "include_base64", "inference_think_ms", "op", "landmark", "steer"}
+        allowed = {"keys", "duration_ms", "sample_ms", "watch", "include_base64", "inference_think_ms", "op", "landmark", "steer", "stop_on_prompt", "stop_on_arrival"}
         if set(body) - allowed:
             raise ValueError("Unexpected motor argument")
         keys = body.get("keys")
@@ -37,8 +42,8 @@ class Drive:
             raise ValueError("Opposed keys")
         duration = body.get("duration_ms", 2000)
         sample = body.get("sample_ms", 125)
-        if type(duration) is not int or not 250 <= duration <= 4000:
-            raise ValueError("duration_ms must be 250–4000")
+        if type(duration) is not int or not DURATION_MS_MIN <= duration <= DURATION_MS_MAX:
+            raise ValueError(f"duration_ms must be {DURATION_MS_MIN}–{DURATION_MS_MAX}")
         if type(sample) is not int or not 80 <= sample <= 400:
             raise ValueError("sample_ms must be 80–400")
         watch = body.get("watch")
@@ -59,7 +64,11 @@ class Drive:
                     or steer[0]==steer[1]):
                 raise ValueError("Landmark steering requires one forward key and two distinct calibrated steering keys")
             landmark, steer = tuple(landmark), tuple(steer)
-        return cls(tuple(keys), duration, sample, watch, landmark, steer)
+        stop_on_prompt = bool(body.get("stop_on_prompt", False))
+        stop_on_arrival = bool(body.get("stop_on_arrival", False))
+        if stop_on_arrival and landmark is None:
+            raise ValueError("stop_on_arrival requires a landmark")
+        return cls(tuple(keys), duration, sample, watch, landmark, steer, stop_on_prompt, stop_on_arrival)
 
 
 def thumbnail(raw):
@@ -101,10 +110,11 @@ def spatial_motion(before, after):
     return sum(scores) / len(scores)
 
 
-def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capture=None):
+def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capture=None, abort_check=None):
     """Run on the browser owner thread. capture() returns only rendered image bytes.
-    Stop on possible stalls, abrupt scene changes, watched-region changes, or budget.
-    Image motion is not proof of traversal; callers must interpret final evidence.
+    Stop on possible stalls, abrupt scene changes, watched-region changes, prompts,
+    landmark arrival, abort, or budget. Image motion is not proof of traversal;
+    callers must interpret final evidence.
     """
     start = clock()
     first_raw = capture()
@@ -153,12 +163,29 @@ def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capt
             if command.watch and watched > .24:
                 reason = "watch_change"
                 break
+            if command.stop_on_prompt:
+                prompt_changed = difference(first, current, PROMPT_WATCH)[0]
+                first_std = ImageStat.Stat(region(first, PROMPT_WATCH)).stddev[0]
+                current_std = ImageStat.Stat(region(current, PROMPT_WATCH)).stddev[0]
+                records[-1]["prompt_changed"] = round(prompt_changed, 3)
+                # Floor/camera motion also changes the HUD band. Require a contrast
+                # jump consistent with newly drawn prompt text, not texture scroll.
+                if prompt_changed > .18 and current_std > first_std + 8:
+                    reason = "prompt"
+                    break
+            if abort_check and abort_check():
+                reason = "aborted"
+                break
             if landmark:
                 point = landmark.locate(current)
                 if point is None:
                     reason = "landmark_lost"
                     break
                 records[-1]["landmark_x"] = round(point[0], 3)
+                records[-1]["landmark_y"] = round(point[1], 3)
+                if command.stop_on_arrival and .42 <= point[0] <= .58 and point[1] >= .48:
+                    reason = "arrival"
+                    break
                 # The agent must first verify which keys move the landmark toward center.
                 desired = command.steer[0] if point[0] < .42 else command.steer[1] if point[0] > .58 else None
                 if desired != steering_key:

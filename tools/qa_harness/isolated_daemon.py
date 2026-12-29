@@ -58,6 +58,8 @@ ALLOWED_OBSERVER_OPS = frozenset({
     "goto",
     "telemetry",
     "trace_log",
+    "compliance",
+    "suspend",
     "shutdown",
 })
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]{1,120}\.png$")
@@ -330,10 +332,12 @@ class MockBrowserBackend:
             from .visual_motor import drive
         except ImportError:
             from visual_motor import drive
+        abort_check = getattr(self, "abort_check", None)
         return drive(command, lambda: _make_png_bytes(160, 100),
                      lambda key: self.input_history.append({"action": "key_down", "payload": {"key": key}}),
                      lambda key: self.input_history.append({"action": "key_up", "payload": {"key": key}}),
-                     time.sleep)
+                     time.sleep,
+                     abort_check=abort_check)
 
     def collect_telemetry(self) -> dict[str, Any]:
         return {
@@ -408,12 +412,14 @@ class PlaywrightBrowserBackend:
 
         # No _measure_frames(), page.evaluate(), DOM, URL, or storage on this path.
         # Capture and input remain on the existing Playwright owner thread.
+        abort_check = getattr(self, "abort_check", None)
         return self._dispatch(lambda: drive(
             command,
             lambda: self.page.screenshot(type="png", timeout=2000, scale="css"),
             self.page.keyboard.down, self.page.keyboard.up,
             lambda seconds: self.page.wait_for_timeout(seconds * 1000),
             sample_capture=self._fast_motor_sample,
+            abort_check=abort_check,
         ))
 
     def _fast_motor_sample(self) -> bytes:
@@ -709,6 +715,22 @@ class IsolatedPlaytestController:
         self.security_audit: list[dict[str, Any]] = []
         self.archived_runs: list[str] = []
         self._shutdown_callback = None
+        self.session_suspended = False
+        self.suspend_reason: str | None = None
+        self._abort_motor = threading.Event()
+        try:
+            from .contract import load_contract
+            from .enforcement import LocomotionEnforcer
+            from .compliance import ComplianceLog
+        except ImportError:
+            from contract import load_contract
+            from enforcement import LocomotionEnforcer
+            from compliance import ComplianceLog
+        self.contract = load_contract()
+        self.enforcer = LocomotionEnforcer(self.contract)
+        self.compliance: Any = None
+        self._ComplianceLog = ComplianceLog
+        self.backend.abort_check = self._abort_motor.is_set
 
     def _audit_deny(self, surface: str, path: str, reason: str, op: str | None = None) -> None:
         entry = {
@@ -734,6 +756,9 @@ class IsolatedPlaytestController:
 
     # ---- Observer operations (privileged telemetry + lifecycle, NO input) ----
     def observer_do(self, op: str, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        if op == "suspend":
+            # Abort an in-flight motor without waiting for the controller lock.
+            self._abort_motor.set()
         with self._lock:
             if op not in ALLOWED_OBSERVER_OPS:
                 self._audit_deny("observer", f"/observer/{op}", "disallowed_observer_op", op=op)
@@ -747,6 +772,8 @@ class IsolatedPlaytestController:
                     "lore_background": self.lore_background if self.run_id else None,
                     "session_active": self.run_id is not None,
                     "archived_runs": list(self.archived_runs),
+                    "session_suspended": self.session_suspended,
+                    "suspend_reason": self.suspend_reason,
                 }
 
             if op == "new_session":
@@ -773,6 +800,18 @@ class IsolatedPlaytestController:
                 self.observer_dir.mkdir(parents=True, exist_ok=True)
                 os.chmod(self.player_dir, 0o700)
                 os.chmod(self.observer_dir, 0o700)
+                self.session_suspended = False
+                self.suspend_reason = None
+                self._abort_motor.clear()
+                self.enforcer = type(self.enforcer)(self.contract)
+                self.compliance = self._ComplianceLog(self.observer_dir / "compliance.jsonl")
+                self.compliance.append({
+                    "event": "contract_loaded",
+                    "sha256": __import__("hashlib").sha256(
+                        __import__("pathlib").Path(__file__).resolve().parent.joinpath("contract.json").read_bytes()
+                    ).hexdigest(),
+                    "run_id": self.run_id,
+                })
 
                 storage_state_path = payload.get("storage_state_path")
                 if storage_state_path is not None:
@@ -850,6 +889,29 @@ class IsolatedPlaytestController:
                     "step": self.step_count,
                     "traces": list(self.trace_entries),
                     "security_audit": list(self.security_audit),
+                    "session_suspended": self.session_suspended,
+                    "suspend_reason": self.suspend_reason,
+                }
+
+            if op == "compliance":
+                records = self.compliance.read_all() if self.compliance else []
+                return 200, {
+                    "ok": True,
+                    "run_id": self.run_id,
+                    "session_suspended": self.session_suspended,
+                    "suspend_reason": self.suspend_reason,
+                    "violations": self.enforcer.violation_count,
+                    "records": records,
+                }
+
+            if op == "suspend":
+                reason = str(payload.get("reason") or "observer_suspend")
+                self._suspend_session(reason, source=str(payload.get("source") or "observer"))
+                return 200, {
+                    "ok": True,
+                    "suspended": True,
+                    "reason": self.suspend_reason,
+                    "run_id": self.run_id,
                 }
 
             if op == "shutdown":
@@ -879,6 +941,9 @@ class IsolatedPlaytestController:
             if not self.run_id or not self.player_dir:
                 return 400, {"error": "No active session"}
 
+            if self.session_suspended and op != "health":
+                return 423, {"error": "Player session suspended", "reason": self.suspend_reason}
+
             now = time.perf_counter()
             measured_think_ms = round(max(0.0, (now - self.last_player_response_at) * 1000.0), 3)
             reported_think_ms = payload.get("inference_think_ms")
@@ -899,6 +964,9 @@ class IsolatedPlaytestController:
                     return 503, {"error": "Motor dependency unavailable; install requirements-motor.txt"}
                 except ValueError as exc:
                     return 400, {"error": str(exc)}
+                decision = self.enforcer.check_motor(command.duration_ms)
+                if not decision.allowed:
+                    return self._reject_violation(decision, op="motor", payload=payload)
                 self.step_count += 1
                 result = self.backend.motor_drive(command)
                 evidence = {}
@@ -936,6 +1004,7 @@ class IsolatedPlaytestController:
                     self._audit_deny("player", "/player/screenshot", "path_traversal", op=op)
                     return 403, {"error": "Path traversal forbidden"}
 
+                self.enforcer.note_screenshot()
                 self.step_count += 1
                 t0 = time.perf_counter()
                 shot = self.backend.screenshot(out_path)
@@ -980,6 +1049,10 @@ class IsolatedPlaytestController:
                     self._audit_deny("player", "/player/input", f"disallowed_input_action:{action}", op=op)
                     return 403, {"error": f"Input action '{action}' is forbidden"}
 
+                decision = self.enforcer.check_input(action, payload)
+                if not decision.allowed:
+                    return self._reject_violation(decision, op="input", payload=payload)
+
                 self.step_count += 1
                 res = self.backend.perform_input(action, payload)
                 wall_elapsed_ms = round((time.perf_counter() - self.session_started_at) * 1000.0, 3)
@@ -996,6 +1069,8 @@ class IsolatedPlaytestController:
                     "event": "player_input",
                     "step": self.step_count,
                     "action": action,
+                    "key": payload.get("key"),
+                    "hold_ms": payload.get("hold_ms"),
                     "timing": timing,
                 })
                 return 200, {
@@ -1011,6 +1086,57 @@ class IsolatedPlaytestController:
                 }
 
             return 403, {"error": "Forbidden"}
+
+    def _reject_violation(self, decision, op: str, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        count = self.enforcer.record_violation()
+        record = {
+            "event": "violation",
+            "run_id": self.run_id,
+            "op": op,
+            "violation": decision.violation,
+            "reason": decision.reason,
+            "count": count,
+        }
+        if self.compliance:
+            self.compliance.append(record)
+        self._append_trace({"event": "compliance_violation", **record})
+        limit = int(self.contract["thresholds"]["violation_suspend_after"])
+        if count >= limit:
+            self._suspend_session(f"violation_threshold:{decision.violation}", source="daemon")
+        return 409, {
+            "error": decision.reason,
+            "violation": decision.violation,
+            "suspended": self.session_suspended,
+        }
+
+    def _suspend_session(self, reason: str, source: str) -> None:
+        self.session_suspended = True
+        self.suspend_reason = reason
+        self._abort_motor.set()
+        record = {
+            "event": "session_suspended",
+            "run_id": self.run_id,
+            "reason": reason,
+            "source": source,
+        }
+        if self.compliance:
+            self.compliance.append(record)
+        if self.observer_dir:
+            try:
+                from .compliance import write_remediation_record
+            except ImportError:
+                from compliance import write_remediation_record
+            write_remediation_record(
+                self.observer_dir,
+                {
+                    "run_id": self.run_id,
+                    "reason": reason,
+                    "source": source,
+                    "action": "suspend_player_session",
+                    "next_step": "Preserve evidence, identify root cause, assign a bounded engineering fix, verify, then resume.",
+                },
+            )
+        self._append_trace(record)
 
 
 def _make_handler(controller: IsolatedPlaytestController, surface: str):
@@ -1136,6 +1262,12 @@ def main() -> None:
     parser.add_argument("--chrome-path", default=None)
     parser.add_argument("--gpu-vendor-json", default=None)
     args = parser.parse_args()
+
+    try:
+        from .contract import load_contract
+    except ImportError:
+        from contract import load_contract
+    load_contract()
 
     backend = (
         MockBrowserBackend()

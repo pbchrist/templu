@@ -1,0 +1,103 @@
+{
+  "schema": "templu.qa-execution-contract.v1",
+  "version": 1,
+  "issued": "2026-12-29",
+  "directive_path": "docs/OWNER_DIRECTIVE_2026-12-29.md",
+  "human_contract_path": "docs/QA_EXECUTION_CONTRACT.md",
+  "controls": {
+    "locomotion_keys": [
+      "w",
+      "a",
+      "s",
+      "d",
+      "W",
+      "A",
+      "S",
+      "D",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "interaction_keys": [
+      "e",
+      "E",
+      "h",
+      "H",
+      "r",
+      "R",
+      " ",
+      "Space",
+      "Enter",
+      "Escape",
+      "Tab",
+      "Shift"
+    ],
+    "number_keys": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "camera_keys": [
+      "r",
+      "R"
+    ],
+    "calibration_note": "Tol Manor and Sable Street bind both WASD and arrow keys to the same moveWish. Ordinary desktop locomotion therefore includes WASD and arrows. R+drag is look/rift. E is interact and may be held. Digits select dialogue choices."
+  },
+  "thresholds": {
+    "motor_share_min": 0.95,
+    "p95_visual_feedback_ms_max": 250,
+    "stagnation_suspend_minutes": 10,
+    "motor_duration_ms_min": 250,
+    "motor_duration_ms_max": 12000,
+    "ordinary_motor_duration_ms_min": 2500,
+    "short_motor_ms_max": 1800,
+    "locomotion_press_max_per_10s": 4,
+    "locomotion_press_hold_ms_max": 180,
+    "screenshot_short_loco_window_s": 20,
+    "screenshot_short_loco_reject_after": 3,
+    "camera_adjust_max_per_60s": 12,
+    "repeated_failed_maneuvers_max": 6,
+    "reasoning_calls_per_minute_max": 8,
+    "reasoning_think_ms_counts_as_call": 1500,
+    "violation_suspend_after": 5,
+    "perception_sample_ms_target": 125,
+    "watchdog_poll_s": 2,
+    "motor_share_min_samples": 20
+  },
+  "ports": {
+    "player": 19881,
+    "observer": 19882,
+    "legacy_blocked": 19876
+  },
+  "gpu": {
+    "browser_gpu_index": 1,
+    "render_node": "/dev/dri/renderD129",
+    "forbidden_gpu_index": 0,
+    "launch_env": {
+      "TEMPLU_GPU": "1",
+      "TEMPLU_GPU1_RENDER_NODE": "/dev/dri/renderD129",
+      "EGL_PLATFORM": "gbm",
+      "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+    }
+  },
+  "qa": {
+    "next_free_ticket": "QA-098",
+    "preserve_ticket_ranges": [
+      "QA-001..QA-007",
+      "QA-042..QA-097"
+    ],
+    "finding_class_values": [
+      "game_defect",
+      "agent_limitation"
+    ],
+    "navigation_failure_default_class": "agent_limitation"
+  }
+}

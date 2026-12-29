@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Templu synthetic Tol Manor route fixture</title>
+  <style>
+    html, body { margin: 0; background: #111; overflow: hidden; }
+    canvas { display: block; }
+    #prompt { position: absolute; left: 10%; right: 10%; bottom: 4%; color: #f4e7c5;
+              font: 20px sans-serif; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="800" height="500"></canvas>
+  <div id="prompt">[E] Open the lit doorway</div>
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const promptEl = document.getElementById('prompt');
+    const keys = {};
+    const rooms = [
+      { name: 'front_doors', kind: 'doorway', len: 90 },
+      { name: 'corridor', kind: 'corridor', len: 140 },
+      { name: 'stairs', kind: 'stairs', len: 110 },
+      { name: 'furnished', kind: 'furnished', len: 130 },
+      { name: 'road', kind: 'road', len: 150 },
+      { name: 'hill', kind: 'hill', len: 120 },
+    ];
+    let room = 0, z = 8, x = 0, yaw = 0;
+    addEventListener('keydown', e => { keys[e.key] = true; });
+    addEventListener('keyup', e => { keys[e.key] = false; });
+
+    function blocked() {
+      const r = rooms[room];
+      if (r.kind === 'furnished' && z > 40 && z < 70 && Math.abs(x) < 8) return true;
+      return false;
+    }
+
+    function tick() {
+      if (keys.a || keys.ArrowLeft) { yaw -= 0.04; x -= 0.6; }
+      if (keys.d || keys.ArrowRight) { yaw += 0.04; x += 0.6; }
+      if (keys.w || keys.ArrowUp) {
+        if (!blocked()) z += 1.6;
+      }
+      if (keys.s || keys.ArrowDown) z -= 1.4;
+      x = Math.max(-28, Math.min(28, x));
+      if (z >= rooms[room].len) {
+        if (room < rooms.length - 1) { room += 1; z = 4; x = 0; }
+        else z = rooms[room].len;
+      }
+      if (z < 0) z = 0;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    function draw() {
+      const r = rooms[room];
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = r.kind === 'road' || r.kind === 'hill' ? '#6f8fbf' : '#2a241c';
+      ctx.fillRect(0, 0, w, h);
+      // textured floor
+      for (let i = 0; i < 40; i++) {
+        for (let j = 0; j < 24; j++) {
+          const shade = ((i * 13 + j * 7 + Math.floor(z)) % 2) ? 90 : 50;
+          ctx.fillStyle = `rgb(${shade+20},${shade},${shade-10})`;
+          ctx.fillRect(i * 24 + ((z * 3) % 24) - 24, 220 + j * 12, 18, 10);
+        }
+      }
+      // walls
+      ctx.fillStyle = '#3b3328';
+      ctx.fillRect(0, 0, 90, h);
+      ctx.fillRect(w - 90, 0, 90, h);
+      // lit doorway / road vanishing region
+      const doorX = w / 2 + x * 4 + yaw * 80;
+      ctx.fillStyle = r.kind === 'hill' ? '#d9c27a' : '#f2e2a2';
+      ctx.fillRect(doorX - 46, 90, 92, 150);
+      ctx.fillStyle = '#fff6d2';
+      ctx.fillRect(doorX - 18, 120, 36, 90);
+      if (r.kind === 'stairs') {
+        ctx.fillStyle = '#8a8172';
+        for (let s = 0; s < 6; s++) ctx.fillRect(180, 300 + s * 18, 440, 10);
+      }
+      if (r.kind === 'furnished') {
+        ctx.fillStyle = '#5a3a28';
+        ctx.fillRect(w / 2 - 40, 280, 80, 70);
+      }
+      if (r.kind === 'road' || r.kind === 'hill') {
+        ctx.fillStyle = '#c2b48a';
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 30, 180);
+        ctx.lineTo(w / 2 + 30, 180);
+        ctx.lineTo(w / 2 + 160, h);
+        ctx.lineTo(w / 2 - 160, h);
+        ctx.fill();
+      }
+      const nearDoor = z > r.len - 18;
+      promptEl.style.display = nearDoor ? 'block' : 'none';
+    }
+    tick();
+  </script>
+</body>
+</html>

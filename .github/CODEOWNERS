@@ -1,0 +1,7 @@
+# Thresholds and the execution contract may change only through a reviewed commit.
+# Loosening a threshold without updating the pinned checksum fails CI.
+tools/qa_harness/contract.json @pbchrist
+tools/qa_harness/contract.py @pbchrist
+tests/test_contract_immutability.py @pbchrist
+docs/QA_EXECUTION_CONTRACT.md @pbchrist
+docs/OWNER_DIRECTIVE_2026-12-29.md @pbchrist
