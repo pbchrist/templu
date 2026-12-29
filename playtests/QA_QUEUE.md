@@ -87,3 +87,4 @@ _No cross-links yet._
 
 - **QA-096 (filed 2026-12-28 ~8:50 PM CT, build 919d88d):** Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code. Evidence: `playtests/evidence/qa096_l19_tell.png`, `playtests/evidence/qa096_l19_holdE.png`, `playtests/evidence/qa096_l19_keys.png`, `playtests/evidence/qa096_l19_hint.png`, `playtests/evidence/qa096_l19_map.png`, `playtests/evidence/qa096_step_0511.png`, `playtests/evidence/qa096_step_0513.png`.
 - **QA-096 post-blind code check (code-informed, 2026-12-28 ~8:55 PM CT):** design/signposting flaw, not a code bug. The hammer is mended, not taken: ladle from the pool, `[E] Stand over the crack`, hold E to pour while Leba's weight opens the crack (`rooms/cracked-hammer/js/main.js:537`). `[E] Take the hammer` near Leba only plays her refusal. Severity Critical -> Major, P1.
+- **QA-096 Follow-up 9:08 PM CT: hammer mended by ladle pour during Leba's weight; ladle prompt worked once held; no separate bug.**

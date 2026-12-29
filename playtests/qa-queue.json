@@ -4437,7 +4437,8 @@
       "updated_at": "2026-12-29T02:55:00Z",
       "retest_notes": [
         "Filed blind on 2026-12-28 ~8:50 PM CT, before any inspection of the game code.",
-        "Post-blind code check 2026-12-28 ~8:55 PM CT: design/signposting flaw, not a code bug. Requirement: ladle from the pool, stand over the crack, pour while Leba's weight is down. Severity Critical -> Major, P1."
+        "Post-blind code check 2026-12-28 ~8:55 PM CT: design/signposting flaw, not a code bug. Requirement: ladle from the pool, stand over the crack, pour while Leba's weight is down. Severity Critical -> Major, P1.",
+        "Follow-up 9:08 PM CT: hammer mended by ladle pour during Leba's weight; ladle prompt worked once held; no separate bug."
       ],
       "door_persona": "Door 3 — Full Series Reader (Both)",
       "post_blind_code_check": {
