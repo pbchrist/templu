@@ -83,7 +83,7 @@ class LayeredPlayerRuntime:
                 self.psychology.note_stall(str(reason))
                 self.spatial.note_obstacle(place["place_id"], str(reason), place_id=place["place_id"])
                 self.spatial.note_failed_approach(f"go_to:{label}", str(reason), place_id=place["place_id"])
-                self.motor.unstick()
+                self.motor.unstick(tracked.get("box") if isinstance(tracked, dict) else box)
                 self.psychology.recovery({"after": reason, "cycle": cycle})
             shot = self.client.screenshot(f"goto_{label}_{cycle + 1:02d}.png", include_base64=True)
             image = decode_image(shot)
@@ -129,8 +129,11 @@ class LayeredPlayerRuntime:
                 self.spatial.note_landmark("road", landmark, obs["signature"], place_id=place["place_id"])
             elif intent == "go_to_lit_doorway" and obs["opening"]:
                 landmark = obs["opening"]["box"]
+            if landmark is None:
+                from .perception import distinctive_box
+                landmark = distinctive_box(image)
             if intent == "recover_from_stall":
-                recovered = self.motor.unstick()
+                recovered = self.motor.unstick(landmark)
                 self.psychology.recovery({"unstick": True, "cycle": cycle})
                 last = {"status": "recovered", "motor": recovered, "cycle": cycle}
                 self.intent_log.append(last)
@@ -146,7 +149,7 @@ class LayeredPlayerRuntime:
                 self.psychology.note_stall(str(reason))
                 self.spatial.note_obstacle(obs["signature"], str(reason), place_id=place["place_id"])
                 self.spatial.note_failed_approach(intent, str(reason), place_id=place["place_id"])
-                self.motor.unstick()
+                self.motor.unstick(landmark)
                 self.psychology.recovery({"after": reason, "cycle": cycle})
                 continue
             last = {"status": reason or "duration", "motor": _public_motor(motor), "place": place, "cycle": cycle}

@@ -49,5 +49,66 @@
     {"file": "leg-end-sable-sign.png", "place": "sable_sign"},
     {"file": "t1.jpg", "place": "scroll_room"},
     {"file": "t9.jpg", "place": "scroll_room"}
+  ],
+  "consecutive_tracks": [
+    {
+      "id": "h_scroll_cabinet",
+      "label": "scroll_cabinet",
+      "frames": [
+        {"file": "h1.jpg", "box": [0.63, 0.06, 0.995, 0.98]},
+        {"file": "h2.jpg", "box": [0.63, 0.06, 0.995, 0.98]},
+        {"file": "h3.jpg", "box": [0.63, 0.06, 0.995, 0.98]},
+        {"file": "h4.jpg", "box": [0.63, 0.06, 0.995, 0.98]}
+      ]
+    },
+    {
+      "id": "h_wood_post",
+      "label": "wood_post",
+      "frames": [
+        {"file": "h1.jpg", "box": [0.425, 0.00, 0.485, 0.92]},
+        {"file": "h2.jpg", "box": [0.425, 0.00, 0.485, 0.92]},
+        {"file": "h3.jpg", "box": [0.425, 0.00, 0.485, 0.92]},
+        {"file": "h4.jpg", "box": [0.425, 0.00, 0.485, 0.92]}
+      ]
+    },
+    {
+      "id": "front_door_revisit",
+      "label": "door",
+      "frames": [
+        {"file": "door-approach-0122.jpg", "box": [0.40, 0.20, 0.54, 0.48]},
+        {"file": "mv11.jpg", "box": [0.40, 0.20, 0.54, 0.48]}
+      ]
+    },
+    {
+      "id": "hall_door_revisit",
+      "label": "door",
+      "frames": [
+        {"file": "leg-hall.jpg", "box": [0.22, 0.28, 0.42, 0.72]},
+        {"file": "cur.jpg", "box": [0.22, 0.28, 0.42, 0.72]}
+      ]
+    },
+    {
+      "id": "scroll_floor",
+      "label": "floor",
+      "frames": [
+        {"file": "t11.jpg", "box": [0.00, 0.18, 0.78, 0.99]},
+        {"file": "t13.jpg", "box": [0.00, 0.16, 0.80, 0.99]},
+        {"file": "t14.jpg", "box": [0.00, 0.12, 0.82, 0.99]},
+        {"file": "leg2_start.jpg", "box": [0.00, 0.12, 0.82, 0.99]}
+      ]
+    },
+    {
+      "id": "mv10_mv11_door",
+      "label": "door",
+      "frames": [
+        {"file": "mv10.jpg", "box": [0.23, 0.18, 0.36, 0.38]},
+        {"file": "mv11.jpg", "box": [0.40, 0.20, 0.54, 0.48]}
+      ]
+    }
+  ],
+  "mv_sequence_drop_checks": [
+    {"from": "mv4.jpg", "to": "mv5.jpg", "label": "arch", "box": [0.50, 0.02, 0.92, 0.70]},
+    {"from": "mv1.jpg", "to": "mv2.jpg", "label": "path", "box": [0.28, 0.62, 0.78, 0.96]},
+    {"from": "mv7.jpg", "to": "mv8.jpg", "label": "facade_door", "box": [0.68, 0.34, 0.78, 0.50]}
   ]
 }

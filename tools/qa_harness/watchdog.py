@@ -29,7 +29,7 @@ LOCOMOTION_KEYS = {
     "w", "a", "s", "d", "W", "A", "S", "D",
     "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
 }
-PROGRESS_REASONS = frozenset({"scene_change", "prompt", "arrival", "watch_change"})
+PROGRESS_KINDS = frozenset({"prompt", "prompt_text", "new_place"})
 
 
 def _percentile(values: list[float], p: float) -> float | None:
@@ -57,16 +57,29 @@ def _wall(event: dict[str, Any]) -> float:
 
 
 def _is_progress(event: dict[str, Any]) -> bool:
-    if event.get("event") == "player_motor":
-        reason = (event.get("motor") or {}).get("reason")
-        if reason in PROGRESS_REASONS:
-            return True
-    if event.get("progress_kind") in {"scene_change", "prompt", "new_place", "prompt_text"}:
+    """Progress is observer-measured, not a player-chosen motor stop reason.
+
+    watch_change counts only when the watched region is a detected prompt/dialogue.
+    scene_change counts only when place recognition reports a NEW place or new prompt text.
+    """
+    kind = event.get("progress_kind")
+    if kind in PROGRESS_KINDS:
         return True
     if event.get("new_place") is True:
         return True
-    text = event.get("prompt_text") or event.get("ocr_text")
-    if isinstance(text, str) and text.strip():
+    prompt_text = event.get("prompt_text") or event.get("ocr_text")
+    prompt_detected = event.get("prompt") is True or (
+        isinstance(prompt_text, str) and bool(prompt_text.strip()) and event.get("prompt") is not False
+    )
+    if event.get("prompt") is True and isinstance(prompt_text, str) and prompt_text.strip():
+        return True
+    motor = event.get("motor") or {}
+    reason = motor.get("reason")
+    if reason == "watch_change" and event.get("watch_is_prompt") is True and prompt_detected:
+        return True
+    if reason in {"scene_change", "arrival"} and event.get("new_place") is True:
+        return True
+    if reason == "prompt" and prompt_detected:
         return True
     return False
 
@@ -147,6 +160,25 @@ def analyze_trace(
             last_progress_ms = _wall(e)
             progress_events += 1
 
+    ordinary_motors = [
+        m for m in motors
+        if float(m.get("requested_ms") or (m.get("motor") or {}).get("motion_ms") or 0) > float(t["short_motor_ms_max"])
+    ]
+    landmark_steer_n = 0
+    for m in ordinary_motors:
+        motor = m.get("motor") or {}
+        landmark = m.get("landmark") if "landmark" in m else motor.get("landmark_used")
+        steer = m.get("steer") if "steer" in m else motor.get("steer_used")
+        if landmark and steer:
+            landmark_steer_n += 1
+    landmark_steer_share = (landmark_steer_n / len(ordinary_motors)) if ordinary_motors else 1.0
+    drop_rates = [
+        float((m.get("motor") or {}).get("tracker_drop_rate"))
+        for m in motors
+        if (m.get("motor") or {}).get("tracker_drop_rate") is not None
+    ]
+    mean_drop_rate = (sum(drop_rates) / len(drop_rates)) if drop_rates else None
+
     elapsed_ms = _wall(traces[-1]) if traces else 0.0
     if now_wall_ms is not None:
         elapsed_ms = now_wall_ms
@@ -188,6 +220,10 @@ def analyze_trace(
         breaches.append("stall_stop_rate")
     if elapsed_ms >= stagnation_limit_ms and stagnation_ms >= stagnation_limit_ms:
         breaches.append("progress_stagnation")
+    if len(ordinary_motors) >= sample_floor and landmark_steer_share < float(t["landmark_steer_share_min"]):
+        breaches.append("landmark_steer_share")
+    if mean_drop_rate is not None and len(drop_rates) >= 4 and mean_drop_rate > float(t["tracker_drop_rate_max"]):
+        breaches.append("tracker_drop_rate")
     if reasoning_rate > float(t["reasoning_calls_per_minute_max"]) and think_calls >= 8:
         breaches.append("reasoning_call_rate")
     if unauthorized >= int(t["violation_suspend_after"]):
@@ -213,7 +249,10 @@ def analyze_trace(
         "puzzle_ms": round(puzzle_ms, 1),
         "stagnation_ms": round(stagnation_ms, 1),
         "progress_events": progress_events,
-        "progress_definition": "scene_change|prompt|new_place|prompt_text",
+        "progress_definition": "prompt|new_place|prompt_text",
+        "landmark_steer_share": round(landmark_steer_share, 4),
+        "ordinary_landmark_motors": len(ordinary_motors),
+        "tracker_drop_rate": None if mean_drop_rate is None else round(mean_drop_rate, 4),
         "reasoning_calls": think_calls,
         "reasoning_calls_per_minute": round(reasoning_rate, 3),
         "unauthorized_or_violations": unauthorized,
@@ -300,10 +339,17 @@ def suspend_via_daemon(observer_url: str, token: str, reason: str) -> tuple[int,
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs-dir", type=Path, default=Path("/tmp/templu-phase1-runs"))
+    parser.add_argument("--run-id", default=os.environ.get("TEMPLU_QA_RUN_ID") or None)
+    parser.add_argument("--run-dir", type=Path, default=None)
     parser.add_argument("--observer-url", default="http://127.0.0.1:19882")
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--ticket-dir", type=Path, default=None)
     parser.add_argument("--replay-trace", type=Path, default=None)
+    parser.add_argument(
+        "--allow-latest",
+        action="store_true",
+        help="Unsafe: pick the newest run dir. Production deploys must pin --run-id or --run-dir.",
+    )
     args = parser.parse_args()
 
     contract = load_contract()
@@ -315,10 +361,17 @@ def main() -> None:
     token = os.environ.get("TEMPLU_OBSERVER_TOKEN")
     poll = float(contract["thresholds"]["watchdog_poll_s"])
     ticket_dir = args.ticket_dir or (args.runs_dir / "watchdog")
+    if args.run_dir is None and not args.run_id and not args.allow_latest:
+        raise SystemExit("watchdog requires --run-id or --run-dir so it cannot suspend an unrelated session")
 
     while True:
-        run = latest_run(args.runs_dir)
-        if run is not None:
+        if args.run_dir is not None:
+            run = args.run_dir
+        elif args.run_id:
+            run = args.runs_dir / args.run_id
+        else:
+            run = latest_run(args.runs_dir)
+        if run is not None and run.exists():
             report = evaluate_run_dir(run, contract)
             report_path = ticket_dir / "latest_watchdog_report.json"
             ticket_dir.mkdir(parents=True, exist_ok=True)

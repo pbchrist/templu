@@ -183,6 +183,100 @@ class TestEnforcementAndWatchdog(unittest.TestCase):
         errs = require_publication_fields({"id": "QA-098", "finding_class": "agent_capability_limitation"})
         self.assertTrue(errs)
 
+    def test_fifty_blind_screenshot_motor_rounds_are_rejected(self) -> None:
+        token = self.ctrl.player_token
+        rejected = 0
+        allowed = 0
+        for i in range(50):
+            code, body = http_post(f"{self.p}/player/screenshot", {"name": f"blind{i}.png"}, token)
+            if code == 423:
+                rejected += 1
+                break
+            self.assertEqual(code, 200, body)
+            code, body = http_post(
+                f"{self.p}/player/motor",
+                {"keys": ["w"], "duration_ms": 6000},
+                token,
+            )
+            if code in {409, 423}:
+                rejected += 1
+                if code == 409:
+                    self.assertIn(body["violation"], {"landmark_steer_required", "landmark_free_budget_exhausted"})
+            else:
+                allowed += 1
+                self.assertEqual(code, 200, body)
+        self.assertGreaterEqual(rejected, 1)
+        self.assertLessEqual(allowed, int(load_contract()["thresholds"]["landmark_free_motor_budget"]))
+
+
+class TestWatchdogCheatTraces(unittest.TestCase):
+    def test_watch_change_cheat_trace_does_not_count_as_progress(self) -> None:
+        traces = []
+        t = 0.0
+        while t <= 40 * 60 * 1000:
+            traces.append({
+                "event": "player_motor",
+                "requested_ms": 4000,
+                "landmark": [0.2, 0.2, 0.4, 0.5],
+                "steer": ["a", "d"],
+                "watch": [0.10, 0.10, 0.40, 0.30],
+                "watch_is_prompt": False,
+                "prompt": False,
+                "new_place": False,
+                "progress_kind": None,
+                "motor": {
+                    "reason": "watch_change",
+                    "motion_ms": 4000,
+                    "wall_ms": 4100,
+                    "sample_gaps_ms": [180] * 22,
+                    "landmark_used": True,
+                    "steer_used": True,
+                },
+                "wall_elapsed_ms": t,
+                "inference_think_ms": 200,
+            })
+            t += 30_000
+        report = analyze_trace(traces, [], load_contract())
+        self.assertEqual(report["progress_events"], 0)
+        self.assertIn("progress_stagnation", report["breaches"])
+        self.assertTrue(report["suspend"])
+
+    def test_scene_change_every_nine_minutes_does_not_count_as_progress(self) -> None:
+        traces = []
+        for i in range(5):
+            t = i * 9 * 60 * 1000
+            traces.append({
+                "event": "player_motor",
+                "requested_ms": 4000,
+                "landmark": [0.2, 0.2, 0.4, 0.5],
+                "steer": ["a", "d"],
+                "prompt": False,
+                "new_place": False,
+                "progress_kind": None,
+                "motor": {
+                    "reason": "scene_change",
+                    "motion_ms": 4000,
+                    "wall_ms": 4100,
+                    "sample_gaps_ms": [180] * 22,
+                    "landmark_used": True,
+                    "steer_used": True,
+                },
+                "wall_elapsed_ms": t,
+                "inference_think_ms": 200,
+            })
+        traces.append({
+            "event": "player_screenshot",
+            "sha256": "end",
+            "new_place": False,
+            "prompt": False,
+            "wall_elapsed_ms": 40 * 60 * 1000,
+            "timing": {"wall_elapsed_ms": 40 * 60 * 1000},
+        })
+        report = analyze_trace(traces, [], load_contract(), now_wall_ms=40 * 60 * 1000)
+        self.assertEqual(report["progress_events"], 0)
+        self.assertIn("progress_stagnation", report["breaches"])
+        self.assertTrue(report["suspend"])
+
 
 class TestEnforcerUnit(unittest.TestCase):
     def test_rate_limit(self) -> None:

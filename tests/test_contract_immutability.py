@@ -41,6 +41,12 @@ class TestContractImmutability(unittest.TestCase):
         self.assertGreaterEqual(th["motor_share_min"], 0.95)
         self.assertLessEqual(th["p95_visual_feedback_ms_max"], 250)
         self.assertLessEqual(th["stagnation_suspend_minutes"], 10)
+        self.assertGreaterEqual(th["tracker_iou_min"], 0.5)
+        self.assertGreaterEqual(th["tracker_consecutive_iou_pass_rate_min"], 0.80)
+        self.assertGreaterEqual(th["landmark_steer_share_min"], 0.70)
+        self.assertLessEqual(th["landmark_free_motor_budget"], 8)
+        self.assertGreaterEqual(th["landmark_width_max"], 0.85)
+        self.assertGreaterEqual(th["landmark_height_max"], 0.90)
         assert_thresholds_not_loosened(th)
         for key, floor in THRESHOLD_FLOORS.items():
             self.assertGreaterEqual(th[key], floor)

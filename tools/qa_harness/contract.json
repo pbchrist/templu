@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-execution-contract.v1",
-  "version": 2,
+  "version": 3,
   "issued": "2026-12-29",
   "directive_path": "docs/OWNER_DIRECTIVE_2026-12-29.md",
   "human_contract_path": "docs/QA_EXECUTION_CONTRACT.md",
@@ -78,7 +78,16 @@
     "replay_suspend_within_minutes": 10,
     "tracker_lock_min": 0.75,
     "prompt_accuracy_min": 0.85,
-    "tracker_p95_ms_max": 250
+    "tracker_p95_ms_max": 250,
+    "tracker_iou_min": 0.5,
+    "tracker_consecutive_iou_pass_rate_min": 0.80,
+    "tracker_drop_rate_max": 0.25,
+    "landmark_width_min": 0.05,
+    "landmark_width_max": 0.90,
+    "landmark_height_min": 0.08,
+    "landmark_height_max": 0.92,
+    "landmark_steer_share_min": 0.70,
+    "landmark_free_motor_budget": 8
   },
   "ports": {
     "player": 19881,

@@ -1,160 +1,288 @@
 {
-  "lock_rate": 1.0,
-  "locks": 8,
-  "trials": 8,
-  "p95_ms": 38.5302889999366,
-  "details": [
+  "iou_pass_rate": 1.0,
+  "iou_min": 0.5,
+  "passed": 12,
+  "trials": 12,
+  "drop_rate": 0.0,
+  "p95_ms": 91.19787999952678,
+  "per_frame": [
     {
-      "file": "door-approach-0122.jpg",
-      "label": "door",
-      "locked": true,
-      "result": {
-        "box": [
-          0.44774999618530276,
-          0.3492000198364258,
-          0.50625,
-          0.41580001831054686
-        ],
-        "cx": 0.47699999809265137,
-        "cy": 0.3825000190734863,
-        "score": 1.0,
-        "method": "orb",
-        "scale": 0.0038961001647949117,
-        "arrived": "False"
-      }
+      "sequence": "h_scroll_cabinet",
+      "file": "h2.jpg",
+      "label": "scroll_cabinet",
+      "iou": 0.9979,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.63,
+        0.059593023255813955,
+        0.9945454545454545,
+        0.9796511627906976
+      ],
+      "gt": [
+        0.63,
+        0.06,
+        0.995,
+        0.98
+      ]
     },
     {
+      "sequence": "h_scroll_cabinet",
+      "file": "h3.jpg",
+      "label": "scroll_cabinet",
+      "iou": 0.9979,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.63,
+        0.059593023255813955,
+        0.9945454545454545,
+        0.9796511627906976
+      ],
+      "gt": [
+        0.63,
+        0.06,
+        0.995,
+        0.98
+      ]
+    },
+    {
+      "sequence": "h_scroll_cabinet",
+      "file": "h4.jpg",
+      "label": "scroll_cabinet",
+      "iou": 0.9979,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.63,
+        0.059593023255813955,
+        0.9945454545454545,
+        0.9796511627906976
+      ],
+      "gt": [
+        0.63,
+        0.06,
+        0.995,
+        0.98
+      ]
+    },
+    {
+      "sequence": "h_wood_post",
+      "file": "h2.jpg",
+      "label": "wood_post",
+      "iou": 0.9835,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.42454545454545456,
+        0.0,
+        0.48454545454545456,
+        0.9186046511627907
+      ],
+      "gt": [
+        0.425,
+        0.0,
+        0.485,
+        0.92
+      ]
+    },
+    {
+      "sequence": "h_wood_post",
+      "file": "h3.jpg",
+      "label": "wood_post",
+      "iou": 0.9835,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.42454545454545456,
+        0.0,
+        0.48454545454545456,
+        0.9186046511627907
+      ],
+      "gt": [
+        0.425,
+        0.0,
+        0.485,
+        0.92
+      ]
+    },
+    {
+      "sequence": "h_wood_post",
+      "file": "h4.jpg",
+      "label": "wood_post",
+      "iou": 0.9835,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.42454545454545456,
+        0.0,
+        0.48454545454545456,
+        0.9186046511627907
+      ],
+      "gt": [
+        0.425,
+        0.0,
+        0.485,
+        0.92
+      ]
+    },
+    {
+      "sequence": "front_door_revisit",
       "file": "mv11.jpg",
       "label": "door",
-      "locked": true,
-      "result": {
-        "box": [
-          0.4046875,
-          0.20375,
-          0.54453125,
-          0.48375
-        ],
-        "cx": 0.474609375,
-        "cy": 0.34375,
-        "score": 1.0,
-        "method": "template",
-        "scale": 0.03915625000000002,
-        "arrived": false
-      }
+      "iou": 0.9989,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.4,
+        0.2,
+        0.53984375,
+        0.48
+      ],
+      "gt": [
+        0.4,
+        0.2,
+        0.54,
+        0.48
+      ]
     },
     {
-      "file": "mv4.jpg",
-      "label": "arch",
-      "locked": true,
-      "result": {
-        "box": [
-          0.5046875,
-          0.02375,
-          0.92421875,
-          0.70375
-        ],
-        "cx": 0.7144531249999999,
-        "cy": 0.36375,
-        "score": 1.0,
-        "method": "template",
-        "scale": 0.28528125,
-        "arrived": false
-      }
-    },
-    {
-      "file": "leg-end-sable-sign.png",
-      "label": "sign",
-      "locked": true,
-      "result": {
-        "box": [
-          0.04296875,
-          0.04,
-          0.9630000114440918,
-          0.8586000061035156
-        ],
-        "cx": 0.5029843807220459,
-        "cy": 0.4493000030517578,
-        "score": 1.0,
-        "method": "orb",
-        "scale": 0.7531375962335587,
-        "arrived": "False"
-      }
-    },
-    {
-      "file": "mv4.jpg",
-      "label": "road",
-      "locked": true,
-      "result": {
-        "box": [
-          0.04609375,
-          0.0425,
-          0.8796601295471191,
-          0.6894000244140625
-        ],
-        "cx": 0.4628769397735596,
-        "cy": 0.3659500122070312,
-        "score": 1.0,
-        "method": "orb",
-        "scale": 0.539234111279773,
-        "arrived": "False"
-      }
-    },
-    {
-      "file": "door-approach-0122.jpg",
-      "label": "road",
-      "locked": true,
-      "result": {
-        "box": [
-          0.03125,
-          0.03875,
-          0.9734375,
-          0.88375
-        ],
-        "cx": 0.50234375,
-        "cy": 0.46125,
-        "score": 1.0,
-        "method": "orb",
-        "scale": 0.7961484375000001,
-        "arrived": "False"
-      }
-    },
-    {
-      "file": "leg-hall.jpg",
+      "sequence": "hall_door_revisit",
+      "file": "cur.jpg",
       "label": "door",
-      "locked": true,
-      "result": {
-        "box": [
-          0.39765625,
-          0.0725,
-          0.95546875,
-          0.84125
-        ],
-        "cx": 0.6765625,
-        "cy": 0.45687500000000003,
-        "score": 1.0,
-        "method": "orb",
-        "scale": 0.42881835937500007,
-        "arrived": "False"
-      }
+      "iou": 0.9953,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.21953125,
+        0.28,
+        0.41953125,
+        0.72
+      ],
+      "gt": [
+        0.22,
+        0.28,
+        0.42,
+        0.72
+      ]
     },
     {
-      "file": "look-0117.jpg",
+      "sequence": "scroll_floor",
+      "file": "t13.jpg",
+      "label": "floor",
+      "iou": 0.9527,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.01818181818181818,
+        0.17005813953488372,
+        0.7981818181818182,
+        0.9811046511627907
+      ],
+      "gt": [
+        0.0,
+        0.16,
+        0.8,
+        0.99
+      ]
+    },
+    {
+      "sequence": "scroll_floor",
+      "file": "t14.jpg",
+      "label": "floor",
+      "iou": 0.8868,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.012727272727272728,
+        0.17005813953488372,
+        0.7927272727272727,
+        0.9811046511627907
+      ],
+      "gt": [
+        0.0,
+        0.12,
+        0.82,
+        0.99
+      ]
+    },
+    {
+      "sequence": "scroll_floor",
+      "file": "leg2_start.jpg",
+      "label": "floor",
+      "iou": 0.9288,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.0,
+        0.16,
+        0.80390625,
+        0.99625
+      ],
+      "gt": [
+        0.0,
+        0.12,
+        0.82,
+        0.99
+      ]
+    },
+    {
+      "sequence": "mv10_mv11_door",
+      "file": "mv11.jpg",
+      "label": "door",
+      "iou": 0.7131,
+      "pass": true,
+      "drop": false,
+      "method": "template",
+      "box": [
+        0.3890625,
+        0.2525,
+        0.54453125,
+        0.4925
+      ],
+      "gt": [
+        0.4,
+        0.2,
+        0.54,
+        0.48
+      ]
+    }
+  ],
+  "mv_drop_checks": [
+    {
+      "from": "mv4.jpg",
+      "to": "mv5.jpg",
       "label": "arch",
-      "locked": true,
-      "result": {
-        "box": [
-          0.484375,
-          0.38375,
-          0.784375,
-          0.62375
-        ],
-        "cx": 0.634375,
-        "cy": 0.50375,
-        "score": 1.0,
-        "method": "template",
-        "scale": 0.07200000000000002,
-        "arrived": false
-      }
+      "dropped": true,
+      "area": null,
+      "full_frame": false
+    },
+    {
+      "from": "mv1.jpg",
+      "to": "mv2.jpg",
+      "label": "path",
+      "dropped": true,
+      "area": null,
+      "full_frame": false
+    },
+    {
+      "from": "mv7.jpg",
+      "to": "mv8.jpg",
+      "label": "facade_door",
+      "dropped": true,
+      "area": null,
+      "full_frame": false
     }
   ]
 }

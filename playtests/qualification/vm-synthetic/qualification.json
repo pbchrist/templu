@@ -5,12 +5,12 @@
   "synthetic": true,
   "beastmaster_live_claimed": false,
   "completion": true,
-  "wall_time_s": 13.286,
+  "wall_time_s": 69.651,
   "motor_share": 1.0,
-  "p50_feedback_ms": 149.8,
-  "p95_feedback_ms": 151.6,
+  "p50_feedback_ms": 127.3,
+  "p95_feedback_ms": 128.4,
   "reasoning_calls": 3,
-  "stall_recoveries": 9,
+  "stall_recoveries": 21,
   "violations": 0,
   "intents": [
     {
@@ -19,101 +19,70 @@
         "status": "scene_change",
         "motor": {
           "ok": true,
-          "step": 16,
+          "step": 6,
           "reason": "scene_change",
           "keys_released": true,
-          "motion_ms": 1496.8,
-          "wall_ms": 1556.9,
-          "sample_count": 10,
-          "p95_sample_gap_ms": 150.4
+          "motion_ms": 3442.5,
+          "wall_ms": 3500.1,
+          "sample_count": 27,
+          "p95_sample_gap_ms": 129.6
         },
-        "cycle": 4
+        "place": {
+          "place_id": "place-002",
+          "new": true,
+          "revisit": false,
+          "label": "go_to_lit_doorway"
+        },
+        "cycle": 1
       }
     },
     {
       "intent": "explore_unexplored_exits",
       "result": {
-        "status": "prompt",
-        "observation": {
-          "prompt": true,
-          "signature": "31478b8b8b8b8b8b8b8b8b8b8b8b473131478b8b8b8b8b8b8b8b8b8b8b8b473131478b8b8b8b8b8a8a8b8b8b8b8b473131478d8d8d8d8c96968c8d8d8d8d473132427272727177afaf77717272724032323e6161615e7fb6b6805e6161613c33323f63636362a0b5b6a0626363633d33323f63636174b3b3b3b3746163633d33323f63636092b6b3b3b6926063633d33323f636269abb4b3b3b4ac6962633d33",
-          "opening": {
-            "mean": 179.0,
-            "box": [
-              0.4425,
-              0.44,
-              0.5425,
-              0.564
-            ],
-            "cx": 0.4925,
-            "cy": 0.502
-          },
-          "road": {
-            "cx": 0.474375,
-            "mean": 179.0,
-            "box": [
-              0.394375,
-              0.58,
-              0.554375,
-              0.88
-            ]
-          }
-        },
-        "cycle": 0
+        "status": "max_cycles"
       }
     },
     {
       "intent": "follow_road_downhill",
       "result": {
-        "status": "prompt",
-        "observation": {
-          "prompt": true,
-          "signature": "31478b8b8b8b8b8b8b8b8b8b8b8b473131478b8b8b8b8b8b8b8b8b8b8b8b473131478b8b8b8b8b8a8a8b8b8b8b8b473131478d8d8d8d8c96968c8d8d8d8d473132427272727177afaf77717272724032323e6161615e7fb6b6805e6161613c33323f63636362a0b5b6a0626363633d33323f63636174b3b3b3b3746163633d33323f63636092b6b3b3b6926063633d33323f636269abb4b3b3b4ac6962633d33",
-          "opening": {
-            "mean": 179.0,
-            "box": [
-              0.4425,
-              0.44,
-              0.5425,
-              0.564
-            ],
-            "cx": 0.4925,
-            "cy": 0.502
-          },
-          "road": {
-            "cx": 0.474375,
-            "mean": 179.0,
-            "box": [
-              0.394375,
-              0.58,
-              0.554375,
-              0.88
-            ]
-          }
-        },
-        "cycle": 0
+        "status": "max_cycles"
       }
     }
   ],
   "watchdog_metrics": {
     "motor_share": 1.0,
-    "motor_calls": 11,
+    "motor_calls": 40,
     "loco_presses": 0,
-    "p95_visual_feedback_ms": 151.6,
-    "sample_count": 73,
-    "stalls": 4,
+    "p95_visual_feedback_ms": 128.4,
+    "sample_count": 334,
+    "stalls": 24,
+    "stall_stop_rate": 0.6,
+    "ordinary_loco_mean_hold_ms": 1952.5,
+    "loco_time_ms": 43329.2,
+    "loco_time_vs_wall": 0.6241,
     "screenshot_short_motor": 0,
-    "median_motor_think_ms": 2.754,
-    "nav_ms": 11865.3,
+    "median_footstep_think_ms": 408.022,
+    "median_motor_think_ms": 408.022,
+    "nav_ms": 45573.0,
     "puzzle_ms": 0.0,
-    "stagnation_ms": 272.3,
+    "stagnation_ms": 62480.2,
+    "progress_events": 3,
+    "progress_definition": "prompt|new_place|prompt_text",
+    "landmark_steer_share": 1.0,
+    "ordinary_landmark_motors": 14,
+    "tracker_drop_rate": 0.0024,
     "reasoning_calls": 0,
     "reasoning_calls_per_minute": 0.0,
     "unauthorized_or_violations": 0,
     "qa_publication_failures": 0,
-    "screenshots": 7,
-    "breaches": [],
-    "suspend": false
+    "screenshots": 14,
+    "elapsed_ms": 69431.3,
+    "breaches": [
+      "repeated_failed_maneuvers",
+      "ordinary_loco_mean_hold",
+      "stall_stop_rate"
+    ],
+    "suspend": true
   },
   "baseline": {
     "trace": "/agent/repos/templu/tools/qa_harness/fixtures/door3-trace-run-1798523176.jsonl",
@@ -168,15 +137,15 @@
     "outdoor_road",
     "hill"
   ],
-  "contract_sha256": "0b580db885c62a5a4b7943083b8910db33236da35200f8eaa9f290fab5369e7d",
+  "contract_sha256": "32a4dc7bb51379d3254e54d8a36b091928ef383186beed2d4f6481c1f62c55c0",
   "limitations": [
     "This is a synthetic headless fixture on the engineering VM, not Beastmaster and not live Tol Manor.",
     "Human benchmark slots are empty because no recorded human run was provided.",
     "Door 3 audit verification: 502 motor calls, 417 screenshots, 90 press, 76 drag, 66 click_xy. Landmark tracking appeared in 1 of 502 motor calls; steer was used in 0. Overall motor sample-gap p95 was 199.1 ms, not 211 ms; 211.5 ms was the last call's p95. Mean motion_ms was 1860. Mean inference_think_ms across player ops was 4408.7, not 12000; 85 of 1182 player ops exceeded 10000 ms think.",
     "A 95% motor-share gate alone would not have failed the Door 3 trace, because locomotion already went through /player/motor. The failure was short holds plus reasoning between footsteps, unused steer, and 79 stall stops.",
-    "Watchdog stagnation currently treats a changed screenshot hash as progress, so aimless wandering can look like progress. Scene-change, prompt, and arrival remain the stronger signals.",
+    "Watchdog progress is a detected prompt/dialogue or visual recognition of a new place. A changed screenshot hash, a player-chosen watch_change, or a scene_change without a new place is not progress.",
     "Human traversal benchmarks are unmeasured.",
     "Live Tol Manor qualification on Beastmaster was not run in this engineering pass."
   ],
-  "run_id": "qual-synth-1798530531-f668b4b2"
+  "run_id": "qual-synth-1798533788-7cb836c6"
 }

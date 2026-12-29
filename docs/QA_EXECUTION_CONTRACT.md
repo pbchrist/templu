@@ -61,6 +61,9 @@ Loaded from `contract.json`. Changing them requires a reviewed commit. CI pins t
 | Median think between consecutive locomotion calls | **≤ 2000 ms** |
 | Stall-stop rate | **≤ 0.12** |
 | Replay of the Door 3 trace | watchdog **must suspend within 10 simulated minutes** |
+| Tracker consecutive-frame IoU | **≥ 0.5** on **≥ 80%** of labelled consecutive real-frame updates |
+| Landmark+steer share of ordinary motors | **≥ 0.70** after 20 ordinary motor samples |
+| Landmark-free turns/short probes | **≤ 8** per session |
 | Motor duration | 250–12000 ms, with stall / scene / prompt / arrival / capture-slow stops |
 | Ordinary continuous hold | ≥ 2500 ms unless calibrating or recovering |
 | Short motor | ≤ 1800 ms; screenshot→short pattern rejected after 3 hits / 20 s |
@@ -77,7 +80,7 @@ Do not loosen these numbers to obtain a pass.
 1. **Perception.** Fast frame sampling. Target p95 ≤ 250 ms. Classical local vision; optional local model only if it fits beside the existing GPU1 `llama-server`. No paid API is required for locomotion.
 2. **Motor.** Continuous steering toward a visual target, landmark tracking, stall detection, back-off-and-turn unstick. Keys released on every stop.
 3. **Spatial cognition.** Per-run disk memory of landmarks, rooms visited, routes, obstacles, and failed approaches, built only from what the player saw. Survives restarts.
-4. **Executive cognition.** The primary intent is `go_to(box, label)`, where the reasoning layer picks a box on the current frame (door, sign, arch, stair, road). The runtime tracks that box with OpenCV template matching, ORB, and optical flow, steers, and stops on arrival (landmark scale growth), prompt text, scene change, loss, or stall. `explore` uses spatial memory of unexplored openings. Hard-coded intents remain fallbacks only. Optional `TEMPLU_LOCAL_VISION_URL` may propose boxes and is not required. One reasoning call per intent, not per footstep. Visible prompt/dialogue/map text is read with Tesseract OCR.
+4. **Executive cognition.** The primary intent is `go_to(box, label)`, where the reasoning layer picks a box on the current frame (door, sign, arch, stair, road). The runtime tracks that box with multi-scale template matching plus RANSAC affine/homography on the landmark region only. ORB is not used as a full-frame bounding box of matches. The motor hold uses this tracker, including for large road, arch, and facade boxes. Ordinary traversal requires landmark+steer; a bounded budget covers landmark-free turns and short probes. `explore` uses spatial memory of unexplored openings. Hard-coded intents remain fallbacks only. Optional `TEMPLU_LOCAL_VISION_URL` may propose boxes and is not required. One reasoning call per intent, not per footstep. Visible prompt/dialogue/map text is read with Tesseract OCR.
 5. **Player psychology.** Curiosity, uncertainty, frustration, and recovery events logged from observable evidence (repeated failures, time stuck, re-reading hints).
 6. **QA observation.** Independent of the player.
 7. **Evidence publication.** Existing `ConsolidatedQAQueue` / `IncrementalQAPublisher` with dedupe. Never overwrite ticket IDs `QA-001..007` or `QA-042..097`. Next free ID is `QA-098`.

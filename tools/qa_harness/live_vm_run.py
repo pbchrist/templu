@@ -12,8 +12,9 @@ from pathlib import Path
 from tools.qa_harness.isolated_daemon import DualSurfaceDaemon, IsolatedPlaytestController, PlaywrightBrowserBackend
 from tools.qa_harness.player_runtime.client import PlayerClient
 from tools.qa_harness.player_runtime.ocr import detect_prompt_text
-from tools.qa_harness.player_runtime.perception import decode_image
+from tools.qa_harness.player_runtime.perception import decode_image, distinctive_box, find_dark_opening, find_road_center
 from tools.qa_harness.player_runtime.runtime import LayeredPlayerRuntime
+from tools.qa_harness.watchdog import load_jsonl
 
 
 def _find_begin_button(image) -> dict:
@@ -92,22 +93,49 @@ def main() -> None:
             shot = client.screenshot(f"live_01_wait_{i:02d}.png", include_base64=True)
             after = decode_image(shot)
             extrema = after.convert("L").getextrema()
-            if extrema[1] > 80:
+            shot_bytes = Path(shot["path"]).stat().st_size
+            # MAP chrome alone can push luma max above 80 on a black load screen.
+            if extrema[1] > 80 and shot_bytes > 200_000:
                 break
         shutil.copy2(shot["path"], shots_dir / "live_01_after_door.png")
         runtime = LayeredPlayerRuntime(client, Path("/tmp/templu-live-vm-memory"), ctrl.run_id or "live-vm")
         # If still on the title screen, record that plainly.
         report["left_title"] = after.convert("L").getextrema()[1] > 80
         report["after_door_luma_max"] = after.convert("L").getextrema()[1]
-        # Fallback explore/go intents only; no game-state reads.
-        for intent in ("explore", "go_to_lit_doorway", "follow_road_downhill"):
+        goto_results = []
+        for i in range(5):
+            shot = client.screenshot(f"live_goto_pick_{i:02d}.png", include_base64=True)
+            image = decode_image(shot)
+            opening = find_dark_opening(image)
+            road = find_road_center(image)
+            if opening:
+                box, label = opening["box"], f"opening_{i}"
+            elif road:
+                box, label = road["box"], f"road_{i}"
+            else:
+                box, label = distinctive_box(image), f"texture_{i}"
             try:
-                result = runtime.execute_intent(intent, max_cycles=3)
+                result = runtime.go_to(box, label, max_cycles=2)
             except Exception as exc:
-                result = {"status": "error", "error": str(exc)}
-            report["steps"].append({"intent": intent, "result": result})
-            latest = client.screenshot(f"live_after_{intent}.png", include_base64=True)
-            shutil.copy2(latest["path"], shots_dir / f"live_after_{intent}.png")
+                result = {"status": "error", "error": str(exc), "box": box, "label": label}
+            goto_results.append({"call": i + 1, "box": box, "label": label, "result": result})
+            latest = client.screenshot(f"live_after_goto_{i:02d}.png", include_base64=True)
+            shutil.copy2(latest["path"], shots_dir / f"live_after_goto_{i:02d}.png")
+        report["go_to_calls"] = goto_results
+        report["go_to_count"] = len(goto_results)
+        traces = load_jsonl(Path(ctrl.observer_dir) / "trace.jsonl") if ctrl.observer_dir else []
+        gaps = [g for e in traces if e.get("event") == "player_motor" for g in (e.get("motor") or {}).get("sample_gaps_ms", [])]
+        report["motor_sample_gaps_ms"] = {
+            "n": len(gaps),
+            "p50": sorted(gaps)[len(gaps)//2] if gaps else None,
+            "p95": sorted(gaps)[max(0, int(round(0.95*(len(gaps)-1))))] if gaps else None,
+            "max": max(gaps) if gaps else None,
+        }
+        drop_rates = [
+            (e.get("motor") or {}).get("tracker_drop_rate")
+            for e in traces if e.get("event") == "player_motor" and (e.get("motor") or {}).get("tracker_drop_rate") is not None
+        ]
+        report["tracker_drop_rates"] = drop_rates
         report["wall_time_s"] = round(time.perf_counter() - t0, 3)
         report["reasoning_calls"] = runtime.reasoning_calls
         report["places"] = runtime.spatial.data.get("places")
@@ -140,10 +168,19 @@ def main() -> None:
         f"- Wall time s: {report.get('wall_time_s')}",
         f"- Beastmaster claimed: {report['beastmaster_live_claimed']}",
         f"- Error: {report.get('error')}",
+        f"- go_to calls: {report.get('go_to_count')}",
+        f"- Motor sample gaps: {report.get('motor_sample_gaps_ms')}",
+        "",
+        "## go_to results",
+        "",
+    ]
+    for item in report.get("go_to_calls") or []:
+        md.append(f"- call {item.get('call')}: label={item.get('label')} status={(item.get('result') or {}).get('status')}")
+    md.extend([
         "",
         "## Limitations",
         "",
-    ]
+    ])
     for item in report["limitations"]:
         md.append(f"- {item}")
     (out / "live_vm_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")

@@ -5,12 +5,12 @@
 - Synthetic: **True**
 - Beastmaster live Tol Manor: **not claimed**
 - Completion: True
-- Wall time s: 13.286
+- Wall time s: 69.651
 - Motor share: 1.0
-- p50 feedback ms: 149.8
-- p95 feedback ms: 151.6
+- p50 feedback ms: 127.3
+- p95 feedback ms: 128.4
 - Reasoning calls: 3
-- Stall recoveries: 9
+- Stall recoveries: 21
 - Violations: 0
 
 ## Human benchmark
@@ -59,6 +59,6 @@ Human traversal timings must be measured from a recorded human run. No human run
 - Human benchmark slots are empty because no recorded human run was provided.
 - Door 3 audit verification: 502 motor calls, 417 screenshots, 90 press, 76 drag, 66 click_xy. Landmark tracking appeared in 1 of 502 motor calls; steer was used in 0. Overall motor sample-gap p95 was 199.1 ms, not 211 ms; 211.5 ms was the last call's p95. Mean motion_ms was 1860. Mean inference_think_ms across player ops was 4408.7, not 12000; 85 of 1182 player ops exceeded 10000 ms think.
 - A 95% motor-share gate alone would not have failed the Door 3 trace, because locomotion already went through /player/motor. The failure was short holds plus reasoning between footsteps, unused steer, and 79 stall stops.
-- Watchdog stagnation currently treats a changed screenshot hash as progress, so aimless wandering can look like progress. Scene-change, prompt, and arrival remain the stronger signals.
+- Watchdog progress is a detected prompt/dialogue or visual recognition of a new place. A changed screenshot hash, a player-chosen watch_change, or a scene_change without a new place is not progress.
 - Human traversal benchmarks are unmeasured.
 - Live Tol Manor qualification on Beastmaster was not run in this engineering pass.

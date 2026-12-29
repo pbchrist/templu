@@ -33,23 +33,32 @@ class MotorLayer:
             "include_base64": True,
         }
         if landmark is not None:
-            body["landmark"] = landmark
+            body["landmark"] = [float(v) for v in landmark]
             body["steer"] = STEER
             body["stop_on_arrival"] = True
+        elif duration_ms > 1800:
+            # Ordinary traversal without a box is limited to the contract probe budget.
+            body["duration_ms"] = 1600
         return self.client.motor(body)
 
-    def unstick(self) -> dict[str, Any]:
+    def unstick(self, landmark: list[float] | None = None) -> dict[str, Any]:
         self.recoveries += 1
-        back = self.client.motor({
+        back_body: dict[str, Any] = {
             "keys": [BACK],
             "duration_ms": 800,
             "sample_ms": 125,
             "include_base64": False,
-        })
-        turn = self.client.motor({
+        }
+        turn_body: dict[str, Any] = {
             "keys": ["d"],
             "duration_ms": 900,
             "sample_ms": 125,
             "include_base64": True,
-        })
+        }
+        if landmark is not None:
+            back_body["landmark"] = [float(v) for v in landmark]
+            back_body["steer"] = STEER
+            turn_body["landmark"] = [float(v) for v in landmark]
+        back = self.client.motor(back_body)
+        turn = self.client.motor(turn_body)
         return {"back": back, "turn": turn, "recoveries": self.recoveries}

@@ -65,6 +65,19 @@ ALLOWED_OBSERVER_OPS = frozenset({
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]{1,120}\.png$")
 
 
+def _make_textured_png_bytes(width: int = 160, height: int = 100) -> bytes:
+    """Deterministic textured PNG so mock landmark tracking has distinctive pixels."""
+    from io import BytesIO
+    from PIL import Image
+    import random
+
+    rng = random.Random(41)
+    image = Image.frombytes("L", (width, height), bytes(rng.randrange(256) for _ in range(width * height)))
+    buf = BytesIO()
+    image.convert("RGB").save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def _make_png_bytes(width: int = 32, height: int = 24, rgb: tuple[int, int, int] = (28, 36, 48)) -> bytes:
     """Create a valid minimal RGB PNG using Python stdlib only."""
     r, g, b = rgb
@@ -333,7 +346,8 @@ class MockBrowserBackend:
         except ImportError:
             from visual_motor import drive
         abort_check = getattr(self, "abort_check", None)
-        return drive(command, lambda: _make_png_bytes(160, 100),
+        frame = _make_textured_png_bytes(160, 100) if command.landmark else _make_png_bytes(160, 100)
+        return drive(command, lambda: frame,
                      lambda key: self.input_history.append({"action": "key_down", "payload": {"key": key}}),
                      lambda key: self.input_history.append({"action": "key_up", "payload": {"key": key}}),
                      time.sleep,
@@ -371,6 +385,8 @@ class PlaywrightBrowserBackend:
         self.ctx = None
         self.page = None
         self._cdp = None
+        self._latest_screencast_jpeg: bytes | None = None
+        self._screencast_on = False
         self.viewport = (1280, 800)
         self.console_events: list[dict[str, Any]] = []
         self.page_errors: list[dict[str, Any]] = []
@@ -415,17 +431,14 @@ class PlaywrightBrowserBackend:
         abort_check = getattr(self, "abort_check", None)
 
         def _evidence_png() -> bytes:
-            try:
-                return self.page.screenshot(type="png", timeout=8000, scale="css")
-            except Exception:
-                # Live WebGL on a slow VM can miss Playwright's PNG path.
-                # CDP still returns rendered pixels only; convert to PNG for evidence.
-                raw = self._fast_motor_sample()
-                from io import BytesIO
-                from PIL import Image
-                buf = BytesIO()
-                Image.open(BytesIO(raw)).convert("RGB").save(buf, format="PNG")
-                return buf.getvalue()
+            # Motor bookends use the same rendered-pixel fast path as loop samples.
+            # Playwright PNG waits on fonts/WebGL and timed out at 8 s on this VM.
+            raw = self._fast_motor_sample()
+            from io import BytesIO
+            from PIL import Image
+            buf = BytesIO()
+            Image.open(BytesIO(raw)).convert("RGB").save(buf, format="PNG")
+            return buf.getvalue()
 
         return self._dispatch(lambda: drive(
             command,
@@ -436,19 +449,71 @@ class PlaywrightBrowserBackend:
             abort_check=abort_check,
         ))
 
+    def _start_screencast(self) -> None:
+        if self._cdp is None:
+            return
+        self._latest_screencast_jpeg = None
+
+        def _on_frame(params: dict[str, Any]) -> None:
+            try:
+                self._latest_screencast_jpeg = base64.b64decode(params.get("data") or "")
+            except Exception:
+                return
+            try:
+                self._cdp.send("Page.screencastFrameAck", {"sessionId": params.get("sessionId")})
+            except Exception:
+                pass
+
+        try:
+            self._cdp.on("Page.screencastFrame", _on_frame)
+            self._cdp.send(
+                "Page.startScreencast",
+                {
+                    "format": "jpeg",
+                    "quality": 40,
+                    "maxWidth": 640,
+                    "maxHeight": 400,
+                    "everyNthFrame": 1,
+                },
+            )
+            self._screencast_on = True
+        except Exception:
+            self._screencast_on = False
+
     def _fast_motor_sample(self) -> bytes:
-        # Fast rendered-viewport pixel read for internal 160x100 motor loop samples;
-        # no DOM, JS, storage, or telemetry access. Bookend evidence stays lossless PNG.
+        # Fast rendered-viewport pixel read for internal motor loop samples.
+        # Prefer the latest CDP screencast JPEG; fall back to a single JPEG capture.
+        # No DOM, JS, storage, or telemetry access. Bookend evidence stays PNG.
+        if self._latest_screencast_jpeg:
+            return self._latest_screencast_jpeg
         if self._cdp is not None:
             try:
                 res = self._cdp.send(
                     "Page.captureScreenshot",
-                    {"format": "jpeg", "quality": 45, "optimizeForSpeed": True},
+                    {
+                        "format": "jpeg",
+                        "quality": 40,
+                        "optimizeForSpeed": True,
+                        "clip": {
+                            "x": 0,
+                            "y": 0,
+                            "width": float(self.viewport[0]),
+                            "height": float(self.viewport[1]),
+                            "scale": 0.5,
+                        },
+                    },
                 )
                 return base64.b64decode(res["data"])
             except Exception:
-                pass
-        return self.page.screenshot(type="jpeg", quality=45, timeout=650, scale="css")
+                try:
+                    res = self._cdp.send(
+                        "Page.captureScreenshot",
+                        {"format": "jpeg", "quality": 40, "optimizeForSpeed": True},
+                    )
+                    return base64.b64decode(res["data"])
+                except Exception:
+                    pass
+        return self.page.screenshot(type="jpeg", quality=40, timeout=650, scale="css")
 
     def collect_telemetry(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         return self._dispatch(lambda: self._impl_collect_telemetry(*args, **kwargs))
@@ -482,10 +547,13 @@ class PlaywrightBrowserBackend:
         if storage_state_path:
             ctx_kwargs["storage_state"] = storage_state_path
         self._cdp = None
+        self._latest_screencast_jpeg = None
+        self._screencast_on = False
         self.ctx = self.browser.new_context(**ctx_kwargs)
         self.page = self.ctx.new_page()
         try:
             self._cdp = self.ctx.new_cdp_session(self.page)
+            self._start_screencast()
         except Exception:
             self._cdp = None
         self.page.on(
@@ -554,10 +622,22 @@ class PlaywrightBrowserBackend:
 
     def _impl_screenshot(self, path: Path) -> dict[str, Any]:
         t0 = time.perf_counter()
-        self.page.screenshot(path=str(path))
+        try:
+            self.page.screenshot(path=str(path), timeout=8000)
+            raw = path.read_bytes()
+        except Exception:
+            sample = self._fast_motor_sample()
+            from io import BytesIO
+            from PIL import Image
+            buf = BytesIO()
+            Image.open(BytesIO(sample)).convert("RGB").save(buf, format="PNG")
+            raw = buf.getvalue()
+            path.write_bytes(raw)
         render_ms = round((time.perf_counter() - t0) * 1000.0, 3)
-        raw = path.read_bytes()
-        frame_stats = self._measure_frames(count=6)
+        try:
+            frame_stats = self._measure_frames(count=6)
+        except Exception:
+            frame_stats = compute_frame_stats([])
         return {
             "width": self.viewport[0],
             "height": self.viewport[1],
@@ -727,6 +807,8 @@ class IsolatedPlaytestController:
         self._last_local_storage: dict[str, str] = {}
         self.trace_entries: list[dict[str, Any]] = []
         self.security_audit: list[dict[str, Any]] = []
+        self._last_place_fp: dict[str, Any] | None = None
+        self._last_prompt_text = ""
         self.archived_runs: list[str] = []
         self._shutdown_callback = None
         self.session_suspended = False
@@ -760,6 +842,56 @@ class IsolatedPlaytestController:
             audit_file = self.observer_dir / "security_audit.jsonl"
             with audit_file.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(entry) + "\n")
+
+    def _pixel_progress(self, raw: bytes, watch: Any = None) -> dict[str, Any]:
+        """Observer-side place/prompt measurement from rendered pixels only."""
+        empty = {
+            "progress_kind": None,
+            "new_place": False,
+            "prompt": False,
+            "prompt_text": "",
+            "watch_is_prompt": False,
+        }
+        if not raw:
+            return empty
+        try:
+            from io import BytesIO
+            from PIL import Image
+            try:
+                from .player_runtime.ocr import detect_prompt_text
+                from .player_runtime.places import fingerprint, same_place
+            except ImportError:
+                from player_runtime.ocr import detect_prompt_text
+                from player_runtime.places import fingerprint, same_place
+            image = Image.open(BytesIO(raw)).convert("RGB")
+            prompt = detect_prompt_text(image)
+            fp = fingerprint(image)
+            new_place = True if self._last_place_fp is None else (not same_place(self._last_place_fp, fp))
+            self._last_place_fp = fp
+            prompt_text = str(prompt.get("text") or "")
+            prompt_present = bool(prompt.get("present"))
+            new_prompt = prompt_present and prompt_text and prompt_text != self._last_prompt_text
+            if prompt_present:
+                self._last_prompt_text = prompt_text
+            watch_is_prompt = False
+            if watch is not None and prompt_present:
+                # Prompt/dialogue bands sit in the top hint strip or lower HUD.
+                top = float(watch[1]) <= 0.22 or float(watch[3]) >= 0.75
+                watch_is_prompt = bool(top)
+            progress_kind = None
+            if new_prompt:
+                progress_kind = "prompt_text"
+            elif new_place:
+                progress_kind = "new_place"
+            return {
+                "progress_kind": progress_kind,
+                "new_place": bool(new_place),
+                "prompt": prompt_present,
+                "prompt_text": prompt_text if prompt_present else "",
+                "watch_is_prompt": watch_is_prompt,
+            }
+        except Exception:
+            return empty
 
     def _append_trace(self, entry: dict[str, Any]) -> None:
         self.trace_entries.append(entry)
@@ -818,6 +950,8 @@ class IsolatedPlaytestController:
                 self.suspend_reason = None
                 self._abort_motor.clear()
                 self.enforcer = type(self.enforcer)(self.contract)
+                self._last_place_fp = None
+                self._last_prompt_text = ""
                 self.compliance = self._ComplianceLog(self.observer_dir / "compliance.jsonl")
                 self.compliance.append({
                     "event": "contract_loaded",
@@ -978,14 +1112,22 @@ class IsolatedPlaytestController:
                     return 503, {"error": "Motor dependency unavailable; install requirements-motor.txt"}
                 except ValueError as exc:
                     return 400, {"error": str(exc)}
-                decision = self.enforcer.check_motor(command.duration_ms)
+                decision = self.enforcer.check_motor(
+                    command.duration_ms,
+                    landmark=command.landmark,
+                    steer=command.steer,
+                    keys=command.keys,
+                )
                 if not decision.allowed:
                     return self._reject_violation(decision, op="motor", payload=payload)
                 self.step_count += 1
                 result = self.backend.motor_drive(command)
                 evidence = {}
+                final_bytes = b""
                 for label in ("first", "final"):
                     raw = result.pop(f"{label}_raw")
+                    if label == "final":
+                        final_bytes = raw
                     out = self.player_dir / f"motor_{self.step_count:06d}_{label}.png"
                     # Exclusive creation, never overwrite an existing screenshot.
                     with out.open("xb") as f:
@@ -994,13 +1136,18 @@ class IsolatedPlaytestController:
                     if label == "final" and payload.get("include_base64"):
                         evidence[label]["image_base64"] = base64.b64encode(raw).decode("ascii")
                 self.last_player_response_at = time.perf_counter()
+                progress = self._pixel_progress(final_bytes, watch=command.watch)
                 self._append_trace({
                     "event": "player_motor", "step": self.step_count,
                     "keys": list(command.keys), "requested_ms": command.duration_ms,
+                    "landmark": list(command.landmark) if command.landmark else None,
+                    "steer": list(command.steer) if command.steer else None,
+                    "watch": list(command.watch) if command.watch else None,
                     "evidence": {k: {i: j for i, j in v.items() if i != "image_base64"} for k, v in evidence.items()},
                     "motor": result,
                     "inference_think_ms": inference_think_ms,
                     "wall_elapsed_ms": round((self.last_player_response_at-self.session_started_at)*1000, 3),
+                    **progress,
                 })
                 # Return only screen-derived feedback, not any observer telemetry.
                 return 200, {"ok": True, "step": self.step_count, "reason": result["reason"],
@@ -1025,12 +1172,14 @@ class IsolatedPlaytestController:
                 dispatch_ms = round((time.perf_counter() - t0) * 1000.0, 3)
                 wall_elapsed_ms = round((time.perf_counter() - self.session_started_at) * 1000.0, 3)
                 self.last_player_response_at = time.perf_counter()
+                progress = self._pixel_progress(shot.get("bytes") or b"")
 
                 self._append_trace({
                     "event": "player_screenshot",
                     "step": self.step_count,
                     "path": str(out_path),
                     "sha256": shot["sha256"],
+                    **progress,
                     "timing": {
                         "input_dispatch_ms": dispatch_ms,
                         "game_render_ms": shot["game_render_ms"],
@@ -1282,6 +1431,23 @@ def main() -> None:
     except ImportError:
         from contract import load_contract
     load_contract()
+
+    if os.environ.get("TEMPLU_REQUIRE_TOKENS", "").strip() in {"1", "true", "yes"}:
+        if not os.environ.get("TEMPLU_PLAYER_TOKEN") or not os.environ.get("TEMPLU_OBSERVER_TOKEN"):
+            raise SystemExit("TEMPLU_PLAYER_TOKEN and TEMPLU_OBSERVER_TOKEN must be set")
+
+    import socket
+    for port in (args.player_port, args.observer_port):
+        probe = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        try:
+            probe.bind(("127.0.0.1", port))
+        except OSError:
+            raise SystemExit(
+                f"Port {port} is already in use. Refusing to start so an existing daemon is left undisturbed. "
+                "Stop that process first if you intend to replace it."
+            )
+        finally:
+            probe.close()
 
     backend = (
         MockBrowserBackend()

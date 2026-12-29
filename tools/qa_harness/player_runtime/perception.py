@@ -45,6 +45,24 @@ def find_dark_opening(image: Image.Image) -> dict[str, Any] | None:
     return best
 
 
+def distinctive_box(image: Image.Image) -> list[float]:
+    """Pick a textured on-screen rectangle when no named landmark is available."""
+    gray = image.convert("L")
+    w, h = gray.size
+    best = None
+    win_w, win_h = max(16, w // 8), max(16, h // 6)
+    for y0 in range(int(h * 0.18), int(h * 0.70), max(8, h // 16)):
+        for x0 in range(int(w * 0.12), int(w * 0.78), max(8, w // 16)):
+            x1, y1 = min(w - 1, x0 + win_w), min(h - 1, y0 + win_h)
+            patch = gray.crop((x0, y0, x1, y1))
+            score = ImageStat.Stat(patch).stddev[0]
+            if best is None or score > best[0]:
+                best = (score, [x0 / w, y0 / h, x1 / w, y1 / h])
+    if best is None:
+        return [0.35, 0.30, 0.55, 0.55]
+    return best[1]
+
+
 def find_road_center(image: Image.Image) -> dict[str, Any] | None:
     """Fallback road: a lower-center textured band, not merely the brightest column."""
     gray = image.convert("L")

@@ -4,14 +4,9 @@ After=default.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/templu
-Environment=TEMPLU_GPU=1
-Environment=TEMPLU_GPU1_RENDER_NODE=/dev/dri/renderD129
-Environment=EGL_PLATFORM=gbm
-Environment=__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
-Environment=TEMPLU_PLAYER_TOKEN=
-Environment=TEMPLU_OBSERVER_TOKEN=
-ExecStart=/usr/bin/python3 -m tools.qa_harness.isolated_daemon --mode playwright --player-port 19881 --observer-port 19882 --runs-dir %h/.cache/templu-runs
+WorkingDirectory=/home/patrick/templu-qa
+EnvironmentFile=%h/.config/templu-qa/daemon.env
+ExecStart=/usr/bin/python3 -m tools.qa_harness.isolated_daemon --mode playwright --player-port 19881 --observer-port 19882 --runs-dir /home/patrick/.cache/templu-runs
 Restart=on-failure
 RestartSec=2
 

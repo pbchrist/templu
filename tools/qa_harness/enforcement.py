@@ -33,6 +33,7 @@ class LocomotionEnforcer:
         self._pattern_times: deque[float] = deque()
         self._last_player_event: str | None = None
         self.violation_count = 0
+        self.landmark_free_used = 0
 
     def is_locomotion_key(self, key: Any) -> bool:
         raw = _norm_key(key)
@@ -113,7 +114,14 @@ class LocomotionEnforcer:
         self.note_non_loco_input()
         return EnforcementDecision(True)
 
-    def check_motor(self, duration_ms: int, now: float | None = None) -> EnforcementDecision:
+    def check_motor(
+        self,
+        duration_ms: int,
+        now: float | None = None,
+        landmark: Any = None,
+        steer: Any = None,
+        keys: Any = None,
+    ) -> EnforcementDecision:
         now = time.monotonic() if now is None else now
         max_ms = int(self.t["motor_duration_ms_max"])
         min_ms = int(self.t["motor_duration_ms_min"])
@@ -124,6 +132,33 @@ class LocomotionEnforcer:
                 "motor_duration_out_of_range",
             )
         short = duration_ms <= int(self.t["short_motor_ms_max"])
+        has_landmark_steer = landmark is not None and steer is not None
+        turn_only = False
+        if isinstance(keys, (list, tuple)) and keys:
+            turn_keys = {"a", "d", "A", "D", "ArrowLeft", "ArrowRight"}
+            turn_only = all(str(k) in turn_keys for k in keys)
+        ordinary = (not short) and (not turn_only)
+        if ordinary and not has_landmark_steer:
+            budget = int(self.t["landmark_free_motor_budget"])
+            if self.landmark_free_used >= budget:
+                return EnforcementDecision(
+                    False,
+                    "Ordinary traversal requires a landmark box and steering keys",
+                    "landmark_steer_required",
+                )
+            self.landmark_free_used += 1
+        elif (short or turn_only) and not has_landmark_steer:
+            if turn_only and landmark is not None:
+                pass
+            else:
+                budget = int(self.t["landmark_free_motor_budget"])
+                if self.landmark_free_used >= budget:
+                    return EnforcementDecision(
+                        False,
+                        "Landmark-free turns and short probes exceeded the bounded budget",
+                        "landmark_free_budget_exhausted",
+                    )
+                self.landmark_free_used += 1
         if short:
             pattern = self._check_screenshot_short_pattern(now, short=True)
             if not pattern.allowed:
