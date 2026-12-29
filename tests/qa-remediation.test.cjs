@@ -111,7 +111,7 @@ test('Manor honey hint remains in kitchen; wrong-world fallback gives direction'
  assert.ok(s.includes('Hide it somewhere here in the kitchen'));
  const a=s.indexOf('function ask(){if(busy||B.mode)return;if(S3.part==="morning")'),b=s.indexOf('function goal(',a);
  let hint='';
- const ctx={busy:false,B:{mode:null},S3:{part:5,w:1,q:''},SFX:{page(){}},HINTS:{},asked:{q:'',n:0},TWO7:1,ONE7:0,hint:(k,t)=>{hint=t},whereNext:()=>''};
+ const ctx={busy:false,B:{mode:null},S3:{part:5,w:1,q:''},SFX:{page(){}},HINTS:{},asked:{q:'',n:0},TWO5:Number(s.match(/var TWO5=(\d)/)[1]),ONE7:Number(s.match(/var ONE7=(\d)/)[1]),hint:(k,t)=>{hint=t},whereNext:()=>''};
  vm.runInNewContext(s.slice(a,b)+';ask()',ctx);assert.match(hint,/World 1/);
  ctx.S3.part=6;ctx.S3.w=0;vm.runInNewContext('ask()',ctx);assert.match(hint,/World 2/);
 });
