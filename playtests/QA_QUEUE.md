@@ -80,3 +80,5 @@ _No cross-links yet._
 
 - **QA-094 retest:** Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: `playtests/evidence/qa094_e91fcfb_retest_s2.png`. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55.
 - **QA-057 cross-ref:** Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3 (see QA-094 retest above; WebGL Context Lost/Restored on hall resume).
+
+- **Retest on 919d88d, 2026-12-28 ~8:00 PM CT (RTX 4060 Ti):** QA-094 FIXED (1/1, hall GO ON resume rendered, alive 30 s, 0 errors, ~61–65 FPS; run qa094_919d88d-1798509634-adac6293). QA-095 FIXED (1/1, fresh BOTH start rendered 'before', alive 30+ s, 0 errors, ~64 FPS; run qa095_919d88d_fresh-1798509833-83e3242b). QA-057 no regression seen (1 iframe, ~61–65 FPS), street scenario not replayed. QA-091/092/093/065 NOT REACHED. Statuses left open pending full Door 3 replay.

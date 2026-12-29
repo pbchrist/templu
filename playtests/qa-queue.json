@@ -1833,7 +1833,8 @@
         }
       ],
       "retest_notes": [
-        "Cross-ref QA-094: Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: playtests/evidence/qa094_e91fcfb_retest_s2.png. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55."
+        "Cross-ref QA-094: Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: playtests/evidence/qa094_e91fcfb_retest_s2.png. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55.",
+        "Retested on 919d88d (PR #3) 2026-12-28 ~8:00-8:05 PM CT: PARTIAL / no regression seen. Across the hall GO ON resume (incl. ~3 min of walking, map, hint) and the fresh BOTH start, FPS stayed ~61-65, iframe_count stayed 1, no black screen, no context loss. The street FPS-collapse scenario itself was not replayed this leg, so QA-057 is not closed yet."
       ]
     },
     {
@@ -4314,7 +4315,8 @@
       "created_at": "2026-12-28T17:48:00Z",
       "updated_at": "2026-12-28T17:48:00Z",
       "retest_notes": [
-        "Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: playtests/evidence/qa094_e91fcfb_retest_s2.png. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55."
+        "Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: playtests/evidence/qa094_e91fcfb_retest_s2.png. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55.",
+        "Retested on 919d88d (PR #3) 2026-12-28 ~8:00 PM CT on the RTX 4060 Ti: FIXED (1/1). Loaded the Door 3 hall save (place=hall, rooms.hall pike=mended, learned=true), clicked GO ON, waited 30 s. Grand Hall rendered fully; tab alive; console 0, pageerror 0, requestfailed 0; no context lost / GL_OUT_OF_MEMORY / ERR_INSUFFICIENT_RESOURCES; iframe_count 1; derived FPS ~61-65. Evidence: playtests/evidence/qa094_919d88d_goon_title.png, playtests/evidence/qa094_919d88d_hall_t30.png, playtests/evidence/qa094_919d88d_telemetry.json. Run: qa094_919d88d-1798509634-adac6293."
       ]
     },
     {
@@ -4370,7 +4372,10 @@
       },
       "fix_direction": "Treat together with QA-094/QA-057: find what the e91fcfb changes made the opening room ('before') allocate on a fresh BOTH start (texture uploads / shader programs exhausting GPU memory: GL_OUT_OF_MEMORY, ERR_INSUFFICIENT_RESOURCES). Cap texture sizes / compress and release assets, reuse one WebGLRenderer, and make context loss recoverable instead of fatal. Add a smoke test that starts a fresh game from each title door (Begin, The Furbidden Voyd, The Divergent Path, Both) and asserts the first room renders and the tab stays alive for 30s.",
       "created_at": "2026-12-29T00:17:00Z",
-      "updated_at": "2026-12-29T00:17:00Z"
+      "updated_at": "2026-12-29T00:17:00Z",
+      "retest_notes": [
+        "Retested on 919d88d (PR #3) 2026-12-28 ~8:04 PM CT on the RTX 4060 Ti: FIXED (1/1). Clean session (no storage state), opened ?v=919d88d_fresh, clicked BOTH. Opening room 'before' rendered (place=before, book=both) and the tab stayed alive 30+ s; console 0, pageerror 0, requestfailed 0; no GL errors; iframe_count 1; derived FPS ~64. Evidence: playtests/evidence/qa095_919d88d_fresh_title.png, playtests/evidence/qa095_919d88d_fresh_before_t30.png, playtests/evidence/qa095_919d88d_telemetry.json. Run: qa095_919d88d_fresh-1798509833-83e3242b."
+      ]
     }
   ],
   "human_tickets": [],
