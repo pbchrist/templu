@@ -1,0 +1,99 @@
+
+######## helper "Continue blind end-to-end playtest of Aard Voreath Templu" source=helper status=stopped run=sand-subagent-084f7059-294a-cc19-617d-999327fd5009
+[sand-subagent-084f7059-294a-cc19-617d-999327fd5009 @ 311]
+{"code":"import { read, shell } from \"bot/box\";\nimport { show } from \"bot/display\";\n\nconst walk = await shell({\n  command: `python3 - << 'EOF'\nimport json, urllib.request\n\ndef drv(cmd, params={}):\n    req = urllib.request.Request(\n        \"http://127.0.0.1:18923\",\n        data=json.dumps({\"cmd\": cmd, \"params\": params}).encode(),\n        headers={\"Content-Type\": \"application/json\"},\n    )\n    with urllib.request.urlopen(req, timeout=60) as r:\n        return json.loads(r.read().decode())\n\nfor key, ms in [(\"w\", 8000), (\"d\", 5000), (\"w\", 8000), (\"d\", 4000), (\"w\", 8000)]:\n    drv(\"hold_key\", {\"key\": key, \"ms\": ms, \"wait\": 0.2})\n    st = drv(\"state\")\n    f1 = st[\"frames\"][1] if len(st[\"frames\"]) > 1 else {}\n    inter = f1.get(\"interactives\") or []\n    txt = \" \".join((f1.get(\"visibleText\") or \"\").split())\n    print(f\"[{key}] inter={inter} txt={txt[-120:]}\", flush=True)\n    if inter or \"The fire at the back\" not in txt:\n        break\ndrv(\"screenshot\", {\"name\": \"r1_117_fire.png\"})\nEOF`,\n  block_until_ms: 90000,\n  description: \"Walk to the fire at the back of the tavern\",\n});\nconsole.log(walk.stdout, walk.stderr);\n\nconst img = await read({ path: \"/workspace/playtests/templu-2026-12-26-screens/r1_117_fire.png\" });\nif (img.image) show(img.image);\n"}
+
+######## helper "Full 3-door + mobile blind playtest of Aard Voreath Templu" source=helper status=stopped run=sand-subagent-d89656a9-1382-fa70-3540-39219ff22b9d
+[sand-subagent-d89656a9-1382-fa70-3540-39219ff22b9d @ 18]
+{"code":"await drv(\"click_button\", { name: \"Begin\", wait: 4.0 });\nconst [fps, s2] = await Promise.all([\n  drv(\"measure_fps\", { frame: 1 }),\n  snap(\"d1_002_opening.png\"),\n]);\nconsole.log(\"FPS & Renderer:\", fps);\nconsole.log(\"Opening state:\", JSON.stringify(s2.frames, null, 2));\n"}
+
+######## helper "GPU 60 FPS blind playtest of Templu on Beastmaster" source=helper status=completed run=sand-subagent-ee2ba274-0058-ec79-86b2-bc2cd039b561
+[sand-subagent-ee2ba274-0058-ec79-86b2-bc2cd039b561 @ 238]
+### Playtest Status — Aard Voreath Templu (In Progress, Step Limit Reached)
+
+**Live GPU Setup on Beastmaster (`dae99683-f1de-438c-a32f-e62c7b35e330`):**
+- Solved 60 FPS headless WebGL rendering on Beastmaster's NVIDIA RTX 3090 without opening visible desktop windows: Playwright with `--headless=new`, `headless=False`, `--use-gl=angle --use-angle=gl-egl --enable-gpu-rasterization --disable-gpu-vsync`, and `__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json` (benchmarked at **60.1 FPS**).
+- Running single-instance Playwright HTTP controller daemon on Beastmaster at `http://127.0.0.1:19876`.
+- Screenshots are being saved to `/home/patrick/.cache/templu-playtest/screens/` (up to `d1_135_after_turn_6.png`) and console/error logs to `/home/patrick/.cache/templu-playtest/console.log`.
+
+---
+
+### What Was Completed & Found So Far
+
+**Door 1 (`Begin` / Newcomer — In Progress, ~mid-to-late run):**
+- Played blind end-to-end from title screen (`1280×800`, clean session) through:
+  - Opening / outdoor courtyard & Leba sequence (`Stand beside Leba` -> stone circle -> Tetrad).
+  - Bookshop / book & paw-circle sequence.
+  - Tavern ("Happy High Rise") arrival, bar exploration, fireplace circle (`Paw up`, `Left paw up`, `Put down four coins` — "Two hundred pendles", "Where can I find one of those places?").
+- **Current live state (`d1_135_after_turn_6.png`):** Just finished the fireplace circle dialogue; the four hooded cats turned away and Sory'n is facing the tavern exit door (where a white cat in dark robes is standing by the door). Free-roam / exit to the next room is ready to resume immediately on the live daemon (`127.0.0.1:19876`).
+
+**Issues Logged So Far (Door 1):**
+1. **Console 404 Errors (Minor/Major — needs URL identification):** Two `[console.error] Failed to load resource: the server responded with a status of 404 ()` entries recorded in `/home/patrick/.cache/templu-playtest/console.log` during Door 1 (`00:01:50` and `00:02:12`).
+2. **Interaction Trigger Precision (`Stand beside Leba`, Major / Puzzle-Signposting):** Small `0.85m` proximity radius for `[E] Stand beside Leba` made the trigger easy to miss while walking around the row.
+3. **Visual Clipping (Minor-Cosmetic):** In the tavern fireplace scene (`d1_134_coins_dlg_10.png`), the four hooded cats' robes bunch/clip noticeably through the wooden stools when viewed from behind.
+
+---
+
+### What Is Still Left
+1. **Finish Door 1 (Newcomer):** Walk to the white cat / exit door in the tavern and play continuously to Door 1's ending (session is already live at `127.0.0.1:19876`).
+2. **Run Door 2 (Book 1 Reader — `The Furbidden Voyd`):** Fresh browser session (`new_session`), full blind playthrough end-to-end, checking puzzle signposting and zero Book 2 spoilers.
+3. **Run Door 3 (Full Series Reader — `Both` + `The Divergent Path` sanity-check):** Fresh browser session, full playthrough testing backtracking, map/save/resume, canon payoffs, and both endings.
+4. **Mobile Viewport Check (`360×800`, 1.25× large text):** Verify Android Chrome readability/layout, then shut down the Beastmaster Playwright daemon cleanly (keeping at most one browser open and closing cleanly).
+5. **Deliver QA Punch List:**
+   - Copy `/home/patrick/.cache/templu-playtest/screens/` and `console.log` from Beastmaster to `/workspace/playtests/templu-2026-12-27-screens/` and `/workspace/playtests/templu-2026-12-27-console.log`.
+   - Write `/workspace/playtests/templu-2026-12-27.md` with Ship Verdict, Door-by-Door Scorecard, prioritized QA punch list, and Fun & Pacing notes.
+   - Commit and push `playtests/templu-2026-12-27.md` to `pbchrist/templu` on `main` and verify the GitHub blob URL is live.
+   - Load and run `verify-before-done` and attach the `VERIFY:` receipt line.
+
+######## helper "Continue 60 FPS Beastmaster playtest (Door 1 finish → Doors 2–3 + Mobile + Report)" source=helper status=completed run=sand-subagent-83f19116-4bc0-c3ee-61aa-80f9ffedb53b
+[sand-subagent-83f19116-4bc0-c3ee-61aa-80f9ffedb53b @ 323]
+Returning the partial report above as-is so you can dispatch a fresh continuation run with a full step budget to finish Doors 1–3, the mobile check, clean daemon shutdown, and the committed QA punch list.
+
+######## helper "Finish 60 FPS Beastmaster playtest (Door 1 end → Doors 2–3 + Mobile + Commit Report)" source=helper status=completed run=sand-subagent-ec5c5c7f-03cc-169c-92ae-f841b61b517b
+[sand-subagent-ec5c5c7f-03cc-169c-92ae-f841b61b517b @ 234]
+### Playtest Checkpoint Report — Aard Voreath Templu (Door 1 In Progress)
+
+*(Background shell `965589` on Beastmaster exited cleanly with code 0; no errors.)*
+
+**Current State (Beastmaster `dae99683-f1de-438c-a32f-e62c7b35e330`, RTX 3090):**
+- **Playwright HTTP daemon** is running cleanly on `http://127.0.0.1:19876` (`/tmp/templu-playtest/daemon.py`) with **1 single headless Chromium instance** open (strictly obeying the one-browser rule; MacBook Air untouched).
+- **`daemon.py` patches applied:** added `hold_drag`, `set_storage`, and full HTTP `>=400` URL logging (`http_error`) to `/home/patrick/.cache/templu-playtest/console.log`.
+- **Door 1 (`Begin` / Newcomer) active position:** Sory'n is at the **Sable Street corner**, triggered `"SORY'N: Leba?"` → `"Nobody's there. Press [R] to look through the crack."`, pressed `R`, and dragged the crack open to reveal **Leba, Doye, and Chartru'el** in purple robes (`d1_526_crack_dialogue.png`).
+- **Immediate next action for Door 1:** Press `R` to let the crack seal, then head down the road toward the purple wall/archway visible in `d1_523_leba_right.png` and finish Door 1 to its ending.
+
+---
+
+### Completed This Pass
+1. **Diagnosed `d1_418` movement freeze (QA-001):**
+   - Continuous play into `"The street"` degraded FPS from 60.1 to **4.86–6.0 FPS** on an RTX 3090, compounded by tank-style controls (`A`/`D` rotate, `S` backs up) and keyboard focus loss after clicking UI buttons.
+   - **Key update:** On a **fresh load** directly into `"The street"` via `localStorage` resume, FPS returned to **60.47 FPS** — strongly indicating a cross-room Three.js memory/scene leak rather than `"The street"` being inherently heavy.
+2. **Tested Save/Resume (`localStorage["nyandor-game"]`):**
+   - Restored Door 1 save (`"You were at the street. You have met 4 cats."`) and clicked **"Go on"**.
+   - Found **QA-007:** Resuming placed Sory'n back at **Tol Manor doorstep** (`d1_487_go_on.png`, `d1_488_loaded.png`) instead of the saved position in `"The street"`.
+3. **Navigated `"The street"` at 60 FPS to the rift-crack puzzle:**
+   - Verified Tol Manor's front steps block walking onto the porch (`d1_508_up_steps.png`).
+   - Interacted with the carriage (`[E] Ask for a ride` → `"DRIVER: Taken. Next one."`, `d1_515_ask_ride.png`).
+   - Checked Hint (`"It isn't yours. But Leba, Doye and Chartru'el start at the Templu this morning, and they always meet at the corner."`, `d1_509_hint.png`).
+   - Reached the Sable Street corner (`d1_522_around_corner.png`), opened the rift crack with `R`, and dragged it open to reveal the three cats (`d1_524_press_r.png` – `d1_526_crack_dialogue.png`).
+
+---
+
+### Issues Logged So Far (Screenshots in `/home/patrick/.cache/templu-playtest/screens/`)
+- **QA-001 (Critical / P1 — Performance / Leak):** FPS drops from ~60 to **4.86–6.0 FPS** on RTX 3090 during continuous multi-room play into `"The street"`; fresh load into `"The street"` runs at **60.47 FPS**.
+- **QA-002 (Minor–Major / P2 — Console/Network):** `404` resource errors logged in `/home/patrick/.cache/templu-playtest/console.log` (patched daemon will capture exact URLs on next fresh load).
+- **QA-003 (Major / P2 — Controls/UX):** Tank-style controls (`A`/`D` turn ~90° per 1.4s; no strafe) + focus trapping after clicking HUD buttons cause apparent movement freezes.
+- **QA-004 (Major / P2 — Interaction):** Ginger cat `[E]` prompt in the garden failed to trigger dialogue.
+- **QA-005 (Minor / P3 — UI):** `HINT` button overlaps the in-world `"SABLE STREET"` sign during the rift crack view (`d1_524_press_r.png`).
+- **QA-006 (Major / P2 — Signposting):** `"The street"` lacks visual leading toward the corner; `"It isn't yours"` hint is ambiguous until after talking to the carriage driver.
+- **QA-007 (Critical / P1 — Save/Resume):** `"Go on"` from `"The street"` resets Sory'n's position back to Tol Manor doorstep (`d1_487_go_on.png`, `d1_488_loaded.png`).
+- **QA-008 (Minor / P3 — Collision):** Tol Manor front steps block walking up onto the porch (`d1_508_up_steps.png`).
+
+---
+
+### Still Remaining
+1. **Finish Door 1 (`Begin` / Newcomer)** from `d1_526_crack_dialogue.png` to its ending.
+2. **Run Door 2 (`The Furbidden Voyd` / Book 1 Reader)** — fresh session, full blind playthrough, zero Book 2 spoilers.
+3. **Run Door 3 (`Both` / Full Series Reader + sanity-check `The Divergent Path` door)** — fresh session, backtracking, wrong-order actions, map/save/resume, canon payoffs, both endings.
+4. **Mobile Viewport Check (`360×800`, 1.25× large text)** — title screen, door select, HUD, touch controls, modals/dialogue, Room 1 playability.
+5. **Cleanly shut down** the Playwright daemon on Beastmaster and verify zero Chromium processes remain.
+6. **Write, commit, and push** the full QA punch list to `/workspace/playtests/templu-2026-12-27.md` and `pbchrist/templu` (`playtests/templu-2026-12-27.md` on `main`), verify the GitHub blob URL, and run `verify-before-done` with its `VERIFY:` receipt.

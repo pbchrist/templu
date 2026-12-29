@@ -1,0 +1,14 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://pbchrist.github.io",
+      "localStorage": [
+        {
+          "name": "nyandor-game",
+          "value": "{\"now\":{\"v\":2,\"book\":\"both\",\"w\":1,\"place\":\"before\",\"door\":\"\",\"size\":0,\"turns\":0,\"seen\":[],\"solved\":[],\"opened\":[],\"been\":[\"before\"],\"rooms\":{\"before\":{\"act\":\"ground\"}},\"told\":[\"before\"],\"over\":null},\"mark\":{\"v\":2,\"book\":\"both\",\"w\":1,\"place\":\"before\",\"door\":\"\",\"size\":0,\"turns\":0,\"seen\":[],\"solved\":[],\"opened\":[],\"been\":[\"before\"],\"rooms\":{},\"told\":[],\"over\":null}}"
+        }
+      ]
+    }
+  ]
+}

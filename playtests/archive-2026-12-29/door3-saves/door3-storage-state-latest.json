@@ -1,0 +1,14 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "https://pbchrist.github.io",
+      "localStorage": [
+        {
+          "name": "nyandor-game",
+          "value": "{\"now\":{\"v\":2,\"book\":\"both\",\"w\":1,\"place\":\"hall\",\"door\":\"front\",\"size\":0,\"turns\":0,\"seen\":[\"phalyn\",\"hort\",\"tabby\",\"ginger\",\"chartruel\",\"leba\",\"doye\",\"acolyte\",\"syrass\"],\"solved\":[\"before\",\"rock\",\"morning\",\"street\"],\"opened\":[\"1.1:1\"],\"been\":[\"before\",\"rock\",\"manor\",\"street\",\"hall\"],\"rooms\":{\"before\":{\"act\":\"tavern\",\"called\":1,\"knock\":1,\"then\":1},\"manor\":{\"at\":\"go\",\"blank\":1},\"street\":{\"walk\":{\"out\":1,\"hort\":true,\"looked\":false,\"turnedOnce\":false,\"said\":\"corner\",\"road\":1,\"grounds\":1,\"greeted\":true,\"heard\":false,\"asked\":false,\"may\":false,\"rock\":false,\"robe\":false,\"puddle\":false,\"met\":true}},\"hall\":{\"begun\":true,\"pike\":\"mended\",\"learned\":true}},\"told\":[\"before\",\"rock\",\"morning\",\"street\",\"hammer\"],\"over\":null,\"rift\":1},\"mark\":{\"v\":2,\"book\":\"both\",\"w\":1,\"place\":\"hall\",\"door\":\"front\",\"size\":0,\"turns\":0,\"seen\":[\"phalyn\",\"hort\",\"tabby\",\"ginger\",\"chartruel\",\"leba\",\"doye\",\"acolyte\"],\"solved\":[\"before\",\"rock\",\"morning\",\"street\"],\"opened\":[\"1.1:1\"],\"been\":[\"before\",\"rock\",\"manor\",\"street\",\"hall\"],\"rooms\":{\"before\":{\"act\":\"tavern\",\"called\":1,\"knock\":1,\"then\":1},\"manor\":{\"at\":\"go\",\"blank\":1},\"street\":{\"walk\":{\"out\":1,\"hort\":true,\"looked\":false,\"turnedOnce\":false,\"said\":\"corner\",\"road\":1,\"grounds\":1,\"greeted\":true,\"heard\":false,\"asked\":false,\"may\":false,\"rock\":false,\"robe\":false,\"puddle\":false,\"met\":true}}},\"told\":[\"before\",\"rock\",\"morning\",\"street\",\"hammer\"],\"over\":null,\"rift\":1}}"
+        }
+      ]
+    }
+  ]
+}

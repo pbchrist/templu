@@ -1,0 +1,266 @@
+diff --git a/tools/qa_harness/isolated_daemon.py b/tools/qa_harness/isolated_daemon.py
+index b179d0f..792bd8c 100644
+--- a/tools/qa_harness/isolated_daemon.py
++++ b/tools/qa_harness/isolated_daemon.py
+@@ -212,14 +212,12 @@ def build_launch_config(
+     spare = use_spare_gpu()
+     if spare:
+         env["DRI_PRIME"] = "1"
+-        nvidia_icd = Path("/usr/share/vulkan/icd.d/nvidia_icd.json")
+-        if "VK_ICD_FILENAMES" not in env and nvidia_icd.exists():
+-            env["VK_ICD_FILENAMES"] = str(nvidia_icd)
++        env.setdefault("EGL_PLATFORM", "gbm")
++        render_node = os.environ.get("TEMPLU_GPU1_RENDER_NODE", "/dev/dri/renderD129")
+         gpu_args = [
+             "--use-gl=angle",
+-            "--use-angle=vulkan",
+-            "--enable-features=Vulkan",
+-            "--disable-vulkan-surface",
++            "--use-angle=gl-egl",
++            f"--render-node-override={render_node}",
+             "--enable-gpu-rasterization",
+         ]
+     else:
+@@ -269,12 +267,19 @@ class MockBrowserBackend:
+         is_mobile: bool = False,
+         has_touch: bool = False,
+         extra_css: str | None = None,
++        storage_state_path: str | None = None,
+     ) -> None:
+         self.url = "about:blank"
+         self.title = ""
+         self.viewport = (int(width), int(height))
+         self.local_storage = {}
+         self.session_storage = {}
++        if storage_state_path:
++            state = json.loads(Path(storage_state_path).read_text(encoding="utf-8"))
++            for origin in state.get("origins", []):
++                for item in origin.get("localStorage", []):
++                    if isinstance(item, dict) and "name" in item and "value" in item:
++                        self.local_storage[str(item["name"])] = str(item["value"])
+         self.console_events = []
+         self.page_errors = []
+         self.http_errors = []
+@@ -286,7 +291,8 @@ class MockBrowserBackend:
+         t0 = time.perf_counter()
+         self.url = url
+         self.title = "Aard Voreath Templu"
+-        self.local_storage["nyandor-game"] = json.dumps({"now": {"place": "courtyard", "w": 1}})
++        if "nyandor-game" not in self.local_storage:
++            self.local_storage["nyandor-game"] = json.dumps({"now": {"place": "courtyard", "w": 1}})
+         if sleep_s > 0:
+             time.sleep(min(sleep_s, 0.05))
+         return {"load_ms": round((time.perf_counter() - t0) * 1000.0, 3)}
+@@ -360,6 +366,7 @@ class PlaywrightBrowserBackend:
+         self._owner.call(self._start_on_owner)
+         self.ctx = None
+         self.page = None
++        self._cdp = None
+         self.viewport = (1280, 800)
+         self.console_events: list[dict[str, Any]] = []
+         self.page_errors: list[dict[str, Any]] = []
+@@ -403,11 +410,26 @@ class PlaywrightBrowserBackend:
+         # Capture and input remain on the existing Playwright owner thread.
+         return self._dispatch(lambda: drive(
+             command,
+-            lambda: self.page.screenshot(type="png", timeout=650, scale="css"),
++            lambda: self.page.screenshot(type="png", timeout=2000, scale="css"),
+             self.page.keyboard.down, self.page.keyboard.up,
+             lambda seconds: self.page.wait_for_timeout(seconds * 1000),
++            sample_capture=self._fast_motor_sample,
+         ))
+ 
++    def _fast_motor_sample(self) -> bytes:
++        # Fast rendered-viewport pixel read for internal 160x100 motor loop samples;
++        # no DOM, JS, storage, or telemetry access. Bookend evidence stays lossless PNG.
++        if self._cdp is not None:
++            try:
++                res = self._cdp.send(
++                    "Page.captureScreenshot",
++                    {"format": "jpeg", "quality": 45, "optimizeForSpeed": True},
++                )
++                return base64.b64decode(res["data"])
++            except Exception:
++                pass
++        return self.page.screenshot(type="jpeg", quality=45, timeout=650, scale="css")
++
+     def collect_telemetry(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
+         return self._dispatch(lambda: self._impl_collect_telemetry(*args, **kwargs))
+ 
+@@ -419,6 +441,7 @@ class PlaywrightBrowserBackend:
+         is_mobile: bool = False,
+         has_touch: bool = False,
+         extra_css: str | None = None,
++        storage_state_path: str | None = None,
+     ) -> None:
+         if self.ctx:
+             try:
+@@ -430,13 +453,21 @@ class PlaywrightBrowserBackend:
+         self.page_errors = []
+         self.http_errors = []
+         self.request_failed = []
+-        self.ctx = self.browser.new_context(
+-            viewport={"width": int(width), "height": int(height)},
+-            device_scale_factor=device_scale_factor,
+-            is_mobile=is_mobile,
+-            has_touch=has_touch,
+-        )
++        ctx_kwargs: dict[str, Any] = {
++            "viewport": {"width": int(width), "height": int(height)},
++            "device_scale_factor": device_scale_factor,
++            "is_mobile": is_mobile,
++            "has_touch": has_touch,
++        }
++        if storage_state_path:
++            ctx_kwargs["storage_state"] = storage_state_path
++        self._cdp = None
++        self.ctx = self.browser.new_context(**ctx_kwargs)
+         self.page = self.ctx.new_page()
++        try:
++            self._cdp = self.ctx.new_cdp_session(self.page)
++        except Exception:
++            self._cdp = None
+         self.page.on(
+             "console",
+             lambda m: self.console_events.append(
+@@ -621,6 +652,7 @@ class PlaywrightBrowserBackend:
+                 self.ctx.close()
+             except Exception:
+                 pass
++            self._cdp = None
+             self.ctx = None
+             self.page = None
+         try:
+@@ -742,6 +774,14 @@ class IsolatedPlaytestController:
+                 os.chmod(self.player_dir, 0o700)
+                 os.chmod(self.observer_dir, 0o700)
+ 
++                storage_state_path = payload.get("storage_state_path")
++                if storage_state_path is not None:
++                    if not isinstance(storage_state_path, str) or not storage_state_path.strip():
++                        return 400, {"error": "storage_state_path must be a non-empty string"}
++                    ss_path = Path(storage_state_path)
++                    if not ss_path.is_file():
++                        return 400, {"error": f"storage_state_path not found: {storage_state_path}"}
++                    storage_state_path = str(ss_path)
+                 self.backend.reset_context(
+                     width=int(payload.get("width", 1280)),
+                     height=int(payload.get("height", 800)),
+@@ -749,12 +789,14 @@ class IsolatedPlaytestController:
+                     is_mobile=bool(payload.get("is_mobile", False)),
+                     has_touch=bool(payload.get("has_touch", False)),
+                     extra_css=payload.get("extra_css"),
++                    storage_state_path=storage_state_path,
+                 )
+                 meta = {
+                     "run_id": self.run_id,
+                     "lore_background": self.lore_background,
+                     "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                     "viewport": [int(payload.get("width", 1280)), int(payload.get("height", 800))],
++                    "storage_state_restored": bool(storage_state_path),
+                 }
+                 (self.observer_dir / "session_meta.json").write_text(
+                     json.dumps(meta, indent=2) + "\n", encoding="utf-8"
+diff --git a/tools/qa_harness/qa_publisher.py b/tools/qa_harness/qa_publisher.py
+index eff92cb..d638855 100644
+--- a/tools/qa_harness/qa_publisher.py
++++ b/tools/qa_harness/qa_publisher.py
+@@ -225,6 +225,7 @@ class IncrementalQAPublisher:
+         self._wake = threading.Event()
+         self._stop = threading.Event()
+         self._pending: list[dict[str, Any]] = []
++        self._needs_push: bool = False
+         self._last_flush_at = time.monotonic()
+         self.publish_history: list[dict[str, Any]] = []
+         self._worker = threading.Thread(
+@@ -264,10 +265,18 @@ class IncrementalQAPublisher:
+     def flush(self, reason: str = "manual_flush") -> dict[str, Any] | None:
+         with self._lock:
+             if not self._pending:
+-                return None
+-            batch = list(self._pending)
+-            self._pending.clear()
+-            self._last_flush_at = time.monotonic()
++                if not (self.auto_push and self._needs_push):
++                    return None
++                self._last_flush_at = time.monotonic()
++                retry_only = True
++                batch = []
++            else:
++                batch = list(self._pending)
++                self._pending.clear()
++                self._last_flush_at = time.monotonic()
++                retry_only = False
++        if retry_only:
++            return self._retry_push(reason=reason)
+         return self._git_commit_and_push(batch, reason=reason)
+ 
+     def _run_loop(self) -> None:
+@@ -287,6 +296,9 @@ class IncrementalQAPublisher:
+                     elif (time.monotonic() - self._last_flush_at) >= self.batch_interval_s:
+                         should_flush = True
+                         reason = "batch_interval"
++                elif self.auto_push and self._needs_push and (time.monotonic() - self._last_flush_at) >= self.batch_interval_s:
++                    should_flush = True
++                    reason = "retry_push_interval"
+             if should_flush:
+                 self.flush(reason=reason)
+ 
+@@ -327,6 +339,8 @@ class IncrementalQAPublisher:
+             push_res = self._git(*push_args)
+             pushed = push_res.returncode == 0
+             push_err = push_res.stderr.strip()
++            with self._lock:
++                self._needs_push = not pushed
+ 
+         rec = {
+             "ok": (not self.auto_push) or pushed,
+@@ -340,6 +354,26 @@ class IncrementalQAPublisher:
+         self.publish_history.append(rec)
+         return rec
+ 
++    def _retry_push(self, reason: str) -> dict[str, Any]:
++        sha = self._git("rev-parse", "HEAD").stdout.strip()
++        push_args = ["push", self.remote] + ([self.branch] if self.branch else [])
++        push_res = self._git(*push_args)
++        pushed = push_res.returncode == 0
++        push_err = push_res.stderr.strip()
++        with self._lock:
++            self._needs_push = not pushed
++        rec = {
++            "ok": pushed,
++            "reason": f"{reason}_retry_push",
++            "tickets": [],
++            "commit": sha,
++            "pushed": pushed,
++            "push_err": push_err,
++            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
++        }
++        self.publish_history.append(rec)
++        return rec
++
+     def stop(self, flush: bool = True) -> None:
+         self._stop.set()
+         self._wake.set()
+diff --git a/tools/qa_harness/visual_motor.py b/tools/qa_harness/visual_motor.py
+index 4595a73..8bd35fc 100644
+--- a/tools/qa_harness/visual_motor.py
++++ b/tools/qa_harness/visual_motor.py
+@@ -101,7 +101,7 @@ def spatial_motion(before, after):
+     return sum(scores) / len(scores)
+ 
+ 
+-def drive(command, capture, down, up, wait, clock=time.perf_counter):
++def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capture=None):
+     """Run on the browser owner thread. capture() returns only rendered image bytes.
+     Stop on possible stalls, abrupt scene changes, watched-region changes, or budget.
+     Image motion is not proof of traversal; callers must interpret final evidence.
+@@ -134,7 +134,7 @@ def drive(command, capture, down, up, wait, clock=time.perf_counter):
+                             command.sample_ms / 1000 - (clock() - previous_time))))
+             if clock() >= deadline:
+                 break
+-            raw = capture()
++            raw = (sample_capture or capture)()
+             current = thumbnail(raw)
+             now = clock()
+             gap = (now - previous_time) * 1000

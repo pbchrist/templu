@@ -1,0 +1,805 @@
+[
+  {
+    "pair": "motor_000012",
+    "landmark": "arched_wall_niche",
+    "box_first": [
+      0.647,
+      0.077,
+      0.873,
+      0.755
+    ],
+    "box_final": [
+      0.585,
+      0.0,
+      0.877,
+      0.832
+    ]
+  },
+  {
+    "pair": "motor_000012",
+    "landmark": "ornamental_stand",
+    "box_first": [
+      0.697,
+      0.498,
+      0.835,
+      0.735
+    ],
+    "box_final": [
+      0.648,
+      0.465,
+      0.822,
+      0.778
+    ]
+  },
+  {
+    "pair": "motor_000045",
+    "landmark": "arched_wall_niche",
+    "box_first": [
+      0.543,
+      0.123,
+      0.78,
+      0.75
+    ],
+    "box_final": [
+      0.543,
+      0.123,
+      0.78,
+      0.75
+    ]
+  },
+  {
+    "pair": "motor_000045",
+    "landmark": "ornamental_stand",
+    "box_first": [
+      0.595,
+      0.507,
+      0.718,
+      0.738
+    ],
+    "box_final": [
+      0.595,
+      0.507,
+      0.718,
+      0.738
+    ]
+  },
+  {
+    "pair": "motor_000087",
+    "landmark": "wooden_double_door",
+    "box_first": [
+      0.58,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "box_final": [
+      0.58,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000087",
+    "landmark": "central_fluted_pillar",
+    "box_first": [
+      0.35,
+      0.0,
+      0.51,
+      1.0
+    ],
+    "box_final": [
+      0.35,
+      0.0,
+      0.51,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000144",
+    "landmark": "arched_wooden_door",
+    "box_first": [
+      0.495,
+      0.453,
+      0.593,
+      0.742
+    ],
+    "box_final": [
+      0.207,
+      0.43,
+      0.327,
+      0.75
+    ]
+  },
+  {
+    "pair": "motor_000144",
+    "landmark": "center_crystal_alcove",
+    "box_first": [
+      0.65,
+      0.485,
+      0.75,
+      0.687
+    ],
+    "box_final": [
+      0.37,
+      0.49,
+      0.465,
+      0.685
+    ]
+  },
+  {
+    "pair": "motor_000193",
+    "landmark": "arched_wall_niche",
+    "box_first": [
+      0.195,
+      0.173,
+      0.387,
+      0.752
+    ],
+    "box_final": [
+      0.0,
+      0.0,
+      0.255,
+      0.75
+    ]
+  },
+  {
+    "pair": "motor_000193",
+    "landmark": "urn_in_niche",
+    "box_first": [
+      0.268,
+      0.548,
+      0.362,
+      0.718
+    ],
+    "box_final": [
+      0.098,
+      0.49,
+      0.185,
+      0.713
+    ]
+  },
+  {
+    "pair": "motor_000228",
+    "landmark": "volcano_painting",
+    "box_first": [
+      0.813,
+      0.015,
+      1.0,
+      0.463
+    ],
+    "box_final": [
+      0.293,
+      0.012,
+      0.708,
+      0.463
+    ]
+  },
+  {
+    "pair": "motor_000228",
+    "landmark": "stack_of_books",
+    "box_first": [
+      0.771,
+      0.638,
+      0.93,
+      0.78
+    ],
+    "box_final": [
+      0.677,
+      0.658,
+      0.875,
+      0.85
+    ]
+  },
+  {
+    "pair": "motor_000287",
+    "landmark": "arched_wall_niche",
+    "box_first": [
+      0.185,
+      0.1,
+      0.42,
+      0.775
+    ],
+    "box_final": [
+      0.025,
+      0.0,
+      0.345,
+      0.82
+    ]
+  },
+  {
+    "pair": "motor_000287",
+    "landmark": "urn_in_niche",
+    "box_first": [
+      0.267,
+      0.543,
+      0.358,
+      0.735
+    ],
+    "box_final": [
+      0.172,
+      0.495,
+      0.295,
+      0.755
+    ]
+  },
+  {
+    "pair": "motor_000321",
+    "landmark": "arched_wooden_door",
+    "box_first": [
+      0.493,
+      0.383,
+      0.598,
+      0.735
+    ],
+    "box_final": [
+      0.515,
+      0.125,
+      0.78,
+      0.815
+    ]
+  },
+  {
+    "pair": "motor_000321",
+    "landmark": "crystal_alcove_left_of_door",
+    "box_first": [
+      0.31,
+      0.435,
+      0.425,
+      0.66
+    ],
+    "box_final": [
+      0.215,
+      0.33,
+      0.41,
+      0.68
+    ]
+  },
+  {
+    "pair": "motor_000362",
+    "landmark": "arched_wooden_door",
+    "box_first": [
+      0.49,
+      0.305,
+      0.645,
+      0.815
+    ],
+    "box_final": [
+      0.115,
+      0.24,
+      0.35,
+      0.845
+    ]
+  },
+  {
+    "pair": "motor_000362",
+    "landmark": "crystal_display_alcove",
+    "box_first": [
+      0.82,
+      0.0,
+      1.0,
+      0.765
+    ],
+    "box_final": [
+      0.54,
+      0.0,
+      1.0,
+      0.765
+    ]
+  },
+  {
+    "pair": "motor_000385",
+    "landmark": "arched_crystal_alcove",
+    "box_first": [
+      0.43,
+      0.055,
+      0.575,
+      0.92
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000385",
+    "landmark": "wooden_chest",
+    "box_first": [
+      0.52,
+      0.805,
+      0.705,
+      0.995
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000409",
+    "landmark": "scroll_shelving",
+    "box_first": [
+      0.345,
+      0.165,
+      0.565,
+      0.835
+    ],
+    "box_final": [
+      0.08,
+      0.0,
+      0.54,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000409",
+    "landmark": "fluted_pillar",
+    "box_first": [
+      0.68,
+      0.0,
+      0.845,
+      0.89
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000434",
+    "landmark": "library_ladder",
+    "box_first": [
+      0.405,
+      0.0,
+      0.565,
+      0.905
+    ],
+    "box_final": [
+      0.755,
+      0.0,
+      0.955,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000434",
+    "landmark": "left_wall_bookshelf",
+    "box_first": [
+      0.0,
+      0.085,
+      0.205,
+      0.61
+    ],
+    "box_final": [
+      0.0,
+      0.0,
+      0.108,
+      0.72
+    ]
+  },
+  {
+    "pair": "motor_000467",
+    "landmark": "scroll_bookshelf",
+    "box_first": [
+      0.605,
+      0.0,
+      1.0,
+      0.97
+    ],
+    "box_final": [
+      0.535,
+      0.0,
+      1.0,
+      0.68
+    ]
+  },
+  {
+    "pair": "motor_000467",
+    "landmark": "gold_wall_ledge",
+    "box_first": [
+      0.0,
+      0.565,
+      0.52,
+      0.96
+    ],
+    "box_final": [
+      0.195,
+      0.55,
+      0.538,
+      0.65
+    ]
+  },
+  {
+    "pair": "motor_000482",
+    "landmark": "scroll_bookshelf_left_of_gap",
+    "box_first": [
+      0.0,
+      0.0,
+      0.515,
+      0.87
+    ],
+    "box_final": [
+      0.0,
+      0.14,
+      0.275,
+      0.68
+    ]
+  },
+  {
+    "pair": "motor_000482",
+    "landmark": "scroll_bookshelf_right_of_gap",
+    "box_first": [
+      0.58,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "box_final": [
+      0.325,
+      0.0,
+      0.5,
+      0.74
+    ]
+  },
+  {
+    "pair": "motor_000497",
+    "landmark": "pillar_with_wall_lamp",
+    "box_first": [
+      0.335,
+      0.0,
+      0.47,
+      0.86
+    ],
+    "box_final": [
+      0.08,
+      0.0,
+      0.265,
+      0.93
+    ]
+  },
+  {
+    "pair": "motor_000497",
+    "landmark": "wall_corner_pillar",
+    "box_first": [
+      0.82,
+      0.0,
+      0.91,
+      1.0
+    ],
+    "box_final": [
+      0.613,
+      0.0,
+      0.743,
+      0.88
+    ]
+  },
+  {
+    "pair": "motor_000515",
+    "landmark": "pillar_with_wall_lamp",
+    "box_first": [
+      0.03,
+      0.0,
+      0.21,
+      0.85
+    ],
+    "box_final": [
+      0.415,
+      0.0,
+      0.547,
+      0.72
+    ]
+  },
+  {
+    "pair": "motor_000515",
+    "landmark": "wall_corner_pillar",
+    "box_first": [
+      0.565,
+      0.0,
+      0.68,
+      0.96
+    ],
+    "box_final": [
+      0.673,
+      0.0,
+      0.775,
+      0.83
+    ]
+  },
+  {
+    "pair": "motor_000538",
+    "landmark": "pillar_with_wall_sconce",
+    "box_first": [
+      0.395,
+      0.0,
+      0.54,
+      0.92
+    ],
+    "box_final": [
+      0.0,
+      0.0,
+      0.16,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000538",
+    "landmark": "tall_dark_recess",
+    "box_first": [
+      0.605,
+      0.04,
+      0.755,
+      0.7
+    ],
+    "box_final": [
+      0.25,
+      0.0,
+      0.345,
+      0.72
+    ]
+  },
+  {
+    "pair": "motor_000560",
+    "landmark": "framed_wall_art",
+    "box_first": [
+      0.0,
+      0.0,
+      0.43,
+      0.945
+    ],
+    "box_final": [
+      0.0,
+      0.0,
+      0.36,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000560",
+    "landmark": "staircase",
+    "box_first": [
+      0.565,
+      0.535,
+      0.885,
+      0.95
+    ],
+    "box_final": [
+      0.43,
+      0.525,
+      0.705,
+      0.945
+    ]
+  },
+  {
+    "pair": "motor_000582",
+    "landmark": "large_stone_counter",
+    "box_first": [
+      0.315,
+      0.355,
+      0.81,
+      0.82
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000582",
+    "landmark": "hanging_wall_lamp",
+    "box_first": [
+      0.05,
+      0.035,
+      0.22,
+      0.43
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000602",
+    "landmark": "door_under_large_mural",
+    "box_first": [
+      0.605,
+      0.495,
+      0.755,
+      0.72
+    ],
+    "box_final": [
+      0.907,
+      0.29,
+      1.0,
+      0.735
+    ]
+  },
+  {
+    "pair": "motor_000602",
+    "landmark": "small_door_under_bird_mural",
+    "box_first": [
+      0.225,
+      0.545,
+      0.32,
+      0.68
+    ],
+    "box_final": [
+      0.105,
+      0.49,
+      0.245,
+      0.7
+    ]
+  },
+  {
+    "pair": "motor_000622",
+    "landmark": "gold_framed_door",
+    "box_first": [
+      0.955,
+      0.41,
+      1.0,
+      0.705
+    ],
+    "box_final": [
+      0.75,
+      0.315,
+      0.94,
+      0.77
+    ]
+  },
+  {
+    "pair": "motor_000640",
+    "landmark": "stairway_door_frame",
+    "box_first": [
+      0.1,
+      0.075,
+      0.445,
+      0.89
+    ],
+    "box_final": [
+      0.022,
+      0.035,
+      0.403,
+      0.94
+    ]
+  },
+  {
+    "pair": "motor_000640",
+    "landmark": "right_scroll_bookshelf",
+    "box_first": [
+      0.635,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "box_final": [
+      0.585,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000669",
+    "landmark": "right_scroll_bookshelf",
+    "box_first": [
+      0.575,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "box_final": [
+      0.595,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000669",
+    "landmark": "left_staircase",
+    "box_first": [
+      0.0,
+      0.22,
+      0.21,
+      1.0
+    ],
+    "box_final": [
+      0.0,
+      0.45,
+      0.1,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000762",
+    "landmark": "stairway_doorway",
+    "box_first": [
+      0.665,
+      0.195,
+      1.0,
+      0.99
+    ],
+    "box_final": [
+      0.485,
+      0.365,
+      0.935,
+      1.0
+    ]
+  },
+  {
+    "pair": "motor_000762",
+    "landmark": "gold_lintel",
+    "box_first": [
+      0.61,
+      0.055,
+      1.0,
+      0.28
+    ],
+    "box_final": [
+      0.46,
+      0.265,
+      0.805,
+      0.33
+    ]
+  },
+  {
+    "pair": "motor_000823",
+    "landmark": "round_green_tree",
+    "box_first": [
+      0.18,
+      0.145,
+      0.41,
+      0.535
+    ],
+    "box_final": [
+      0.555,
+      0.135,
+      0.73,
+      0.29
+    ]
+  },
+  {
+    "pair": "motor_000823",
+    "landmark": "distant_tower",
+    "box_first": [
+      0.435,
+      0.135,
+      0.495,
+      0.275
+    ],
+    "box_final": [
+      0.903,
+      0.0,
+      0.955,
+      0.095
+    ]
+  },
+  {
+    "pair": "motor_000858",
+    "landmark": "framed_wall_door",
+    "box_first": [
+      0.13,
+      0.165,
+      0.255,
+      0.41
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000858",
+    "landmark": "mossy_rock",
+    "box_first": [
+      0.59,
+      0.33,
+      0.88,
+      1.0
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000881",
+    "landmark": "statue_on_pedestal",
+    "box_first": [
+      0.555,
+      0.25,
+      0.79,
+      0.825
+    ],
+    "box_final": null
+  },
+  {
+    "pair": "motor_000881",
+    "landmark": "building_door",
+    "box_first": [
+      0.827,
+      0.358,
+      0.892,
+      0.527
+    ],
+    "box_final": null
+  }
+]
