@@ -133,3 +133,11 @@ test('loose pike takes precedence over Syrass after the lesson, not before it',(
  const f=vm.runInNewContext('('+s.slice(a,b)+')',ctx);
  assert.equal(f().t,'Syrass');S4.taught=true;assert.equal(f().t,'Give it your weight');assert.equal(f().hold,true);
 });
+test('Manor emergency position recovery runs before physics can clamp away an invalid coordinate',()=>{
+ const s=src('tol-manor'),a=s.indexOf('if(!roof.out&&!busy&&(me.p.y<-4.1'),b=s.indexOf('me.update(dt,w',a);
+ assert.ok(a>0&&b>a);
+ for(const p of [{x:21,y:-5,z:3.1},{x:0,y:0,z:NaN},{x:9,y:0,z:3.1}]){
+  let resets=0;const ctx={roof:{out:false},busy:false,me:{p,place(){resets++}},rig:{snap(){}},PI8:Math.PI};
+  vm.runInNewContext(s.slice(a,b),ctx);assert.equal(resets,p.x===9?0:1);
+ }
+});
