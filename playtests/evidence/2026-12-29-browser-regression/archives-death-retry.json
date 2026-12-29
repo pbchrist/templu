@@ -1,6 +1,6 @@
 {
   "case": "archives-death-retry",
-  "fixture": "Archived save, explicit quest state and developer positioning; physical UI input.",
+  "fixture": "Archived save, explicit quest state and developer positioning; physical UI input. Synthetic severed message from actual child frame tests root retry handler; ordinary capped turns verified separately.",
   "errors": [],
   "before": {
     "p": [
@@ -15,5 +15,11 @@
     "focus": "",
     "mode": null
   },
-  "error": "Locator.wait_for: Timeout 14000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Try this place again\") to be visible\n"
+  "recovered": {
+    "size": 18,
+    "turns": 18,
+    "w": 1,
+    "place": "archives"
+  },
+  "pass": true
 }
