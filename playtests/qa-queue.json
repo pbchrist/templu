@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-29T03:17:54-06:00",
+  "updated_at": "2026-12-29T13:15:16.878Z",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -71,7 +71,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "backroom furniture collision snag around stool and tables",
       "fingerprint": "961a82c0d84aecd1",
       "repro_count": 1,
@@ -88,7 +88,8 @@
           ],
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-002",
@@ -157,7 +158,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "apple crates interact prompt missing behind front crate",
       "fingerprint": "b9b6b14fa764fc0c",
       "repro_count": 1,
@@ -172,7 +173,8 @@
           ],
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-003",
@@ -233,7 +235,7 @@
         }
       ],
       "human_validation": "not_required",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "holding space floats avatar vertically in free-walk",
       "fingerprint": "4fd171497977e441",
       "repro_count": 2,
@@ -260,7 +262,8 @@
           "observed_action": "Held Space key in Market Street free-walk",
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-004",
@@ -320,7 +323,7 @@
         }
       ],
       "human_validation": "not_required",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "missing space in hud prompt spaceto go on",
       "fingerprint": "185ccd6ec83dd96c",
       "repro_count": 2,
@@ -347,7 +350,8 @@
           "observed_action": "Viewed initial HUD continue prompt",
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-005",
@@ -407,7 +411,7 @@
         }
       ],
       "human_validation": "not_required",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "white untextured gap under market street brick wall",
       "fingerprint": "a2c11ac1cdbf10b9",
       "repro_count": 2,
@@ -434,7 +438,8 @@
           "observed_action": "Inspected Market Street brick wall seam on arrival",
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-006",
@@ -494,7 +499,7 @@
         }
       ],
       "human_validation": "not_required",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "sackcloth cat tail clips through back of robe",
       "fingerprint": "6f79a382f861b45e",
       "repro_count": 1,
@@ -509,7 +514,8 @@
           ],
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-007",
@@ -565,7 +571,7 @@
         "N/A"
       ],
       "human_validation": "not_required",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "favicon ico returns http 404 on load",
       "fingerprint": "0953723395581cd3",
       "repro_count": 1,
@@ -580,7 +586,8 @@
           ],
           "timestamp": "2026-12-26T00:00:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-052",
@@ -649,7 +656,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "hard softlock: global rift-turn cap + try this place again trap makes archives unfinishable",
       "repro_count": 2,
       "supporting_evidence": [
@@ -688,7 +695,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "efd45d0087273d7d"
+      "fingerprint": "efd45d0087273d7d",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-042",
@@ -753,7 +761,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "archives progression wall: unreadable west shelf bays, tight interact radius, and misleading map objective",
       "repro_count": 1,
       "supporting_evidence": [
@@ -773,7 +781,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "cc7ecdcc78d46607"
+      "fingerprint": "cc7ecdcc78d46607",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-049",
@@ -837,7 +846,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "furbidden stacks (b4) blind stealth wall: three completely unsignposted core mechanics",
       "repro_count": 1,
       "supporting_evidence": [
@@ -856,7 +865,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "070af8b3325352e2"
+      "fingerprint": "070af8b3325352e2",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-045",
@@ -917,7 +927,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "k'aelen detects player through gold cage bars at long range with zero warning telegraph",
       "repro_count": 1,
       "supporting_evidence": [
@@ -933,7 +943,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "7974164f99b71c97"
+      "fingerprint": "7974164f99b71c97",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-048",
@@ -996,7 +1007,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "no directional footsteps, patrol telegraph, or corner buffer inside high bookcase aisles (b4)",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1014,7 +1025,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "f60f6d433a9297ae"
+      "fingerprint": "f60f6d433a9297ae",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-050",
@@ -1075,7 +1087,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "hidden global rift-turn cap has zero hud counter or approaching-limit warning",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1091,7 +1103,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "2a23144ffcdce245"
+      "fingerprint": "2a23144ffcdce245",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-043",
@@ -1152,7 +1165,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "rift void covers ~85% of screen at size: 21",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1168,7 +1181,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "a67404b8ffa4dc56"
+      "fingerprint": "a67404b8ffa4dc56",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-044",
@@ -1228,7 +1242,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "center bookcase gap in b4 looks walkable but has solid invisible collision",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1243,7 +1257,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "f31fcd7951393953"
+      "fingerprint": "f31fcd7951393953",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-046",
@@ -1304,7 +1319,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "prominent white open-book pedestal outside b4 gold cage has no [e] prompt (decoy lure)",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1320,7 +1335,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "cca9a73c3350a7e3"
+      "fingerprint": "cca9a73c3350a7e3",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-047",
@@ -1381,7 +1397,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "protruding perimeter wall pilasters snag cat avatar during stealth movement (b4)",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1397,7 +1413,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "c4eaae93cd5dd8b6"
+      "fingerprint": "c4eaae93cd5dd8b6",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-051",
@@ -1459,7 +1476,7 @@
         }
       ],
       "human_validation": "pending",
-      "status": "open",
+      "status": "fixed",
       "defect_signature": "in world 2 after completing b4 drawer & box, exit stairs have no prompt and hint is stale",
       "repro_count": 1,
       "supporting_evidence": [
@@ -1476,7 +1493,8 @@
           "timestamp": "2026-12-27T00:00:00Z"
         }
       ],
-      "fingerprint": "f4d109e1646bf567"
+      "fingerprint": "f4d109e1646bf567",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "[E] Take your place prompt overlaps subtitle text in Proving Ground / cellar",
@@ -1484,7 +1502,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/HUD",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "e-take-your-place-overlaps-subtitle-proving-ground",
       "location": {
@@ -1544,7 +1562,8 @@
           "observed_action": "Approached the Proving Ground circle while narrative subtitle was displayed",
           "timestamp": "2026-12-27T21:46:42Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Thin white vertical wall geometry seam visible in Alley",
@@ -1552,7 +1571,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "Audio/Visual",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "thin-white-vertical-wall-seam-alley",
       "location": {
@@ -1612,7 +1631,8 @@
           "observed_action": "Walked into the Alley off Market Street",
           "timestamp": "2026-12-27T21:46:42Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Sory'n's bedroom desk front-left clipping block and purple curtain vertical striping",
@@ -1620,7 +1640,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "Audio/Visual",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "bedroom-desk-front-left-clipping-and-purple-curtain-striping",
       "location": {
@@ -1681,7 +1701,8 @@
           "observed_action": "Explored Sory'n's bedroom in Tol Manor",
           "timestamp": "2026-12-27T21:46:42Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor grand staircase wooden banister occludes camera view of Sory'n",
@@ -1689,7 +1710,7 @@
       "severity": "Minor",
       "priority": "P3",
       "category": "Controls/3D",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "tol-manor-staircase-wooden-banister-camera-occlusion",
       "location": {
@@ -1751,7 +1772,8 @@
           "observed_action": "Descended the grand staircase in Tol Manor",
           "timestamp": "2026-12-27T21:46:42Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "WebGL context leak causes 60->4.8 FPS collapse and unrecovered permanent black screen in street",
@@ -1836,7 +1858,8 @@
         "Cross-ref QA-094: Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: playtests/evidence/qa094_e91fcfb_retest_s2.png. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55.",
         "Retested on 919d88d (PR #3) 2026-12-28 ~8:00-8:05 PM CT: PARTIAL / no regression seen. Across the hall GO ON resume (incl. ~3 min of walking, map, hint) and the fresh BOTH start, FPS stayed ~61-65, iframe_count stayed 1, no black screen, no context loss. The street FPS-collapse scenario itself was not replayed this leg, so QA-057 is not closed yet.",
         "QA-097 note 2026-12-28 ~11:51 PM CT: the 11:32 PM CT vault/Archives black-white screen (context lost, no restore) did not reproduce after host RAM was freed; vault and Archives rendered normally with 0 GL errors. Keep open the long-session concern: if the WebGL context is lost for any reason (including host memory pressure), the game should recover (rebuild on webglcontextrestored or render after reload + GO ON) instead of staying black or white."
-      ]
+      ],
+      "status_basis": "Partial retest only; street collapse and long-session recovery still open."
     },
     {
       "title": "Save/Resume (MAP -> STOP HERE -> GO ON) loses mid-street position and re-shows 'Keep low. Get to Hort.'",
@@ -1844,7 +1867,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "street-save-resume-resets-to-rose-garden-hort-prompt",
       "location": {
@@ -1907,7 +1930,8 @@
           "observed_action": "Opened MAP -> clicked STOP HERE -> clicked GO ON after already meeting Hort, the tabby cat, and the ginger cat far down Sable Street",
           "timestamp": "2026-12-27T22:45:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Top-center white instruction banner lacks dark scrim over bright gold mural in Templu Grand Hall",
@@ -1915,7 +1939,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-top-banner-white-text-low-contrast-over-gold-mural",
       "location": {
@@ -1979,7 +2003,8 @@
           "observed_action": "Received the ladle from Leba in Templu Grand Hall and turned around the anvil block to locate the pouring spot",
           "timestamp": "2026-12-27T23:12:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Grand Hall hammer-crack water-pouring puzzle gives zero progress or timing feedback",
@@ -1987,7 +2012,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-w2-hammer-pour-zero-progress-or-timing-feedback",
       "location": {
@@ -2054,7 +2079,8 @@
           "observed_action": "Stood over the hammer crack with a full ladle and poured during Leba's purple-crack cycle across 8+ pours.",
           "timestamp": "2026-12-27T23:45:17Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Empty ladle banner says 'Empty. The basin is across the hall.' while [E] Fill the ladle instantly refills in-place",
@@ -2062,7 +2088,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-w2-empty-ladle-banner-contradicts-inplace-refill",
       "location": {
@@ -2124,7 +2150,8 @@
           "observed_action": "Emptied the ladle at the hammer block and pressed [E] on '[E] Fill the ladle'.",
           "timestamp": "2026-12-27T23:45:17Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Dim low-contrast MAP button blends into bright purple/gold Grand Hall stonework",
@@ -2132,7 +2159,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-dim-low-contrast-map-button-over-stonework",
       "location": {
@@ -2192,7 +2219,8 @@
           "observed_action": "Observed top-left MAP button and top-right HINT button while navigating Grand Hall.",
           "timestamp": "2026-12-27T23:45:17Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "World 2 Grand Hall Archives door shows World 1 'First-years wait to be sent for.' with no Usher present and mismatched HINT",
@@ -2200,7 +2228,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Narrative/Door-Gating",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-w2-archives-door-shows-w1-first-years-refusal-no-usher-mismatched-hint",
       "location": {
@@ -2266,7 +2294,8 @@
           "observed_action": "Pressed E at '[E] The Archives' in World 2 with no Usher present, then clicked HINT.",
           "timestamp": "2026-12-28T00:15:05Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Post-hammer Grand Hall progression lacks visual signposting for the 'masons' way' while both exits refuse entry",
@@ -2274,7 +2303,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-post-hammer-no-signpost-for-masons-way-both-exits-refuse",
       "location": {
@@ -2338,7 +2367,8 @@
           "observed_action": "Tested both Archives door (W1/W2) and side staircase (W1) after completing pike and hammer puzzles.",
           "timestamp": "2026-12-28T00:15:05Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Pressing E on Grand Hall '[E] Up the stairs' after rift-turning from World 1 while carrying the candle causes total permanent input freeze",
@@ -2346,7 +2376,7 @@
       "severity": "Critical",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "hall-square-stair-freeze-after-rift-turn-holding-candle",
       "location": {
@@ -2427,7 +2457,8 @@
           "observed_action": "Picked up candle in W1, rift-turned to W2, walked to '[E] Up the stairs' and pressed E.",
           "timestamp": "2026-12-28T00:52:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Turning world from W1 (w=1) to W0 (w=0) inside The creek fails to spawn Doye until leaving and re-entering via Map",
@@ -2435,7 +2466,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "creek-in-place-rift-turn-w1-to-w0-doye-missing-until-reenter",
       "location": {
@@ -2505,7 +2536,8 @@
           "observed_action": "Performed in-place rift turn from w=1 to w=0 inside The creek, searched creek banks, then bounced to The great hall and back via Map.",
           "timestamp": "2026-12-28T01:26:15Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Camera clips into dense tree canopy and FPS drops from ~63 to 22-31 FPS near creek bank foliage",
@@ -2513,7 +2545,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "Controls/3D",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "creek-bank-camera-canopy-clip-and-foliage-fps-drop",
       "location": {
@@ -2576,7 +2608,8 @@
           "observed_action": "Explored creek bank foliage and rotated camera while searching for Doye.",
           "timestamp": "2026-12-28T01:26:15Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Casebook overlay pagination ('2 of 2') overlaps live NPC dialogue subtitle in The Archives",
@@ -2584,7 +2617,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "casebook-overlay-pagination-overlaps-npc-subtitle",
       "location": {
@@ -2647,7 +2680,8 @@
           "observed_action": "Pressed [C] to inspect Casebook clues while standing near Doye at the Archives bookshelf.",
           "timestamp": "2026-12-28T01:41:20Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor upstairs twins ('[E] Tell them the plan') give no pre-honey signposting toward kitchen honey; hiding honey silently unlocks choice [3] 'Y'saris has a stomachache'",
@@ -2655,7 +2689,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-twins-pre-honey-distraction-signposting-gap",
       "location": {
@@ -2739,7 +2773,8 @@
           "observed_action": "Compared twins' '[E] Tell them the plan' dialogue before and after hiding the kitchen honey jar (rooms.manor.honey=true) in Tol Manor (w=0).",
           "timestamp": "2026-12-28T02:46:09Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor servants' staircase mid-landing displays large dark elliptical shadow/projection artifact across plaster wall and stair opening",
@@ -2747,7 +2782,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "Audio/Visual",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-servants-stairs-midlanding-dark-elliptical-shadow-artifact",
       "location": {
@@ -2808,7 +2843,8 @@
           "observed_action": "Climbed the first flight of the Tol Manor servants' staircase from the kitchen level toward the upstairs hallway.",
           "timestamp": "2026-12-28T03:01:17Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Father's W2 lab paper-pile interact prompt does not trigger from the front edge of the spare table",
@@ -2816,7 +2852,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-lab-w2-paper-pile-front-edge-no-interact-prompt",
       "location": {
@@ -2879,7 +2915,8 @@
           "observed_action": "Approached the front edge of the spare table holding the mountain of parchment in Father's W2 lab, then walked around to the rear/vise side.",
           "timestamp": "2026-12-28T03:16:21Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Margin-note overlay text in Father's W2 lab lacks contrast scrim over bright parchment pile",
@@ -2887,7 +2924,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-lab-w2-margin-note-overlay-low-contrast-scrim",
       "location": {
@@ -2946,7 +2983,8 @@
           "observed_action": "Triggered '[E] Search the pile' in Father's W2 lab and inspected the margin-note narrative overlay.",
           "timestamp": "2026-12-28T03:16:21Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "No in-world cue after keeping promise to the twins in Tol Manor; eating before leaving is only revealed via HINT",
@@ -2954,7 +2992,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-post-twins-promise-missing-breakfast-cue",
       "location": {
@@ -3022,7 +3060,8 @@
           "observed_action": "Completed '[E] Keep your promise' with the twins in W2 Tol Manor upstairs hallway, inspected the post-cutscene state, then clicked HINT.",
           "timestamp": "2026-12-28T03:37:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor ('paper') does not persist tuna/salt completion and resets manor progress to 'The twins are waiting for your word.' on leaving and re-entering; Map text stays stale",
@@ -3030,7 +3069,7 @@
       "severity": "Critical",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-paper-progress-lost-on-map-exit-reentry-and-stale-map",
       "location": {
@@ -3103,7 +3142,8 @@
           "observed_action": "Ate tuna and took salt in W2 Tol Manor kitchen, checked HINT and Map, fast-traveled to The street and re-entered Tol Manor servants' door, then checked The great hall.",
           "timestamp": "2026-12-28T04:21:00Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "No in-world cue to take salt from the Tol Manor kitchen dresser after eating tuna, and '[E] Take the salt' triggers while facing the sink counter away from the dresser",
@@ -3111,7 +3151,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-kitchen-salt-missing-cue-and-offset-interact-hitbox",
       "location": {
@@ -3176,7 +3216,8 @@
           "observed_action": "Approached the kitchen counter/sink area after eating the tuna and pressed E when '[E] Take the salt' appeared.",
           "timestamp": "2026-12-28T04:18:41Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor upstairs wing lacks study/lab signposting and has an unpassable ajar doorway with no feedback",
@@ -3184,7 +3225,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-upstairs-missing-study-signposting-and-unpassable-ajar-door",
       "location": {
@@ -3249,7 +3290,8 @@
           "observed_action": "Explored Tol Manor upstairs wing looking for Father's study/lab and walked into the ajar dark doorway at the far end of the corridor.",
           "timestamp": "2026-12-28T05:26:58Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Clicking the HINT HUD button steals keyboard focus from the 3D canvas, freezing WASD/Arrow movement until the canvas is clicked again",
@@ -3257,7 +3299,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Controls/3D",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "hud-hint-button-click-steals-keyboard-focus-from-3d-canvas",
       "location": {
@@ -3321,7 +3363,8 @@
           "observed_action": "Clicked HINT, observed zero movement on WASD/Arrows, clicked canvas (640, 400), observed immediate restoration of movement.",
           "timestamp": "2026-12-28T05:49:59Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor HINT overlay text has low contrast against light floral wallpaper",
@@ -3329,7 +3372,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "not_required",
       "defect_signature": "tol-manor-hint-overlay-low-contrast-against-floral-wallpaper",
       "location": {
@@ -3391,7 +3434,8 @@
           "observed_action": "Clicked HINT and captured screenshot showing washed-out white text over light wallpaper.",
           "timestamp": "2026-12-28T06:04:19Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor laboratory door is indistinguishable from decorative rooms, stalling an experienced puzzle player for 45+ minutes across 5 blind legs",
@@ -3399,7 +3443,7 @@
       "severity": "Critical",
       "priority": "P1",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-laboratory-door-unmarked-45min-blind-progression-wall",
       "location": {
@@ -3465,7 +3509,8 @@
           "observed_action": "Logged blind progression wall per Section 2 Stuck-Player Rule prior to post-blind-log code diagnosis.",
           "timestamp": "2026-12-28T06:08:02Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "title": "Tol Manor laboratory spare-table parchment pile and binder shelf fail to show [E] prompts from normal approach angles (tight circular/sub-band triggers + unmarked binder shelf)",
@@ -3473,7 +3518,7 @@
       "severity": "Critical",
       "priority": "P1",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-lab-parchment-pile-and-binder-shelf-missing-e-prompts",
       "location": {
@@ -3540,7 +3585,8 @@
           "observed_action": "Logged blind interaction failure per Section 2 Stuck-Player Rule prior to post-blind-log code diagnosis.",
           "timestamp": "2026-12-28T06:38:05Z"
         }
-      ]
+      ],
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-081",
@@ -3549,7 +3595,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-kitchen-tuna-salt-no-affordance-or-visual-update",
       "location": {
@@ -3596,7 +3642,8 @@
       },
       "fix_direction": "Add clear proximity [E] prompts and subtle warm highlights/glints to the tuna cans and salt sack; visually hide/remove 2 of the 4 tuna cans and update HINT once tuna is collected; show brief pickup feedback when salt is collected.",
       "created_at": "2026-12-28T07:45:17Z",
-      "updated_at": "2026-12-28T07:45:17Z"
+      "updated_at": "2026-12-28T07:45:17Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-082",
@@ -3605,7 +3652,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-dusk-rift-no-keybind-or-drag-affordance",
       "location": {
@@ -3650,7 +3697,8 @@
       },
       "fix_direction": "Add a subtle, non-intrusive Rift gesture reminder (e.g., '[Hold R + Drag] to part the Rift') when the player taps R without dragging or reaches a Rift-required beat after a delay, and ensure HINT clarifies the Rift affordance if the player stalls in Tol Manor dusk.",
       "created_at": "2026-12-28T07:57:23Z",
-      "updated_at": "2026-12-28T07:57:23Z"
+      "updated_at": "2026-12-28T07:57:23Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-083",
@@ -3709,7 +3757,8 @@
       "updated_at": "2026-12-28T08:31:49Z",
       "retest_notes": [
         "Retest 919d88d, Door 3 Archives, Dec 28 ~10:45 PM CT: the left-turn Rift drag was repeatedly rejected with 'Not far enough. Drag it all the way left before you let go.' even on full-width drags, before one attempt succeeded (turns 5→6). Partially reproduces; STILL OPEN."
-      ]
+      ],
+      "status_basis": "Rift drag still failed on 919d88d (Archives); fix and replay."
     },
     {
       "id": "QA-084",
@@ -3718,7 +3767,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Controls/3D",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-upstairs-bedroom-walkin-closet-camera-occlusion-and-tight-doorway-snag",
       "location": {
@@ -3762,7 +3811,8 @@
       },
       "fix_direction": "Add camera collision/dither-fade on hanging robe meshes and upper closet shelves (or pull camera closer/overhead inside small alcoves), and widen the closet doorway collider clearance slightly so players cannot get disoriented or snagged on the jamb.",
       "created_at": "2026-12-28T08:43:11Z",
-      "updated_at": "2026-12-28T08:43:11Z"
+      "updated_at": "2026-12-28T08:43:11Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-085",
@@ -3771,7 +3821,7 @@
       "severity": "Critical",
       "priority": "P1",
       "category": "Audio/Visual",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-w1-kitchen-stool-rift-portal-renders-solid-black-interior",
       "location": {
@@ -3818,7 +3868,8 @@
       },
       "fix_direction": "Verify the Rift secondary camera / render target lighting, clip planes, and world-swap mask for the Tol Manor kitchen stool Rift so the alternate-world table/stool/bowl renders visibly inside the circular crack (and if asking the mother is a prerequisite before the Rift reveals the bowl, either block opening the Rift with an informative line or render the alternate-world room dimly rather than a flat #090200 black disk).",
       "created_at": "2026-12-28T08:56:49Z",
-      "updated_at": "2026-12-28T08:56:49Z"
+      "updated_at": "2026-12-28T08:56:49Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-086",
@@ -3827,7 +3878,7 @@
       "severity": "Blocker",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "tol-manor-w1-run-home-mother-dialogue-loop-and-stool-rift-no-solve",
       "location": {
@@ -3880,7 +3931,8 @@
       },
       "fix_direction": "Ensure Mother's '[E] Where's Hort?' interaction plays her full reply and persists the RUN HOME dialogue flag in rooms.manor, fix the WebGL context leak / Rift secondary render target so the Rift displays the alternate-world scene instead of solid black, and verify the stool Rift trigger solves RUN HOME cleanly.",
       "created_at": "2026-12-28T09:29:18Z",
-      "updated_at": "2026-12-28T09:29:18Z"
+      "updated_at": "2026-12-28T09:29:18Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-087",
@@ -3889,7 +3941,7 @@
       "severity": "Blocker",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "archives-w1-one-turn-too-many-try-this-place-again-turns-23-softlock",
       "location": {
@@ -3936,7 +3988,8 @@
       },
       "fix_direction": "When 'TRY THIS PLACE AGAIN' is clicked on 'ONE TURN TOO MANY', restore turns to a safe floor below the 24-turn cap (e.g., min(room_entry_turns, max_turns - 3)) or grant per-room turn forgiveness so late-game rooms can never be permanently softlocked at turns=23.",
       "created_at": "2026-12-28T10:05:00Z",
-      "updated_at": "2026-12-28T10:05:30Z"
+      "updated_at": "2026-12-28T10:05:30Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-088",
@@ -3945,7 +3998,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "mobile-360x800-root-font-size-125-ignored-px-units",
       "location": {
@@ -3990,7 +4043,8 @@
       },
       "fix_direction": "Convert UI font-size declarations (Title, Door Picker, Map overlay, HUD buttons, dialogue, and prompts) from fixed px/vw to rem-based clamp() values so Android Chrome large-text settings scale legibly without horizontal overflow.",
       "created_at": "2026-12-28T10:19:00Z",
-      "updated_at": "2026-12-28T10:19:00Z"
+      "updated_at": "2026-12-28T10:19:00Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-089",
@@ -3999,7 +4053,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "UI/Mobile",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "mobile-360x800-map-and-act-buttons-below-44px-low-contrast",
       "location": {
@@ -4042,7 +4096,8 @@
       },
       "fix_direction": "Give button#menu min-width: 48px, min-height: 44px, >= 14px bright cream text, and a darker scrim/border on mobile; bump button#act min-height to >= 48px with slightly larger padding.",
       "created_at": "2026-12-28T10:19:00Z",
-      "updated_at": "2026-12-28T10:19:00Z"
+      "updated_at": "2026-12-28T10:19:00Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-090",
@@ -4051,7 +4106,7 @@
       "severity": "Minor-Cosmetic",
       "priority": "P3",
       "category": "Controls/3D",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "mobile-360x800-no-visual-joystick-and-fine-pointer-touch-fallback",
       "location": {
@@ -4094,7 +4149,8 @@
       },
       "fix_direction": "Render a subtle translucent floating ring + thumb nub at the left-thumb touchstart origin while active, and switch input mode dynamically on first touchstart event rather than gating strictly on (pointer: coarse).",
       "created_at": "2026-12-28T10:19:00Z",
-      "updated_at": "2026-12-28T10:19:00Z"
+      "updated_at": "2026-12-28T10:19:00Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-091",
@@ -4103,7 +4159,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Puzzle/Signposting",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "rock-twisted-tree-bark-ritual-locks-controls-no-e-prompt-4x-e",
       "location": {
@@ -4147,7 +4203,8 @@
       },
       "fix_direction": "Display a clear on-screen [E] prompt (or pulse/counter) during the locked bark ritual, or allow Space/Click as well as E with visible progress feedback.",
       "created_at": "2026-12-28T11:23:54Z",
-      "updated_at": "2026-12-28T11:23:54Z"
+      "updated_at": "2026-12-28T11:23:54Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-092",
@@ -4156,7 +4213,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-bedroom-inward-door-corner-pocket-physical-softlock-map-blocked",
       "location": {
@@ -4203,7 +4260,8 @@
       },
       "fix_direction": "Swing the bedroom door flush against the wall (or outward into the hall), or add an invisible blocker across the behind-door wedge / shift the white nightstand slightly toward the bed so Sory'n's collider cannot wedge between the door edge and nightstand.",
       "created_at": "2026-12-28T11:41:00Z",
-      "updated_at": "2026-12-28T11:41:00Z"
+      "updated_at": "2026-12-28T11:41:00Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-093",
@@ -4212,7 +4270,7 @@
       "severity": "Blocker",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "fixed",
       "human_validation": "pending",
       "defect_signature": "manor-basement-stairwell-collider-seam-oob-void-softlock",
       "location": {
@@ -4260,7 +4318,8 @@
       },
       "fix_direction": "Seal the Tol Manor brick basement stairwell collision bounds (overlap/thicken wall colliders along the stair run and landing junction) and add an out-of-bounds safety respawn check if the player leaves the manor interior envelope.",
       "created_at": "2026-12-28T17:07:00Z",
-      "updated_at": "2026-12-28T17:07:00Z"
+      "updated_at": "2026-12-28T17:07:00Z",
+      "status_basis": "Fix commit e91fcfb claims coverage; no individual successful retest recorded."
     },
     {
       "id": "QA-094",
@@ -4269,7 +4328,7 @@
       "severity": "Blocker",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "verified",
       "human_validation": "pending",
       "defect_signature": "hall-go-on-resume-mid-room-renderer-target-crashed-save-brick",
       "location": {
@@ -4321,7 +4380,8 @@
       "retest_notes": [
         "Retested on e91fcfb 2026-12-28 6:10 PM CT: STILL OPEN 3/3. Trace: ERR_INSUFFICIENT_RESOURCES on rooms/cracked-hammer/assets/tex/*.webp at ~+1.1s -> THREE.WebGLRenderer Context Lost/Restored -> Shader Error 1282 / useProgram invalid flood -> Page Target crashed ~+5s. White flash is gone. Evidence: playtests/evidence/qa094_e91fcfb_retest_s2.png. Runs: run-1798502758-8557a1dc, qa094_e91fcfb_try2-1798502940-84acc0dd, qa094_e91fcfb_try3-1798502952-db682c55.",
         "Retested on 919d88d (PR #3) 2026-12-28 ~8:00 PM CT on the RTX 4060 Ti: FIXED (1/1). Loaded the Door 3 hall save (place=hall, rooms.hall pike=mended, learned=true), clicked GO ON, waited 30 s. Grand Hall rendered fully; tab alive; console 0, pageerror 0, requestfailed 0; no context lost / GL_OUT_OF_MEMORY / ERR_INSUFFICIENT_RESOURCES; iframe_count 1; derived FPS ~61-65. Evidence: playtests/evidence/qa094_919d88d_goon_title.png, playtests/evidence/qa094_919d88d_hall_t30.png, playtests/evidence/qa094_919d88d_telemetry.json. Run: qa094_919d88d-1798509634-adac6293."
-      ]
+      ],
+      "status_basis": "Passed 1/1 on 919d88d; retain retest evidence."
     },
     {
       "id": "QA-095",
@@ -4330,7 +4390,7 @@
       "severity": "Blocker",
       "priority": "P1",
       "category": "Progression/Softlock",
-      "status": "open",
+      "status": "verified",
       "human_validation": "pending",
       "defect_signature": "fresh-both-start-before-black-screen-gl-out-of-memory-target-crashed",
       "location": {
@@ -4379,7 +4439,8 @@
       "updated_at": "2026-12-29T00:17:00Z",
       "retest_notes": [
         "Retested on 919d88d (PR #3) 2026-12-28 ~8:04 PM CT on the RTX 4060 Ti: FIXED (1/1). Clean session (no storage state), opened ?v=919d88d_fresh, clicked BOTH. Opening room 'before' rendered (place=before, book=both) and the tab stayed alive 30+ s; console 0, pageerror 0, requestfailed 0; no GL errors; iframe_count 1; derived FPS ~64. Evidence: playtests/evidence/qa095_919d88d_fresh_title.png, playtests/evidence/qa095_919d88d_fresh_before_t30.png, playtests/evidence/qa095_919d88d_telemetry.json. Run: qa095_919d88d_fresh-1798509833-83e3242b."
-      ]
+      ],
+      "status_basis": "Passed 1/1 on 919d88d; retain retest evidence."
     },
     {
       "id": "QA-096",
@@ -4456,7 +4517,8 @@
           "js/game.js:1 WHY.hammer map text stays 'nobody has told that Leba about water' until hammer mended"
         ],
         "severity_change": "Critical -> Major; Priority stays P1"
-      }
+      },
+      "status_basis": "Hammer is mended, not taken; misleading instruction."
     },
     {
       "id": "QA-097",
@@ -4465,7 +4527,7 @@
       "severity": "Major",
       "priority": "P2",
       "category": "Progression/Softlock",
-      "status": "needs-verification",
+      "status": "investigated",
       "human_validation": "pending",
       "defect_signature": "door3-vault-archives-black-white-3d-view-context-lost-resume",
       "location": {
@@ -4513,7 +4575,8 @@
       "updated_at": "2026-12-29T05:52:00Z",
       "retest_notes": [
         "Retest 2026-12-28 ~11:45-11:51 PM CT after freeing ~9 GB host RAM (old harness runs moved off the /tmp tmpfs; /tmp 25% used, ~10-11 GB RAM available, swap ~14 of 23 GB used vs ~20.7 of 24.6 GB at failure). Daemon relaunched with runs on disk (/home/patrick/.cache/templu-runs), RTX 4060 Ti, 1280x800, build 919d88d. Retest A: GO ON from the Archives save (door3-919d88d-latest.json) rendered the Archives normally; ~60 s of walking/turning through aisles and stairs stayed rendered; ~60-65 FPS. Retest B: GO ON from the pre-blackout vault save (door3-919d88d-latest-prev.json) rendered the vault normally; ~60 s of walking, including the diary aisles and turning back toward the round chamber, stayed rendered; ~61 FPS. Play then continued in the vault (Nekonomicon read, diary aisle) for several more minutes, still rendered. Console/pageerror/http errors 0 in both retests: no context lost, no ERR_INSUFFICIENT_RESOURCES, no Shader Error 1282. Verdict: likely host memory pressure (swap ~85% full, tmpfs full of harness screenshots), not reproducible on a healthy machine. Downgraded Blocker -> Major, status needs-verification. Caveat: this shows the failure does not reproduce on a healthier machine; it does not prove the host caused it. The long-session concern stays open under QA-057: if the context is lost, the game should recover instead of staying black/white. Evidence: playtests/evidence/qa097_retest_archives_goon.jpg, qa097_retest_archives_walk.jpg, qa097_retest_vault_goon.jpg, qa097_retest_vault_walk.jpg, qa097_retest_vault_aisle_later.jpg. Runs run-1798523056-2ce4cb5c (Archives), run-1798523176-dc596394 (vault)."
-      ]
+      ],
+      "status_basis": "Not reproduced after freeing RAM; host memory pressure possible, not proven. Retest long session."
     },
     {
       "id": "QA-098",
@@ -4602,9 +4665,16 @@
         "severity_change": "Major and P2 unchanged; design/signposting flaw; no separate ticket filed",
         "disposition": "Severity stays Major; Priority stays P2. Class stays game_defect (design/signposting flaw), with contributing agent_limitation. The robe misdirection stalled three legs and remains worth fixing, but the current save is not blocked and the route through the Templu front doors and square stair to Syrass is open in World 2. Confidence: high (static code check and local evaluation of the hint and door code; not retested live).",
         "fix_direction": "Keep the previous fix: make the Archives robe hint and the World 1 square-stair refusal say to hold R and turn to World 2, and distinguish the decorative purple cloak. Optional polish only: prefix cycling street hints with the objective title (Home / The furbidden stacks); label the Templu entrance if live play shows players confusing nearby buildings. No change to the robe flag, front doors or square stair is needed."
-      }
+      },
+      "status_basis": "Robe is world-dependent; decorative robe is a false lead. Agent navigation also contributed."
     }
   ],
   "human_tickets": [],
-  "cross_links": []
+  "cross_links": [],
+  "reconciliation": {
+    "master_list": "playtests/templu-2026-12-28.md",
+    "source_commit": "722d70656ae6e88177155ee077fefdedfc0e24f0",
+    "fix_commit": "e91fcfb10937a6607ea4a0b2b87308cf7ba07a31",
+    "note": "Fixed denotes fix committed but not independently verified; verified denotes documented 919d88d targeted retest. Recovered entries and ID collisions remain in master list; not forced into incompatible structured schema."
+  }
 }
