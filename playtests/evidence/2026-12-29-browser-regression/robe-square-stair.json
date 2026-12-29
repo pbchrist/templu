@@ -1,0 +1,71 @@
+{
+  "case": "robe-square-stair",
+  "fixture": "Archived save, explicit quest state and developer positioning; physical UI input.",
+  "errors": [],
+  "entry": {
+    "p": [
+      0,
+      0,
+      8.7
+    ],
+    "w": 0,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "gate": {
+    "p": [
+      -13.7,
+      0,
+      0
+    ],
+    "w": 0,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "blocked_hint": {
+    "p": [
+      -13.7,
+      0,
+      0
+    ],
+    "w": 0,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "turned": {
+    "p": [
+      -11,
+      0,
+      2
+    ],
+    "w": 1,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "unlocked_gate": {
+    "p": [
+      -13.7,
+      0,
+      0
+    ],
+    "w": 1,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "error": "Page.wait_for_function: Timeout 35000ms exceeded."
+}

@@ -1,0 +1,19 @@
+{
+  "case": "archives-death-retry",
+  "fixture": "Archived save, explicit quest state and developer positioning; physical UI input.",
+  "errors": [],
+  "before": {
+    "p": [
+      0,
+      0,
+      6.1
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Up to the great hall",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "error": "Locator.wait_for: Timeout 14000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Try this place again\") to be visible\n"
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "before",
+  "errors": [],
+  "fixture": "Archived Manor stage-five save, both food pickups recorded before supper checkpoint; developer positioned at kitchen after resume.",
+  "resume": {
+    "q": "food",
+    "night": true,
+    "fed": {
+      "tuna": true,
+      "salt": true
+    },
+    "shut": "Not yet.",
+    "paid": true,
+    "offer": "Go out",
+    "father": false,
+    "hint": "You leave tonight. Get tuna and salt from the kitchen."
+  },
+  "kitchen": {
+    "q": "food",
+    "night": true,
+    "fed": {
+      "tuna": true,
+      "salt": true
+    },
+    "shut": "Not yet.",
+    "paid": true,
+    "offer": null,
+    "father": false,
+    "hint": "You leave tonight. Get tuna and salt from the kitchen."
+  }
+}
