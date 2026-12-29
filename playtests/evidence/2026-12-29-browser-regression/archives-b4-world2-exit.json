@@ -1,0 +1,19 @@
+{
+  "case": "archives-b4-world2-exit",
+  "fixture": "Archived save/explicit quest-stage and location fixture; actual visible interaction and keys.",
+  "errors": [],
+  "exit_prompt": {
+    "p": [
+      -6,
+      0,
+      -64.2
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Up, and out",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "pass": true
+}

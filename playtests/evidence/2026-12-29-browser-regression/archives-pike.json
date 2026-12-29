@@ -1,0 +1,33 @@
+{
+  "case": "archives-pike",
+  "fixture": "Archived save/explicit quest-stage and location fixture; actual visible interaction and keys.",
+  "errors": [],
+  "before_lesson": {
+    "p": [
+      70.45,
+      0,
+      -4
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Syrass",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "after_lesson": {
+    "p": [
+      70.45,
+      0,
+      -4
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Give it your weight",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "piked": true,
+  "pass": true
+}

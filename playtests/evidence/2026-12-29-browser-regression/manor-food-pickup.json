@@ -1,0 +1,62 @@
+{
+  "case": "manor-food-pickup",
+  "fixture": "Archived save/explicit quest-stage and location fixture; actual visible interaction and keys.",
+  "errors": [],
+  "dusk_hint": {
+    "p": [
+      -0.5,
+      0,
+      2.7
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Go out",
+    "hint": "You leave tonight. Get tuna and salt from the kitchen.",
+    "focus": "",
+    "mode": null
+  },
+  "tuna_prompt": {
+    "p": [
+      -3.45,
+      0,
+      -1.75
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Take two cans of tuna",
+    "hint": "You leave tonight. Get tuna and salt from the kitchen.",
+    "focus": "",
+    "mode": null
+  },
+  "tuna_glint": true,
+  "after_tuna": {
+    "fed": {
+      "tuna": true
+    },
+    "tunaVisible": false,
+    "saltGlint": true,
+    "hint": "Took two cans of tuna. Now grab the salt sack on the kitchen dresser."
+  },
+  "salt_prompt": {
+    "p": [
+      -4.350573355049935,
+      0,
+      -6.8
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Take the salt",
+    "hint": "Took two cans of tuna. Now grab the salt sack on the kitchen dresser.",
+    "focus": "",
+    "mode": null
+  },
+  "after_salt": {
+    "fed": {
+      "tuna": true,
+      "salt": true
+    },
+    "saltVisible": false,
+    "hint": "Packed the salt."
+  },
+  "pass": true
+}
