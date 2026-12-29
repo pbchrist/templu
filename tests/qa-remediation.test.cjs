@@ -115,3 +115,19 @@ test('Manor honey hint remains in kitchen; wrong-world fallback gives direction'
  vm.runInNewContext(s.slice(a,b)+';ask()',ctx);assert.match(hint,/World 1/);
  ctx.S3.part=6;ctx.S3.w=0;vm.runInNewContext('ask()',ctx);assert.match(hint,/World 2/);
 });
+test('post-pages map objective is distinct from pre-pages objective',()=>{
+ const s=fs.readFileSync(path.join(root,'js/game.js'),'utf8'),a=s.indexOf('five:s=>'),b=s.indexOf(',brine:',a);
+ const f=vm.runInNewContext('('+s.slice(a+5,b)+')');
+ const save={place:'manor',rooms:{manor:{leaves:false}}};
+ assert.match(f(save).join(' '),/Sol’s pages are in there/);
+ save.rooms.manor.leaves=true;
+ assert.match(f(save).join(' '),/You have Sol’s pages/);
+ assert.ok(src('tol-manor').includes('S3.leaves=true;if(J)remember({leaves:true})'));
+});
+test('loose pike takes precedence over Syrass after the lesson, not before it',()=>{
+ const s=src('archives'),a=s.indexOf('function offers(){'),b=s.indexOf('var KEY="nyandor-archives"',a);
+ const S4={w:1,area:'f3',piked:false,taught:false};
+ const ctx={S4,ONE4:0,busy:false,B:{mode:null},W:{on:false},J:true,ways2:()=>null,sights:()=>null,isOpen:()=>false,at:()=>true,by:()=>true,SPOT:{pike:{}},A:{syrass:{}},lesson:()=>{},piked:()=>{}};
+ const f=vm.runInNewContext('('+s.slice(a,b)+')',ctx);
+ assert.equal(f().t,'Syrass');S4.taught=true;assert.equal(f().t,'Give it your weight');assert.equal(f().hold,true);
+});
