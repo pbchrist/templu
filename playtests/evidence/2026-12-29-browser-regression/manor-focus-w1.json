@@ -1,0 +1,59 @@
+{
+  "case": "manor-focus-w1",
+  "errors": [],
+  "http_errors": [],
+  "before": {
+    "p": [
+      -0.5,
+      0,
+      2.7
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Go out",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "label": "World 1",
+  "hint": {
+    "p": [
+      -0.5,
+      0,
+      2.7
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Go out",
+    "hint": "Father has the pages, and he won\u2019t open the laboratory for you.",
+    "focus": "",
+    "mode": null
+  },
+  "after_s": {
+    "p": [
+      -0.5,
+      0,
+      3.0400885654805507
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Go out",
+    "hint": "Father has the pages, and he won\u2019t open the laboratory for you.",
+    "focus": "",
+    "mode": null
+  },
+  "after_d": {
+    "p": [
+      0.4334862768722886,
+      0,
+      2.927030221187233
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": null,
+    "hint": "Father has the pages, and he won\u2019t open the laboratory for you.",
+    "focus": "",
+    "mode": null
+  },
+  "pass": true
+}

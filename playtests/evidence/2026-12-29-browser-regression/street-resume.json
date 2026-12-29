@@ -1,0 +1,46 @@
+{
+  "case": "street-resume",
+  "errors": [],
+  "http_errors": [],
+  "before": {
+    "p": [
+      109.36,
+      7.98,
+      -58
+    ],
+    "w": 0,
+    "part": null,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "moved": {
+    "p": [
+      109.55691011224891,
+      7.98,
+      -59.07585743112333
+    ],
+    "w": 0,
+    "part": null,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "resumed": {
+    "p": [
+      109.5563755225526,
+      7.98,
+      -59.10745274218616
+    ],
+    "w": 0,
+    "part": null,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "distance": 0.03159983334292117,
+  "pass": true
+}

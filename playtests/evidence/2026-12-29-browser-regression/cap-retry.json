@@ -1,0 +1,43 @@
+{
+  "case": "cap-retry",
+  "errors": [],
+  "http_errors": [],
+  "before": {
+    "p": [
+      0,
+      0,
+      6.1
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Up to the great hall",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "warning": "The Rift frays \u2014 last safe turn",
+  "warning_visible": true,
+  "turns": [
+    {
+      "w": 0,
+      "size": 21,
+      "turns": 22
+    },
+    {
+      "w": 1,
+      "size": 21,
+      "turns": 23
+    },
+    {
+      "w": 0,
+      "size": 21,
+      "turns": 24
+    },
+    {
+      "w": 1,
+      "size": 21,
+      "turns": 25
+    }
+  ],
+  "pass": true
+}
