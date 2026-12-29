@@ -122,6 +122,8 @@ test('post-pages map objective is distinct from pre-pages objective',()=>{
  assert.match(f(save).join(' '),/Sol’s pages are in there/);
  save.rooms.manor.leaves=true;
  assert.match(f(save).join(' '),/You have Sol’s pages/);
+ save.rooms.manor={night:true,tuna:true,salt:true};assert.match(f(save).join(' '),/packed the tuna and salt. Return to the kitchen/);
+ save.rooms.manor.supper=true;assert.match(f(save).join(' '),/laughter from the dining room/);
  assert.ok(src('tol-manor').includes('S3.leaves=true;if(J)remember({leaves:true})'));
 });
 test('loose pike takes precedence over Syrass after the lesson, not before it',()=>{
