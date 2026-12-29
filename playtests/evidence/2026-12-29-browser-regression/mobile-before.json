@@ -1,0 +1,175 @@
+{
+  "case": "mobile-before",
+  "errors": [],
+  "title100": {
+    "#title h1": {
+      "w": 312,
+      "h": 67.8125,
+      "font": "32px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"none\"]": {
+      "w": 87.6875,
+      "h": 43.65625,
+      "font": "13.44px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"fv\"]": {
+      "w": 190.6875,
+      "h": 43.65625,
+      "font": "13.44px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"dp\"]": {
+      "w": 186.6875,
+      "h": 43.65625,
+      "font": "13.44px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"both\"]": {
+      "w": 83.6875,
+      "h": 43.65625,
+      "font": "13.44px",
+      "display": "block",
+      "visible": true
+    }
+  },
+  "title125": {
+    "#title h1": {
+      "w": 312,
+      "h": 84.78125,
+      "font": "40px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"none\"]": {
+      "w": 109.09375,
+      "h": 54.0625,
+      "font": "16.8px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"fv\"]": {
+      "w": 242.09375,
+      "h": 54.0625,
+      "font": "16.8px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"dp\"]": {
+      "w": 234.09375,
+      "h": 54.0625,
+      "font": "16.8px",
+      "display": "block",
+      "visible": true
+    },
+    "[data-b=\"both\"]": {
+      "w": 104.09375,
+      "h": 54.0625,
+      "font": "16.8px",
+      "display": "block",
+      "visible": true
+    }
+  },
+  "hud100": {
+    "#menu": {
+      "w": 53.9375,
+      "h": 44,
+      "font": "12.48px",
+      "display": "block",
+      "visible": true
+    }
+  },
+  "act100": {
+    "w": 0,
+    "h": 0,
+    "font": "18px",
+    "display": "none",
+    "visible": false
+  },
+  "hud125": {
+    "#menu": {
+      "w": 67.1875,
+      "h": 44,
+      "font": "15.6px",
+      "display": "block",
+      "visible": true
+    }
+  },
+  "act125": {
+    "w": 0,
+    "h": 0,
+    "font": "22.5px",
+    "display": "none",
+    "visible": false
+  },
+  "joy": {
+    "on": true,
+    "opacity": "1",
+    "rect": {
+      "x": 22,
+      "y": 572,
+      "width": 96,
+      "height": 96,
+      "top": 572,
+      "right": 118,
+      "bottom": 668,
+      "left": 22
+    },
+    "transform": "translate(15.3846px, -36.9231px)",
+    "body": "",
+    "hint": "",
+    "next": "Tap to go on"
+  },
+  "map100": {
+    "#next": {
+      "w": 296,
+      "h": 75.40625,
+      "font": "18px",
+      "display": "block",
+      "visible": true
+    },
+    "#quit": {
+      "w": 113.6875,
+      "h": 43.65625,
+      "font": "13.44px",
+      "display": "block",
+      "visible": true
+    },
+    "#tally": {
+      "w": 38.265625,
+      "h": 0,
+      "font": "16px",
+      "display": "block",
+      "visible": true
+    }
+  },
+  "map125": {
+    "#next": {
+      "w": 296,
+      "h": 94.265625,
+      "font": "22.5px",
+      "display": "block",
+      "visible": true
+    },
+    "#quit": {
+      "w": 120.71875,
+      "h": 74.21875,
+      "font": "16.8px",
+      "display": "block",
+      "visible": true
+    },
+    "#tally": {
+      "w": 0,
+      "h": 0,
+      "font": "20px",
+      "display": "block",
+      "visible": true
+    }
+  },
+  "pass_joy": true
+}
