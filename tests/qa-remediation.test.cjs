@@ -99,3 +99,19 @@ test('pour recorder remains bounded through 2000 samples; archived runs are boun
  }
  assert.ok(checked>0);
 });
+test('Acolyte hint persists and specifies actual World 1 drag direction',()=>{
+ const s=src('street'),a=s.indexOf('function ask(){if(busy||B.mode||S3.over||!me)'),b=s.indexOf('hintButton(ask)',a);
+ let hint='';
+ const ctx={busy:false,B:{mode:null},S3:{over:false,w:0,may:true},me:{},ONE5:0,touch:false,SFX:{page(){}},up:()=>true,brief:t=>{hint=t},whereNext:()=>'Go to the Templu'};
+ vm.runInNewContext(s.slice(a,b)+';ask()',ctx);assert.match(hint,/right to left/);
+ ctx.S3.may=false;vm.runInNewContext('ask()',ctx);assert.equal(hint,'Go to the Templu');
+});
+test('Manor honey hint remains in kitchen; wrong-world fallback gives direction',()=>{
+ const s=src('tol-manor');
+ assert.ok(s.includes('Hide it somewhere here in the kitchen'));
+ const a=s.indexOf('function ask(){if(busy||B.mode)return;if(S3.part==="morning")'),b=s.indexOf('function goal(',a);
+ let hint='';
+ const ctx={busy:false,B:{mode:null},S3:{part:5,w:1,q:''},SFX:{page(){}},HINTS:{},asked:{q:'',n:0},TWO7:1,ONE7:0,hint:(k,t)=>{hint=t},whereNext:()=>''};
+ vm.runInNewContext(s.slice(a,b)+';ask()',ctx);assert.match(hint,/World 1/);
+ ctx.S3.part=6;ctx.S3.w=0;vm.runInNewContext('ask()',ctx);assert.match(hint,/World 2/);
+});
