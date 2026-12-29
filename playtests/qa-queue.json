@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-28T23:40:34-06:00",
+  "updated_at": "2026-12-29T03:05:58-06:00",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -4514,6 +4514,61 @@
       "retest_notes": [
         "Retest 2026-12-28 ~11:45-11:51 PM CT after freeing ~9 GB host RAM (old harness runs moved off the /tmp tmpfs; /tmp 25% used, ~10-11 GB RAM available, swap ~14 of 23 GB used vs ~20.7 of 24.6 GB at failure). Daemon relaunched with runs on disk (/home/patrick/.cache/templu-runs), RTX 4060 Ti, 1280x800, build 919d88d. Retest A: GO ON from the Archives save (door3-919d88d-latest.json) rendered the Archives normally; ~60 s of walking/turning through aisles and stairs stayed rendered; ~60-65 FPS. Retest B: GO ON from the pre-blackout vault save (door3-919d88d-latest-prev.json) rendered the vault normally; ~60 s of walking, including the diary aisles and turning back toward the round chamber, stayed rendered; ~61 FPS. Play then continued in the vault (Nekonomicon read, diary aisle) for several more minutes, still rendered. Console/pageerror/http errors 0 in both retests: no context lost, no ERR_INSUFFICIENT_RESOURCES, no Shader Error 1282. Verdict: likely host memory pressure (swap ~85% full, tmpfs full of harness screenshots), not reproducible on a healthy machine. Downgraded Blocker -> Major, status needs-verification. Caveat: this shows the failure does not reproduce on a healthier machine; it does not prove the host caused it. The long-session concern stays open under QA-057: if the context is lost, the game should recover instead of staying black/white. Evidence: playtests/evidence/qa097_retest_archives_goon.jpg, qa097_retest_archives_walk.jpg, qa097_retest_vault_goon.jpg, qa097_retest_vault_walk.jpg, qa097_retest_vault_aisle_later.jpg. Runs run-1798523056-2ce4cb5c (Archives), run-1798523176-dc596394 (vault)."
       ]
+    },
+    {
+      "id": "QA-098",
+      "title": "Tol Manor servants' entry: purple robe needed for the square stair shows no interaction prompt; E and held E do nothing",
+      "finding_class": "probable_usability_issue",
+      "severity": "Major",
+      "priority": "P1",
+      "category": "Puzzle/Signposting",
+      "status": "open",
+      "human_validation": "pending",
+      "defect_signature": "door3-tol-manor-servants-entry-purple-robe-no-interaction-prompt",
+      "door_persona": "Door 3 — Full Series Reader (Both)",
+      "location": {
+        "room": "manor/servants",
+        "world": null,
+        "door": "both",
+        "precise_location": "Tol Manor servants' entry from Sable Street, on the bench in front of the purple robe on the coat rack beside the door"
+      },
+      "confidence": {
+        "level": "medium",
+        "rationale": "High confidence in the observed result: repeated across 3 blind legs, and 4 screenshots show no robe prompt. Confidence that this is a game defect is lower because the attempt was from the bench; other standing positions or prerequisites have not been checked. Filed before any code inspection."
+      },
+      "epistemic_basis": {
+        "verified_facts": [
+          "Four screenshots show the player on the bench beside or directly in front of the purple robe; none shows an interaction prompt, and the gray, brown and purple robes remain hanging.",
+          "Blind playtest report: across 3 legs the only prompt seen was \"E Go out\"; E tap and 1.5 s E hold did nothing."
+        ],
+        "blind": true
+      },
+      "proposed_class": "game_defect",
+      "classification_status": "unconfirmed",
+      "classification_note": "Provisionally game_defect; unconfirmed until the post-blind code check separates it from agent_limitation. The player tried from the bench, and another position or an overlooked prerequisite remains possible.",
+      "player_impact": "Players who follow the hints to the servants' entry and recognise the purple robe cannot tell how to take it. Without a robe the square stair refuses them (\"Magicians only\"), stopping progression toward the first-year route. The player can still leave the entry; no softlock was proven.",
+      "repro": {
+        "rate": "Always",
+        "steps": [
+          "Play or resume the Door 3 (Both) playthrough on live build 919d88d, without a robe. Meet the square stair, which says \"Magicians only\", and read the hints: \"First-years only, and that means a robe\" / \"over where you wear purple\" and \"Down the hill, and in by the servants' door… on Sable Street\".",
+          "Go down the hill to Sable Street and enter Tol Manor by the servants' door. The inside banner reads: \"Up the stairs from the hall. Father's laboratory is at the end of the corridor, and your sisters are by their door.\"",
+          "Go to the coat rack beside the door, which holds gray, brown and purple robes. Get onto the bench directly in front of the purple robe and look at it.",
+          "Look for an interaction prompt at the purple robe. Tap E.",
+          "Hold E for 1.5 seconds and observe the robes, prompt and character."
+        ],
+        "expected": "The purple robe the hints point to should be obtainable from its obvious position on the rack, with a visible interaction prompt such as taking or wearing it. If a prerequisite is missing, the game should say what it is and where to do it. E should not be the only visible option belonging to the exit door.",
+        "actual": "Across 3 blind legs, the only prompt that ever appeared in the servants' entry was \"E Go out\" (the door). Standing on the bench right in front of the purple robe showed no robe prompt. An E tap and a 1.5 s E hold did nothing. All four saved screenshots show the cat on the bench at the purple robe, with no interaction prompt, and all three robes still hanging. The inside banner only points upstairs to Father's laboratory and the sisters. The Door 3 run stalled here without obtaining the robe."
+      },
+      "evidence": [
+        "playtests/evidence/qa098_step_0534.png",
+        "playtests/evidence/qa098_step_0537.png",
+        "playtests/evidence/qa098_step_0539.png",
+        "playtests/evidence/qa098_step_0543.png"
+      ],
+      "fix_direction": "Show an interaction prompt for the purple robe from the normal approach positions, including the bench in front of it, or make the robe obtainable directly from the floor. If a prerequisite is required, have the robe or the hints explain it. Blind finding; cause to be settled by the post-blind code check.",
+      "created_at": "2026-12-29T03:05:58-06:00",
+      "updated_at": "2026-12-29T03:05:58-06:00",
+      "retest_notes": []
     }
   ],
   "human_tickets": [],
