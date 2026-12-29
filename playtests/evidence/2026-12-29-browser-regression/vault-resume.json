@@ -1,0 +1,32 @@
+{
+  "case": "vault-resume",
+  "fixture": "Archived save and explicit quest-stage/developer positioning; actual key and Rift input.",
+  "errors": [],
+  "initial": {
+    "p": [
+      0.4,
+      1.4,
+      17.9
+    ],
+    "w": 1,
+    "part": null,
+    "offer": "Up to the Archives",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "after": {
+    "p": [
+      0.4,
+      1.4,
+      17.9
+    ],
+    "w": 1,
+    "part": null,
+    "offer": "Up to the Archives",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "pass": true
+}

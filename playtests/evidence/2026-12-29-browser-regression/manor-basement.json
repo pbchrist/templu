@@ -1,0 +1,248 @@
+{
+  "case": "manor-basement",
+  "fixture": "Archived save and explicit quest-stage/developer positioning; actual key and Rift input.",
+  "errors": [],
+  "start": {
+    "p": [
+      -0.5,
+      0,
+      2.7
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Go out",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "paths": [
+    [
+      {
+        "p": [
+          10.16,
+          -0.20000000000000018,
+          2.6
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.885462940576181,
+          -2.8000000000000003,
+          2.669787646839243
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.983360245672374,
+          -3,
+          2.829999880857466
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.831321871689795,
+          -3.4,
+          5.133895133293166
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.37346016041239,
+          -3.4,
+          5.0483141707802375
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      }
+    ],
+    [
+      {
+        "p": [
+          10.1,
+          -0.20000000000000018,
+          3.1
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.984476020846465,
+          -3,
+          3.102296986030171
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          13.019667937470986,
+          -3,
+          2.829999880851949
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.814106859899777,
+          -3.4,
+          5.060205034275568
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.345818309036591,
+          -3.4,
+          4.9867428879612685
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      }
+    ],
+    [
+      {
+        "p": [
+          10.16,
+          -0.20000000000000018,
+          3.6
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.979283987822388,
+          -3,
+          3.5297567864652684
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          13.019195898037053,
+          -3,
+          2.8299998808575086
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.808963437823483,
+          -3.4,
+          5.016922614575234
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.340515196821128,
+          -3.4,
+          4.95268228185361
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      }
+    ]
+  ],
+  "after_forced_oob": {
+    "p": [
+      13.6,
+      0,
+      3.1
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "after_move": {
+    "p": [
+      13.68,
+      -3.4,
+      3.37
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "pass": true
+}

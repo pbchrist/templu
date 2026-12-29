@@ -1,0 +1,89 @@
+{
+  "case": "hall-candle-stair",
+  "fixture": "Archived save and explicit quest-stage/developer positioning; actual key and Rift input.",
+  "errors": [],
+  "initial": {
+    "p": [
+      0,
+      0,
+      8.7
+    ],
+    "w": 1,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "candle_home": [
+    5,
+    0.385,
+    -4.75
+  ],
+  "candle_offer": {
+    "p": [
+      5,
+      0,
+      -4.75
+    ],
+    "w": 1,
+    "part": 2,
+    "offer": "Take the candle",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "carried": true,
+  "turned": {
+    "p": [
+      -11,
+      0,
+      2
+    ],
+    "w": 0,
+    "part": 2,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": "over"
+  },
+  "carried_after": false,
+  "stair": {
+    "p": [
+      -15,
+      0,
+      -5.9
+    ],
+    "w": 0,
+    "part": 2,
+    "offer": "Up the stairs",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "blocked": {
+    "p": [
+      -15,
+      0,
+      -5.9
+    ],
+    "w": 0,
+    "part": 2,
+    "offer": "Up the stairs",
+    "hint": "Magicians only. Your robe is in World 2; hold R (Rift on touch) and drag across.",
+    "focus": "",
+    "mode": null
+  },
+  "p0": [
+    -15,
+    0,
+    -5.9
+  ],
+  "p1": [
+    -15.782154119045357,
+    0,
+    -6.058070335027183
+  ],
+  "distance": 0.7979669772335344,
+  "pass": true
+}

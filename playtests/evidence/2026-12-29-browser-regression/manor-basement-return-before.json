@@ -1,0 +1,274 @@
+{
+  "case": "manor-basement-return",
+  "fixture": "Archived save and explicit quest-stage/developer positioning; actual key and Rift input.",
+  "errors": [],
+  "start": {
+    "p": [
+      -0.5,
+      0,
+      2.7
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": "Go out",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "paths": [
+    [
+      {
+        "p": [
+          10.16,
+          -0.20000000000000018,
+          2.6
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.98801009634647,
+          -3,
+          2.679996419902207
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          13.019450249188035,
+          -3,
+          2.8299998816990697
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.813648830158234,
+          -3.4,
+          5.057775637955816
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.384958840029554,
+          -3.4,
+          5.004141178803857
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      }
+    ],
+    [
+      {
+        "p": [
+          10.1,
+          -0.20000000000000018,
+          3.1
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.990891790179807,
+          -3,
+          3.102302095080281
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          13.01970710659329,
+          -3,
+          2.8299998808519975
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.813956839281392,
+          -3.4,
+          5.058598866400106
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.346922227152884,
+          -3.4,
+          4.9894500755433
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      }
+    ],
+    [
+      {
+        "p": [
+          10.16,
+          -0.20000000000000018,
+          3.6
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          12.993017269722447,
+          -3,
+          3.5143678614776106
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          13.019612094273421,
+          -3,
+          2.829999880851949
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.806998793971506,
+          -3.4,
+          5.0149546486992875
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      },
+      {
+        "p": [
+          14.33910125310914,
+          -3.4,
+          4.952652234976412
+        ],
+        "w": 1,
+        "part": 5,
+        "offer": null,
+        "hint": "",
+        "focus": "",
+        "mode": null
+      }
+    ]
+  ],
+  "ascent_start": {
+    "p": [
+      13.1,
+      -3,
+      3.1
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "ascent_end": {
+    "p": [
+      8.664660035053931,
+      0,
+      3.0894040396664537
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "after_forced_oob": {
+    "p": [
+      19.8,
+      -3.4,
+      3.1
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "after_move": {
+    "p": [
+      19.8,
+      -3.4,
+      3.0982394221246
+    ],
+    "w": 1,
+    "part": 5,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "pass": false
+}
