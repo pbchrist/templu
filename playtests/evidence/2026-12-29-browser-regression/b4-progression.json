@@ -1,0 +1,232 @@
+{
+  "case": "b4-progression",
+  "fixture": "Archived Door 3 prev29; developer-positioned at each interaction, using genuine NPC timing and physical UI input",
+  "errors": [],
+  "before": {
+    "area": "b2",
+    "w": 1,
+    "p": [
+      0,
+      0,
+      6.1
+    ],
+    "caged": false,
+    "hid": false,
+    "latch": false,
+    "alone": false,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": "Up to the great hall",
+    "hint": ""
+  },
+  "entry": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      -6,
+      0,
+      -64.5
+    ],
+    "caged": false,
+    "hid": false,
+    "latch": false,
+    "alone": false,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": null,
+    "hint": ""
+  },
+  "caged": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      -6,
+      0,
+      -64.5
+    ],
+    "caged": true,
+    "hid": false,
+    "latch": false,
+    "alone": false,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": null,
+    "hint": "He\u2019s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right."
+  },
+  "latch_prompt": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      5,
+      0,
+      -76.8
+    ],
+    "caged": true,
+    "hid": false,
+    "latch": false,
+    "alone": false,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": "Give the latch your weight",
+    "hint": "He\u2019s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right."
+  },
+  "latched": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      5,
+      0,
+      -76.8
+    ],
+    "caged": true,
+    "hid": false,
+    "latch": true,
+    "alone": false,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": null,
+    "hint": "It won\u2019t catch again. Slip inside the cage and wait on the dark rug behind the bookcase."
+  },
+  "hidden": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      6.8,
+      0,
+      -79.2
+    ],
+    "caged": true,
+    "hid": true,
+    "latch": true,
+    "alone": false,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": null,
+    "hint": "Stay still behind the shelf \u2014 he\u2019s finishing up\u2026"
+  },
+  "alone": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      6.8,
+      0,
+      -79.2
+    ],
+    "caged": false,
+    "hid": true,
+    "latch": true,
+    "alone": true,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": null,
+    "hint": "Stay still behind the shelf \u2014 he\u2019s finishing up\u2026"
+  },
+  "notes_prompt": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      8,
+      0,
+      -80.9
+    ],
+    "caged": false,
+    "hid": true,
+    "latch": true,
+    "alone": true,
+    "locked": false,
+    "read4": false,
+    "names": false,
+    "offer": "Open your uncle\u2019s box",
+    "hint": "Stay still behind the shelf \u2014 he\u2019s finishing up\u2026"
+  },
+  "notes_read": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      8,
+      0,
+      -80.9
+    ],
+    "caged": false,
+    "hid": true,
+    "latch": true,
+    "alone": true,
+    "locked": false,
+    "read4": true,
+    "names": false,
+    "offer": "Open your uncle\u2019s box",
+    "hint": "Stay still behind the shelf \u2014 he\u2019s finishing up\u2026"
+  },
+  "drawer_prompt": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      3.6,
+      0,
+      -81.5
+    ],
+    "caged": false,
+    "hid": true,
+    "latch": true,
+    "alone": true,
+    "locked": false,
+    "read4": true,
+    "names": false,
+    "offer": "Open the drawer",
+    "hint": "Now check the walnut drawer cabinet on the left side of the cage."
+  },
+  "names": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      3.6,
+      0,
+      -81.5
+    ],
+    "caged": false,
+    "hid": true,
+    "latch": true,
+    "alone": true,
+    "locked": false,
+    "read4": true,
+    "names": true,
+    "offer": "Open the drawer",
+    "hint": "The latch lay where you left it. It didn\u2019t catch."
+  },
+  "exit_prompt": {
+    "area": "b4",
+    "w": 0,
+    "p": [
+      -6,
+      0,
+      -64.2
+    ],
+    "caged": false,
+    "hid": true,
+    "latch": true,
+    "alone": true,
+    "locked": false,
+    "read4": true,
+    "names": true,
+    "offer": "Up, and out",
+    "hint": "You have everything. Head back up the winding stairs."
+  },
+  "solved": [
+    "before",
+    "rock",
+    "morning",
+    "street",
+    "hammer",
+    "gold",
+    "archives",
+    "paper"
+  ],
+  "pass": true
+}
