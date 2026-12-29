@@ -1,0 +1,51 @@
+{
+  "case": "manor-honey",
+  "errors": [],
+  "fixture": "Archived saves and developer positioning or explicit quest-stage fixture; actual UI interactions.",
+  "honey_prompt": {
+    "p": [
+      -2.12,
+      0,
+      -7.4
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Take the honey",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "hint": {
+    "p": [
+      -2.12,
+      0,
+      -7.4
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": null,
+    "hint": "You’ve got his honey. Hide it somewhere here in the kitchen where he’d never look.",
+    "focus": "",
+    "mode": null
+  },
+  "hide_prompt": {
+    "p": [
+      -4.3,
+      0,
+      -6.65
+    ],
+    "w": 0,
+    "part": 5,
+    "offer": "Hide it behind the good plates",
+    "hint": "You’ve got his honey. Hide it somewhere here in the kitchen where he’d never look.",
+    "focus": "",
+    "mode": null
+  },
+  "after": {
+    "honey": true,
+    "held": false,
+    "q": "held",
+    "hint": "You’ve got his honey. Hide it somewhere here in the kitchen where he’d never look."
+  },
+  "pass": true
+}

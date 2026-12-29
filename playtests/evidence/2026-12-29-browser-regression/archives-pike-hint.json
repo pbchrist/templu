@@ -1,0 +1,11 @@
+{
+  "case": "archives-pike-hint",
+  "errors": [],
+  "fixture": "Archived saves and developer positioning or explicit quest-stage fixture; actual UI interactions.",
+  "hints": [
+    "Syrass teaches weights on the Templu’s third floor. You wear your robe in World 2. Hold R (Rift on touch) and drag across to turn.",
+    "Go up the front stair to the great hall, then up the square stair in the side hall.",
+    "On the Templu’s third floor, hold at the loose pike, and let go as it sinks."
+  ],
+  "pass": true
+}

@@ -1,0 +1,58 @@
+{
+  "case": "street-acolyte",
+  "errors": [],
+  "fixture": "Archived saves and developer positioning or explicit quest-stage fixture; actual UI interactions.",
+  "entry": {
+    "p": [
+      109.36,
+      7.98,
+      -58
+    ],
+    "w": 0,
+    "part": null,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "greeting": {
+    "p": [
+      109.36,
+      7.98,
+      -58
+    ],
+    "w": 0,
+    "part": null,
+    "offer": null,
+    "hint": "Hold R and drag from right to left, then let go of R.",
+    "focus": "",
+    "mode": null
+  },
+  "hint": {
+    "p": [
+      109.36,
+      7.98,
+      -58
+    ],
+    "w": 0,
+    "part": null,
+    "offer": null,
+    "hint": "Hold R and drag from right to left, then let go of R.",
+    "focus": "ask",
+    "mode": null
+  },
+  "after": {
+    "p": [
+      109.36,
+      7.98,
+      -58
+    ],
+    "w": 1,
+    "part": null,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "pass": true
+}

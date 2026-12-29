@@ -1,0 +1,89 @@
+{
+  "case": "manor-run-home",
+  "errors": [],
+  "fixture": "Archived saves and developer positioning or explicit quest-stage fixture; actual UI interactions.",
+  "entry": {
+    "p": [
+      -0.4,
+      0,
+      2.5
+    ],
+    "w": 1,
+    "part": 6,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "before_turn": {
+    "p": [
+      -11,
+      0,
+      4.3
+    ],
+    "w": 1,
+    "part": 6,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "yaw0": 3.141592653589793,
+  "after_turn": {
+    "p": [
+      -11,
+      0,
+      4.3
+    ],
+    "w": 0,
+    "part": 6,
+    "offer": null,
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "yaw1": 3.141592653589793,
+  "drag_pass": true,
+  "mother_prompt": {
+    "p": [
+      -5.55,
+      0,
+      -3
+    ],
+    "w": 1,
+    "part": 6,
+    "offer": "Where’s Hort?",
+    "hint": "",
+    "focus": "",
+    "mode": null
+  },
+  "mother_reply": {
+    "asked": true,
+    "line": "Oh! There’s my sleepyhead. You’re just in time. I’ve only burnt two loaves.",
+    "who": "Kolso"
+  },
+  "stool": {
+    "mode": "look",
+    "target": "stool",
+    "seenSmoke": true,
+    "hint": "Move the mouse to drag the crack. R to let it seal."
+  },
+  "stool_open": {
+    "mode": "look",
+    "target": "stool",
+    "seenSmoke": true
+  },
+  "final": {
+    "p": [
+      2.05,
+      0,
+      -3.65
+    ],
+    "w": 1,
+    "part": 6,
+    "offer": "Ask Leba to look",
+    "hint": "You’ve only ever held it up for yourself. Ask Leba to stand by the stool with you.",
+    "focus": "",
+    "mode": null
+  }
+}
