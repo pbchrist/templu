@@ -1,6 +1,6 @@
 {
   "schema": "templu.qa-queue.v1",
-  "updated_at": "2026-12-29T03:05:58-06:00",
+  "updated_at": "2026-12-29T03:07:38-06:00",
   "automated_tickets": [
     {
       "id": "QA-001",
@@ -4520,7 +4520,7 @@
       "title": "Tol Manor servants' entry: purple robe needed for the square stair shows no interaction prompt; E and held E do nothing",
       "finding_class": "probable_usability_issue",
       "severity": "Major",
-      "priority": "P1",
+      "priority": "P2",
       "category": "Puzzle/Signposting",
       "status": "open",
       "human_validation": "pending",
@@ -4528,13 +4528,13 @@
       "door_persona": "Door 3 — Full Series Reader (Both)",
       "location": {
         "room": "manor/servants",
-        "world": null,
+        "world": 0,
         "door": "both",
         "precise_location": "Tol Manor servants' entry from Sable Street, on the bench in front of the purple robe on the coat rack beside the door"
       },
       "confidence": {
-        "level": "medium",
-        "rationale": "High confidence in the observed result: repeated across 3 blind legs, and 4 screenshots show no robe prompt. Confidence that this is a game defect is lower because the attempt was from the bench; other standing positions or prerequisites have not been checked. Filed before any code inspection."
+        "level": "high",
+        "rationale": "Post-blind static code check on game build 919d88d found the entry cloaks are decorative and the robe comes automatically with World 2. Not retested in the live game."
       },
       "epistemic_basis": {
         "verified_facts": [
@@ -4544,8 +4544,8 @@
         "blind": true
       },
       "proposed_class": "game_defect",
-      "classification_status": "unconfirmed",
-      "classification_note": "Provisionally game_defect; unconfirmed until the post-blind code check separates it from agent_limitation. The player tried from the bench, and another position or an overlooked prerequisite remains possible.",
+      "classification_status": "confirmed_by_post_blind_code_check",
+      "classification_note": "Severity stays Major; Priority P1 -> P2. The purple cloak is a reasonable false lead and stalled play across three legs, but no code bug exists, the player is not softlocked, and other visible clues already name World 2 and the route to the lesson. Class: game_defect (design/signposting flaw), with a contributing agent_limitation: the player overlooked the map's World 2 direction and did not connect the robe to the already-learned Rift turn. Confidence: high (static code check; not retested in the live game).",
       "player_impact": "Players who follow the hints to the servants' entry and recognise the purple robe cannot tell how to take it. Without a robe the square stair refuses them (\"Magicians only\"), stopping progression toward the first-year route. The player can still leave the entry; no softlock was proven.",
       "repro": {
         "rate": "Always",
@@ -4565,10 +4565,27 @@
         "playtests/evidence/qa098_step_0539.png",
         "playtests/evidence/qa098_step_0543.png"
       ],
-      "fix_direction": "Show an interaction prompt for the purple robe from the normal approach positions, including the bench in front of it, or make the robe obtainable directly from the floor. If a prerequisite is required, have the robe or the hints explain it. Blind finding; cause to be settled by the post-blind code check.",
+      "fix_direction": "Make the first Archives robe hint and the World 1 square-stair refusal say directly to hold R and turn to World 2, where Sory'n wears the purple robe, for example: \"Only the Sory'n in robes can pass. Hold R and turn to World 2.\" Recolor the decorative purple cloak in the Tol Manor servants' entry, or add an examine prompt saying it belongs to someone else and that Sory'n's own robe is worn in World 2. No change to the stair gate is needed.",
       "created_at": "2026-12-29T03:05:58-06:00",
-      "updated_at": "2026-12-29T03:05:58-06:00",
-      "retest_notes": []
+      "updated_at": "2026-12-29T03:07:38-06:00",
+      "retest_notes": [],
+      "contributing_class": "agent_limitation",
+      "post_blind_code_check": {
+        "performed_at": "2026-12-29T03:07:38-06:00",
+        "build": "919d88d",
+        "finding": "design/signposting flaw, not a code bug",
+        "details": [
+          "The three cloaks above the bench in the servants' entry are scenery. They are built as static cloak props on the shared manor kit, with no interaction attached. The purple one is at x -1.345, z 1.6. There is no position, facing direction, key, conversation, world or time that lets the player take this cloak. rooms/tol-manor/js/main.js:281.",
+          "This is not an unreachable interaction radius or a suppressed prompt. The post-morning interaction router returns the exit, roof, salon, character, laboratory and other story interactions, none of which is this rack. The exit prompt \"Go out\" appears within 0.95 units of x -0.5, z 3.45 on the ground floor (height check: less than 1 unit from y 0). E only runs the currently offered interaction. rooms/tol-manor/js/main.js:537 (wayOut(), quietOffers(), offers(), at(), eDown()).",
+          "The robe was first put on during the opening morning in World 2, at the upstairs closet: open the closet, touch the sash and robe, then choose \"Put it on\" with E. rooms/tol-manor/js/main.js:537 (morning offers(), dress(), touchRobe()). Later, the outfit follows the world automatically: w=0 (World 1) uses soryn-tunic and w=1 (World 2) uses the robed soryn. rooms/tol-manor/js/main.js:281 (Player constructor, outfit()).",
+          "Nothing further needs to be collected. From World 1, step onto clear floor away from characters, hold R, drag the mouse to the left across the screen, and release R to turn to World 2. No particular facing is required. Turning requires the Rift to be fully unlocked (rift 2); in Tol Manor it is refused if another character is nearby, if the other side is obstructed, or if the manor's turn state is shut. A completed turn switches the outfit. rooms/tol-manor/js/main.js:1 (knows()), rooms/tol-manor/js/main.js:537 (landing(), startTurn(), pulling(), endTurn(), commit(), step(), key handlers). The same switch changes the outfit in the great hall (rooms/cracked-hammer/js/main.js:537, commit()) and the Archives (rooms/archives/js/main.js:585, commit()).",
+          "The square stair in the great hall's side area checks the world, not a carried item. In World 1 it says \"Magicians only.\" until the chair chapter is solved; in World 2 it opens after the hammer chapter. In World 2, walk to the end of that side area (x < -13.9 in the normal late hall state) and press E on \"Up the stairs\". js/game.js:1 (DOORS id 7), rooms/cracked-hammer/js/main.js:537. On the third floor, approach Syrass or the loose pike and press E on \"Syrass\", then hold E at the loose pike and release as it sinks. rooms/archives/js/main.js:585.",
+          "The Door 3 save from before entering the manor (World 1, 7 turns) already had morning, hammer, gold and archives solved and rift 2, so these prerequisites were already met.",
+          "Signposting: the servants' door direction belongs to the earlier Sol pages objective (\"Somebody cut Sol's pages out...\" / \"Down the hill, and in by the servants' door.\"), js/game.js:1. The inside banner likewise belongs to the separate Father's laboratory objective. The purple decorative cloak is a plausible false lead for a player told \"First-years only, and that means a robe\". However, the game also gave correct clues: the map objective says \"Learn to weigh objects on the third floor in World 2, then pull Hybridity & Elemental Alchemy from the west shelves.\" (js/game.js:1), \"That's over where you wear purple.\" denotes the other world (rooms/tol-manor/js/main.js:1, ways()), and the second Archives hint says \"Go up the front stair to the great hall, then up the square stair in the side hall.\" (rooms/archives/js/main.js:329). The first Archives hint itself does not say to turn the world."
+        ],
+        "original_fix_direction": "Show an interaction prompt for the purple robe from the normal approach positions, including the bench in front of it, or make the robe obtainable directly from the floor. If a prerequisite is required, have the robe or the hints explain it. Blind finding; cause to be settled by the post-blind code check.",
+        "severity_change": "Major (unchanged); Priority P1 -> P2"
+      }
     }
   ],
   "human_tickets": [],
