@@ -170,6 +170,23 @@ with sync_playwright() as p:
      f.locator('#ask').click();grab('w2-hint')
     s=fixture('hall','front',0,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s);place(0,0,-7.1,0);grab('w1-stone-door');key('e');grab('w1-response');f.locator('#ask').click();grab('w1-hint')
     place(7.9,0,-7.2,0);grab('masons');res['world']=current(page)['w']
+   elif name=='street-left-stairs':
+    s=fixture('street','servants',0,keys=['before','rock','morning'],base=12);s['now']['rooms']['street']={'walk':{'out':1,'hort':True,'turnedOnce':True}};f=enter(page,s)
+    z=-63; y=f.evaluate('z=>__SLICE__.st.land(105,z)+.85',z);place(105,y,z,1.57);grab('edge-start');move(page,'w',2200);grab('edge-end');res['greeting']=f.evaluate('()=>({may:__SLICE__.S.may,first:__SLICE__.S.first,asked:__SLICE__.S.asked,busy:__SLICE__.busy})')
+    for i in range(25):
+     if f.evaluate('()=>__SLICE__.S.may'):break
+     page.keyboard.press('Space');page.wait_for_timeout(400)
+    grab('edge-greeting');res['after']=f.evaluate('()=>({may:__SLICE__.S.may,asked:__SLICE__.S.asked})')
+   elif name=='street-carriage-map':
+    s=fixture('street','servants',0,keys=['before','rock','morning'],base=12);s['now']['rooms']['street']={'walk':{'out':1,'hort':True,'turnedOnce':True}};f=enter(page,s)
+    page.locator('#menu').click();res['map']=page.locator('#next').inner_text();shot('map');page.locator('#shut').click();page.wait_for_timeout(300)
+    y=f.evaluate('()=>__SLICE__.st.land(-1.12,7.2)');place(-1.12,y,7.2,0);grab('carriage');key('e');grab('driver');res['dialogue']=f.locator('#line').inner_text()
+   elif name=='hall-archives-arrival':
+    s=fixture('hall','front',1,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s)
+    place(0,0,-7.1,0);grab('door');key('e');page.wait_for_function('()=>JSON.parse(localStorage.getItem("nyandor-game")).now.place==="archives"',timeout=30000);f=ready(page);grab('arrival');res['destination']=current(page)['place'];f.locator('#ask').click();grab('hint')
+   elif name=='archives-logbook':
+    s=fixture('archives','stair',1,keys=['before','rock','morning','street','hammer','gold'],base=29,room={'creek':True,'told':True,'scrap':True,'read':False,'open':True});f=enter(page,s)
+    place(0,0,-2.75,0);grab('desk');key('e');page.wait_for_timeout(900);grab('log');res['layout']=f.evaluate('()=>[...document.querySelectorAll("#panel .log,#panel .shut,#panel button,#panel svg")].map(e=>({tag:e.tagName,cls:e.getAttribute("class"),text:e.textContent.slice(0,500),rect:e.getBoundingClientRect().toJSON()}))')
    elif name=='before-dayafter':
     s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'knock':1,'act':'alley'};f=enter(page,s)
     f.wait_for_function('()=>__SLICE__.spots?.some(s=>s.id==="door")',timeout=30000);grab('street')
