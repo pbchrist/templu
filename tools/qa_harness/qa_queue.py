@@ -21,6 +21,12 @@ FINDING_CLASSES = frozenset({
     "requires_human_validation",
 })
 
+# Directive 2026-12-29 field. Distinct from the Phase 1A six-class taxonomy.
+FINDING_DEFECT_CLASS = frozenset({
+    "game_defect",
+    "agent_limitation",
+})
+
 CONFIDENCE_LEVELS = frozenset({"high", "medium", "low"})
 
 HUMAN_VALIDATION_STATES = frozenset({
@@ -129,7 +135,37 @@ def validate_qa_entry(entry: dict[str, Any]) -> list[str]:
     if not entry.get("reproduction_steps"):
         errors.append("reproduction_steps is required")
 
+    defect_class = entry.get("class")
+    if defect_class is not None and defect_class not in FINDING_DEFECT_CLASS:
+        errors.append("class must be game_defect or agent_limitation")
+
     return errors
+
+
+def require_publication_fields(entry: dict[str, Any]) -> list[str]:
+    """Fields required for findings published after the 2026-12-29 contract."""
+    errors = validate_qa_entry(entry)
+    if entry.get("class") not in FINDING_DEFECT_CLASS:
+        errors.append("class must be game_defect or agent_limitation")
+    impact = entry.get("player_impact")
+    if not impact:
+        conf = entry.get("confidence") if isinstance(entry.get("confidence"), dict) else {}
+        impact = conf.get("impact")
+    if not impact:
+        errors.append("player_impact is required")
+    loc = entry.get("location") if isinstance(entry.get("location"), dict) else {}
+    if not (loc.get("precise_location") or loc.get("room")):
+        errors.append("annotated location is required")
+    ev = entry.get("evidence") if isinstance(entry.get("evidence"), dict) else {}
+    pointers = ev.get("artifact_pointers") if isinstance(ev, dict) else None
+    if not pointers:
+        errors.append("screenshot evidence is required")
+    return errors
+
+
+def default_navigation_class(independent_game_evidence: bool) -> str:
+    """Agent navigation failures stay agent_limitation unless independently shown otherwise."""
+    return "game_defect" if independent_game_evidence else "agent_limitation"
 
 
 def build_baseline_reclassification() -> list[dict[str, Any]]:
@@ -529,6 +565,7 @@ def convert_human_ticket(raw: dict[str, Any]) -> dict[str, Any]:
         "severity": sev,
         "priority": "P1" if sev in ("Blocker", "Critical") else ("P2" if sev == "Major" else "P3"),
         "finding_class": "requires_human_validation",
+        "class": "game_defect",
         "candidate_interpretations": ["requires_human_validation"],
         "confidence": {
             "level": "medium",

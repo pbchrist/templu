@@ -155,7 +155,9 @@ class Tests(unittest.TestCase):
             addEventListener('keydown',e=>{if(e.key==='w')held=true});
             addEventListener('keyup',e=>{if(e.key==='w')held=false});
             function draw(){if(held)x+=3;c.fillStyle='#446688';c.fillRect(0,0,800,500);
-            for(let i=0;i<40;i++)for(let j=0;j<25;j++){c.fillStyle=(i+j)%2?'#ccaa77':'#335522';c.fillRect(i*24+x%48-48,j*24,18,18)}requestAnimationFrame(draw)}draw();
+            for(let i=0;i<40;i++)for(let j=0;j<25;j++){c.fillStyle=(i+j)%2?'#ccaa77':'#335522';c.fillRect(i*24+x%48-48,j*24,18,18)}
+            // Non-periodic marker so a 48px wrap cannot make first and final frames identical.
+            c.fillStyle='#ffffff';c.fillRect(12+(x%760),12,16,16);requestAnimationFrame(draw)}draw();
             </script>""")
             try:
                 r=drive(Drive.parse({"keys":["w"],"duration_ms":1300,"sample_ms":125}),

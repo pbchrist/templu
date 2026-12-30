@@ -1,0 +1,114 @@
+{
+  "schema": "templu.real-frame-labels.v1",
+  "note": "Hand-labelled from Door 3 screenshots. Boxes are normalized [left, top, right, bottom]. Prompt labels mark visible hint, dialogue, or map text, not MAP/HINT chrome.",
+  "landmarks": [
+    {"file": "door-approach-0122.jpg", "label": "door", "box": [0.40, 0.20, 0.54, 0.48]},
+    {"file": "mv11.jpg", "label": "door", "box": [0.40, 0.20, 0.54, 0.48]},
+    {"file": "mv4.jpg", "label": "arch", "box": [0.50, 0.02, 0.92, 0.70]},
+    {"file": "leg-end-sable-sign.png", "label": "sign", "box": [0.62, 0.00, 0.78, 0.14]},
+    {"file": "mv4.jpg", "label": "road", "box": [0.28, 0.58, 0.92, 0.96]},
+    {"file": "door-approach-0122.jpg", "label": "road", "box": [0.18, 0.42, 0.78, 0.78]},
+    {"file": "leg-hall.jpg", "label": "door", "box": [0.22, 0.28, 0.42, 0.72]},
+    {"file": "look-0117.jpg", "label": "arch", "box": [0.48, 0.38, 0.78, 0.62]}
+  ],
+  "prompts": [
+    {"file": "hint-0117.jpg", "present": true},
+    {"file": "h1.jpg", "present": true},
+    {"file": "h2.jpg", "present": true},
+    {"file": "h3.jpg", "present": true},
+    {"file": "h4.jpg", "present": true},
+    {"file": "map-0117.jpg", "present": true},
+    {"file": "leg-hall.jpg", "present": false},
+    {"file": "cur.jpg", "present": false},
+    {"file": "door-approach-0122.jpg", "present": false},
+    {"file": "mv1.jpg", "present": false},
+    {"file": "mv4.jpg", "present": false},
+    {"file": "mv8.jpg", "present": false},
+    {"file": "mv11.jpg", "present": false},
+    {"file": "t1.jpg", "present": false},
+    {"file": "t9.jpg", "present": false},
+    {"file": "leg-end.jpg", "present": false},
+    {"file": "s707.jpg", "present": false},
+    {"file": "face-0117.jpg", "present": false},
+    {"file": "look-0117.jpg", "present": false},
+    {"file": "leg-end-sable-sign.png", "present": false},
+    {"file": "leg2_start.jpg", "present": false},
+    {"file": "mv2.jpg", "present": false},
+    {"file": "mv5.jpg", "present": false}
+  ],
+  "places": [
+    {"file": "leg-hall.jpg", "place": "hall_alcove"},
+    {"file": "cur.jpg", "place": "hall_alcove"},
+    {"file": "door-approach-0122.jpg", "place": "front_doors"},
+    {"file": "mv11.jpg", "place": "front_doors"},
+    {"file": "mv4.jpg", "place": "arch_road"},
+    {"file": "mv1.jpg", "place": "garden_stall"},
+    {"file": "mv8.jpg", "place": "hedge_stall"},
+    {"file": "hint-0117.jpg", "place": "garden_hint"},
+    {"file": "map-0117.jpg", "place": "map"},
+    {"file": "leg-end-sable-sign.png", "place": "sable_sign"},
+    {"file": "t1.jpg", "place": "scroll_room"},
+    {"file": "t9.jpg", "place": "scroll_room"}
+  ],
+  "consecutive_tracks": [
+    {
+      "id": "h_scroll_cabinet",
+      "label": "scroll_cabinet",
+      "frames": [
+        {"file": "h1.jpg", "box": [0.63, 0.06, 0.995, 0.98]},
+        {"file": "h2.jpg", "box": [0.63, 0.06, 0.995, 0.98]},
+        {"file": "h3.jpg", "box": [0.63, 0.06, 0.995, 0.98]},
+        {"file": "h4.jpg", "box": [0.63, 0.06, 0.995, 0.98]}
+      ]
+    },
+    {
+      "id": "h_wood_post",
+      "label": "wood_post",
+      "frames": [
+        {"file": "h1.jpg", "box": [0.425, 0.00, 0.485, 0.92]},
+        {"file": "h2.jpg", "box": [0.425, 0.00, 0.485, 0.92]},
+        {"file": "h3.jpg", "box": [0.425, 0.00, 0.485, 0.92]},
+        {"file": "h4.jpg", "box": [0.425, 0.00, 0.485, 0.92]}
+      ]
+    },
+    {
+      "id": "front_door_revisit",
+      "label": "door",
+      "frames": [
+        {"file": "door-approach-0122.jpg", "box": [0.40, 0.20, 0.54, 0.48]},
+        {"file": "mv11.jpg", "box": [0.40, 0.20, 0.54, 0.48]}
+      ]
+    },
+    {
+      "id": "hall_door_revisit",
+      "label": "door",
+      "frames": [
+        {"file": "leg-hall.jpg", "box": [0.22, 0.28, 0.42, 0.72]},
+        {"file": "cur.jpg", "box": [0.22, 0.28, 0.42, 0.72]}
+      ]
+    },
+    {
+      "id": "scroll_floor",
+      "label": "floor",
+      "frames": [
+        {"file": "t11.jpg", "box": [0.00, 0.18, 0.78, 0.99]},
+        {"file": "t13.jpg", "box": [0.00, 0.16, 0.80, 0.99]},
+        {"file": "t14.jpg", "box": [0.00, 0.12, 0.82, 0.99]},
+        {"file": "leg2_start.jpg", "box": [0.00, 0.12, 0.82, 0.99]}
+      ]
+    },
+    {
+      "id": "mv10_mv11_door",
+      "label": "door",
+      "frames": [
+        {"file": "mv10.jpg", "box": [0.23, 0.18, 0.36, 0.38]},
+        {"file": "mv11.jpg", "box": [0.40, 0.20, 0.54, 0.48]}
+      ]
+    }
+  ],
+  "mv_sequence_drop_checks": [
+    {"from": "mv4.jpg", "to": "mv5.jpg", "label": "arch", "box": [0.50, 0.02, 0.92, 0.70]},
+    {"from": "mv1.jpg", "to": "mv2.jpg", "label": "path", "box": [0.28, 0.62, 0.78, 0.96]},
+    {"from": "mv7.jpg", "to": "mv8.jpg", "label": "facade_door", "box": [0.68, 0.34, 0.78, 0.50]}
+  ]
+}

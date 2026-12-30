@@ -166,9 +166,19 @@ class ConsolidatedQAQueue:
             ticket["fingerprint"] = fp
             ticket["repro_count"] = 1
             ticket["supporting_evidence"] = [ev_record]
-            errs = validate_qa_entry(ticket)
+            if ticket.get("finding_class") == "agent_capability_limitation" and not ticket.get("class"):
+                ticket["class"] = "agent_limitation"
+            if not ticket.get("player_impact"):
+                conf = ticket.get("confidence") if isinstance(ticket.get("confidence"), dict) else {}
+                if conf.get("impact"):
+                    ticket["player_impact"] = conf.get("impact")
+            try:
+                from .qa_queue import require_publication_fields
+            except ImportError:
+                from qa_queue import require_publication_fields
+            errs = require_publication_fields(ticket)
             if errs:
-                raise ValueError(f"Finding failed Phase 1A validation: {errs}")
+                raise ValueError(f"Finding failed QA execution-contract validation: {errs}")
 
             self.data["automated_tickets"].append(ticket)
             self.data["cross_links"] = cross_link_queues(

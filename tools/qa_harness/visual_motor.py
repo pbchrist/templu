@@ -8,8 +8,26 @@ from dataclasses import dataclass
 
 from PIL import Image, ImageChops, ImageStat
 
+try:
+    from .contract import load_contract
+except ImportError:
+    from contract import load_contract
+
 KEYS = frozenset(("w", "a", "s", "d", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"))
 SIZE = (160, 100)
+DURATION_MS_MIN = 250
+DURATION_MS_MAX = 12000
+PROMPT_WATCH = (0.08, 0.78, 0.92, 0.98)
+
+
+def _landmark_limits():
+    t = load_contract()["thresholds"]
+    return (
+        float(t["landmark_width_min"]),
+        float(t["landmark_width_max"]),
+        float(t["landmark_height_min"]),
+        float(t["landmark_height_max"]),
+    )
 
 
 @dataclass(frozen=True)
@@ -20,10 +38,12 @@ class Drive:
     watch: tuple[float, float, float, float] | None
     landmark: tuple[float, float, float, float] | None = None
     steer: tuple[str, str] | None = None
+    stop_on_prompt: bool = False
+    stop_on_arrival: bool = False
 
     @classmethod
     def parse(cls, body):
-        allowed = {"keys", "duration_ms", "sample_ms", "watch", "include_base64", "inference_think_ms", "op", "landmark", "steer"}
+        allowed = {"keys", "duration_ms", "sample_ms", "watch", "include_base64", "inference_think_ms", "op", "landmark", "steer", "stop_on_prompt", "stop_on_arrival"}
         if set(body) - allowed:
             raise ValueError("Unexpected motor argument")
         keys = body.get("keys")
@@ -37,8 +57,8 @@ class Drive:
             raise ValueError("Opposed keys")
         duration = body.get("duration_ms", 2000)
         sample = body.get("sample_ms", 125)
-        if type(duration) is not int or not 250 <= duration <= 4000:
-            raise ValueError("duration_ms must be 250–4000")
+        if type(duration) is not int or not DURATION_MS_MIN <= duration <= DURATION_MS_MAX:
+            raise ValueError(f"duration_ms must be {DURATION_MS_MIN}–{DURATION_MS_MAX}")
         if type(sample) is not int or not 80 <= sample <= 400:
             raise ValueError("sample_ms must be 80–400")
         watch = body.get("watch")
@@ -50,21 +70,36 @@ class Drive:
             watch = tuple(watch)
         landmark, steer = body.get("landmark"), body.get("steer")
         if landmark is not None or steer is not None:
+            wmin, wmax, hmin, hmax = _landmark_limits()
             if (not isinstance(landmark, list) or len(landmark) != 4
                     or any(type(v) not in (int,float) or not math.isfinite(v) or not 0 <= v <= 1 for v in landmark)
-                    or not .05 <= landmark[2]-landmark[0] <= .37 or not .08 <= landmark[3]-landmark[1] <= .60):
+                    or not wmin <= landmark[2]-landmark[0] <= wmax or not hmin <= landmark[3]-landmark[1] <= hmax):
                 raise ValueError("landmark needs a distinctive normalized screen rectangle")
-            if (len(keys) != 1 or not isinstance(steer,list) or len(steer)!=2
+            turn_keys = {"a", "d", "A", "D", "ArrowLeft", "ArrowRight"}
+            turn_only = len(keys) == 1 and keys[0] in turn_keys
+            if turn_only and steer is None:
+                landmark, steer = tuple(landmark), None
+            elif (len(keys) != 1 or not isinstance(steer,list) or len(steer)!=2
                     or any(not isinstance(v,str) or v not in KEYS or v in keys for v in steer)
                     or steer[0]==steer[1]):
                 raise ValueError("Landmark steering requires one forward key and two distinct calibrated steering keys")
-            landmark, steer = tuple(landmark), tuple(steer)
-        return cls(tuple(keys), duration, sample, watch, landmark, steer)
+            else:
+                landmark, steer = tuple(landmark), tuple(steer)
+        stop_on_prompt = bool(body.get("stop_on_prompt", False))
+        stop_on_arrival = bool(body.get("stop_on_arrival", False))
+        if stop_on_arrival and landmark is None:
+            raise ValueError("stop_on_arrival requires a landmark")
+        return cls(tuple(keys), duration, sample, watch, landmark, steer, stop_on_prompt, stop_on_arrival)
 
 
 def thumbnail(raw):
     with Image.open(io.BytesIO(raw)) as image:
         return image.convert("L").resize(SIZE, Image.Resampling.BILINEAR)
+
+
+def rgb_image(raw):
+    with Image.open(io.BytesIO(raw)) as image:
+        return image.convert("RGB")
 
 
 def region(image, box):
@@ -101,22 +136,33 @@ def spatial_motion(before, after):
     return sum(scores) / len(scores)
 
 
-def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capture=None):
+def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capture=None, abort_check=None):
     """Run on the browser owner thread. capture() returns only rendered image bytes.
-    Stop on possible stalls, abrupt scene changes, watched-region changes, or budget.
-    Image motion is not proof of traversal; callers must interpret final evidence.
+    Stop on possible stalls, abrupt scene changes, watched-region changes, prompts,
+    landmark arrival, abort, or budget. Image motion is not proof of traversal;
+    callers must interpret final evidence.
     """
     start = clock()
     first_raw = capture()
     first = previous = thumbnail(first_raw)
     previous_time = clock()
+    tracker = None
     try:
-        landmark = Landmark(first, command.landmark) if command.landmark else None
+        if command.landmark:
+            try:
+                from .player_runtime.tracker import LandmarkTracker
+            except ImportError:
+                from player_runtime.tracker import LandmarkTracker
+            tracker = LandmarkTracker(rgb_image(first_raw), list(command.landmark), "motor")
     except ValueError:
         return {"reason": "landmark_untrackable", "keys_released": True, "motion_ms": 0,
                 "wall_ms": round((clock()-start)*1000,1), "sample_count": 0, "p95_sample_gap_ms": None,
-                "sample_gaps_ms": [], "samples": [], "first_raw": first_raw, "final_raw": first_raw}
+                "sample_gaps_ms": [], "samples": [], "first_raw": first_raw, "final_raw": first_raw,
+                "landmark_used": bool(command.landmark), "steer_used": bool(command.steer),
+                "tracker_updates": 0, "tracker_drops": 0, "tracker_drop_rate": None}
     steering_key = None
+    tracker_updates = 0
+    tracker_drops = 0
     movement_start = clock()
     last_progress = movement_start
     intervals = []
@@ -153,14 +199,41 @@ def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capt
             if command.watch and watched > .24:
                 reason = "watch_change"
                 break
-            if landmark:
-                point = landmark.locate(current)
-                if point is None:
+            if command.stop_on_prompt:
+                prompt_changed = difference(first, current, PROMPT_WATCH)[0]
+                first_std = ImageStat.Stat(region(first, PROMPT_WATCH)).stddev[0]
+                current_std = ImageStat.Stat(region(current, PROMPT_WATCH)).stddev[0]
+                records[-1]["prompt_changed"] = round(prompt_changed, 3)
+                # Floor/camera motion also changes the HUD band. Require a contrast
+                # jump consistent with newly drawn prompt text, not texture scroll.
+                if prompt_changed > .18 and current_std > first_std + 8:
+                    reason = "prompt"
+                    break
+            if abort_check and abort_check():
+                reason = "aborted"
+                break
+            if tracker is not None:
+                tracker_updates += 1
+                tracked = tracker.update(rgb_image(raw))
+                if tracked is None:
+                    tracker_drops += 1
                     reason = "landmark_lost"
                     break
+                point = (tracked["cx"], tracked["cy"])
                 records[-1]["landmark_x"] = round(point[0], 3)
+                records[-1]["landmark_y"] = round(point[1], 3)
+                records[-1]["landmark_box"] = [round(v, 4) for v in tracked["box"]]
+                records[-1]["tracker_method"] = tracked["method"]
+                records[-1]["tracker_score"] = round(float(tracked["score"]), 3)
+                if command.stop_on_arrival and (
+                    tracked.get("arrived") or (.42 <= point[0] <= .58 and point[1] >= .48)
+                ):
+                    reason = "arrival"
+                    break
                 # The agent must first verify which keys move the landmark toward center.
-                desired = command.steer[0] if point[0] < .42 else command.steer[1] if point[0] > .58 else None
+                desired = None
+                if command.steer:
+                    desired = command.steer[0] if point[0] < .42 else command.steer[1] if point[0] > .58 else None
                 if desired != steering_key:
                     if steering_key:
                         up(steering_key)
@@ -190,10 +263,14 @@ def drive(command, capture, down, up, wait, clock=time.perf_counter, sample_capt
     total_ms = round((clock()-start)*1000, 1)
     ordered = sorted(intervals)
     p95 = ordered[max(0, math.ceil(len(ordered)*.95)-1)] if ordered else None
+    drop_rate = (tracker_drops / tracker_updates) if tracker_updates else None
     return {"reason": reason, "keys_released": keys_released, "motion_ms": movement_ms,
             "wall_ms": total_ms, "sample_count": len(intervals), "p95_sample_gap_ms": p95,
             "sample_gaps_ms": intervals, "samples": records,
-            "first_raw": first_raw, "final_raw": final_raw}
+            "first_raw": first_raw, "final_raw": final_raw,
+            "landmark_used": bool(command.landmark), "steer_used": bool(command.steer),
+            "tracker_updates": tracker_updates, "tracker_drops": tracker_drops,
+            "tracker_drop_rate": None if drop_rate is None else round(drop_rate, 4)}
 
 class Landmark:
     """Track a distinctive, player-selected visible patch, not a world coordinate.

@@ -1,0 +1,14 @@
+[Unit]
+Description=Templu isolated player/observer QA daemon
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/patrick/templu-qa
+EnvironmentFile=%h/.config/templu-qa/daemon.env
+ExecStart=/usr/bin/python3 -m tools.qa_harness.isolated_daemon --mode playwright --player-port 19881 --observer-port 19882 --runs-dir /home/patrick/.cache/templu-runs
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

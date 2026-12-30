@@ -330,6 +330,8 @@ class TestPhase1AAutomatedGitPublisher(unittest.TestCase):
             "severity": severity,
             "priority": "P1" if severity in ("Critical", "Blocker") else "P2",
             "finding_class": "confirmed_technical_defect",
+            "class": "game_defect",
+            "player_impact": severity,
             "confidence": {
                 "level": "high",
                 "rationale": "Deterministic reproduction in mock/live test.",
