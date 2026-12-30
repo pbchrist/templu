@@ -1,0 +1,487 @@
+{
+  "case": "manor-twins",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "twins-w2": {
+    "p": [
+      -3.5,
+      3.2,
+      -0.8
+    ],
+    "w": 1,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo out",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "map-w2": "Father’s laboratory\n\nSol’s pages are in there with him, and he won’t open the door to you. He might to the twins.\n\nThey’re upstairs in World 1, outside their own room. Hold R and drag to turn if you’re in World 2.\n\nThe furbidden stacks\n\nYour uncle worked down here once. Then he found something out, and they struck his name off.\n\nLearn to weigh objects on the third floor in World 2, then pull Hybridity & Elemental Alchemy from the west shelves.",
+  "twins-w1": {
+    "p": [
+      -3.5,
+      3.2,
+      -0.8
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Talk to the twins",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTalk to the twins",
+      "rect": {
+        "x": 534.2265625,
+        "y": 703,
+        "width": 211.546875,
+        "height": 49,
+        "top": 703,
+        "right": 745.7734375,
+        "bottom": 752,
+        "left": 534.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "twins-hint": {
+    "p": [
+      -3.5,
+      3.2,
+      -0.8
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Talk to the twins",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Father has the pages, and he won’t open the laboratory for you.",
+      "rect": {
+        "x": 354,
+        "y": 48,
+        "width": 572,
+        "height": 49,
+        "top": 48,
+        "right": 926,
+        "bottom": 97,
+        "left": 354
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTalk to the twins",
+      "rect": {
+        "x": 534.2265625,
+        "y": 703,
+        "width": 211.546875,
+        "height": 49,
+        "top": 703,
+        "right": 745.7734375,
+        "bottom": 752,
+        "left": 534.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "actors": {
+    "ysaris": {
+      "on": true,
+      "here": true,
+      "p": [
+        -3.9,
+        3.2,
+        -1.5
+      ]
+    },
+    "myrrha": {
+      "on": true,
+      "here": true,
+      "p": [
+        -3.3,
+        3.2,
+        -1.8
+      ]
+    }
+  },
+  "choices": "1There’s a mouse in the hall.\n2Myrrha broke the blue vase.\n3Y’saris has a stomachache.\n4Not yet.",
+  "pre-honey": {
+    "p": [
+      -3.2,
+      3.2,
+      -0.62
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Tell them the plan",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Find the honey in the kitchen, hide it, then come back to the twins.",
+      "rect": {
+        "x": 342,
+        "y": 48,
+        "width": 596,
+        "height": 49,
+        "top": 48,
+        "right": 938,
+        "bottom": 97,
+        "left": 342
+      },
+      "hidden": false,
+      "opacity": "0.741238",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTell them the plan",
+      "rect": {
+        "x": 527.2265625,
+        "y": 703,
+        "width": 225.546875,
+        "height": 49,
+        "top": 703,
+        "right": 752.7734375,
+        "bottom": 752,
+        "left": 527.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Myrrha\nHe’ll find the honey too fast.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "What do they tell him?",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "honey-hint": {
+    "p": [
+      -3.2,
+      3.2,
+      -0.62
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Tell them the plan",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "A stomachache would do it, but Myrrha is worried he’ll be too quick with the honey.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTell them the plan",
+      "rect": {
+        "x": 527.2265625,
+        "y": 703,
+        "width": 225.546875,
+        "height": 49,
+        "top": 703,
+        "right": 752.7734375,
+        "bottom": 752,
+        "left": 527.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Myrrha\nHe’ll find the honey too fast.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "What do they tell him?",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}

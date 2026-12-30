@@ -1,0 +1,99 @@
+{
+  "case": "manor-twins",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "twins-w2": {
+    "p": [
+      -3.5,
+      3.2,
+      -0.8
+    ],
+    "w": 1,
+    "part": 5,
+    "phase": null,
+    "offer": "EGo out",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo out",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "map-w2": "Father’s laboratory\n\nSol’s pages are in there with him, and he won’t open the door to you. He might to the twins.\n\nThey’re upstairs, outside their own room.\n\nThe furbidden stacks\n\nYour uncle worked down here once. Then he found something out, and they struck his name off.\n\nLearn to weigh objects on the third floor in World 2, then pull Hybridity & Elemental Alchemy from the west shelves.",
+  "error": "Locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"#menu\")\n    - locator resolved to <button id=\"menu\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section id=\"map\" class=\"on\" aria-label=\"The map\">…</section> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section id=\"map\" class=\"on\" aria-label=\"The map\">…</section> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    19 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <section id=\"map\" class=\"on\" aria-label=\"The map\">…</section> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+}

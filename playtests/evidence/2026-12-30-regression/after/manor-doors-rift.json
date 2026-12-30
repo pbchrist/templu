@@ -1,0 +1,1345 @@
+{
+  "case": "manor-doors-rift",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "guest-door": {
+    "p": [
+      -1.5,
+      3.2,
+      -2.5200004565780856
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Try the door",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTry the door",
+      "rect": {
+        "x": 549.7265625,
+        "y": 703,
+        "width": 180.546875,
+        "height": 49,
+        "top": 703,
+        "right": 730.2734375,
+        "bottom": 752,
+        "left": 549.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "guest-door-feedback": {
+    "p": [
+      -1.5,
+      3.2,
+      -2.5200004565780856
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Try the door",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Locked. Father’s laboratory is down the hall to the east.",
+      "rect": {
+        "x": 385.5,
+        "y": 48,
+        "width": 509,
+        "height": 49,
+        "top": 48,
+        "right": 894.5,
+        "bottom": 97,
+        "left": 385.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTry the door",
+      "rect": {
+        "x": 549.7265625,
+        "y": 703,
+        "width": 180.546875,
+        "height": 49,
+        "top": 703,
+        "right": 730.2734375,
+        "bottom": 752,
+        "left": 549.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "lab-approach": {
+    "p": [
+      6.2,
+      3.2,
+      3.1
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Locked. Father’s laboratory is down the hall to the east.",
+      "rect": {
+        "x": 385.5,
+        "y": 48,
+        "width": 509,
+        "height": 49,
+        "top": 48,
+        "right": 894.5,
+        "bottom": 97,
+        "left": 385.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ETry the door",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.711592653589793
+  },
+  "lab-door": {
+    "p": [
+      8.45,
+      3.2,
+      3.1
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Father’s laboratory (locked)",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Locked. Father’s laboratory is down the hall to the east.",
+      "rect": {
+        "x": 385.5,
+        "y": 48,
+        "width": 509,
+        "height": 49,
+        "top": 48,
+        "right": 894.5,
+        "bottom": 97,
+        "left": 385.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nFather’s laboratory (locked)",
+      "rect": {
+        "x": 487.2265625,
+        "y": 703,
+        "width": 305.546875,
+        "height": 49,
+        "top": 703,
+        "right": 792.7734375,
+        "bottom": 752,
+        "left": 487.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.711592653589793
+  },
+  "lab-door-hint": {
+    "p": [
+      8.45,
+      3.2,
+      3.1
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Father’s laboratory (locked)",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Father’s laboratory is locked here. R and drag across to slip through from the other world.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 79.453125,
+        "top": 48,
+        "right": 1000,
+        "bottom": 127.453125,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nFather’s laboratory (locked)",
+      "rect": {
+        "x": 487.2265625,
+        "y": 703,
+        "width": 305.546875,
+        "height": 49,
+        "top": 703,
+        "right": 792.7734375,
+        "bottom": 752,
+        "left": 487.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.711592653589793
+  },
+  "short-start": {
+    "p": [
+      -11,
+      0,
+      4.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Father’s laboratory is locked here. R and drag across to slip through from the other world.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 79.453125,
+        "top": 48,
+        "right": 1000,
+        "bottom": 127.453125,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EFather’s laboratory (locked)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "short-end": {
+    "p": [
+      -11,
+      0,
+      4.3
+    ],
+    "w": 1,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Father’s laboratory is locked here. R and drag across to slip through from the other world.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 79.453125,
+        "top": 48,
+        "right": 1000,
+        "bottom": 127.453125,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EFather’s laboratory (locked)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "short-reverse": {
+    "p": [
+      -11,
+      0,
+      4.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Up the stairs from the hall. Father’s laboratory is at the end of the corridor, and your sisters are by their door. H if you’re stuck.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 79.453125,
+        "top": 48,
+        "right": 1000,
+        "bottom": 127.453125,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EFather’s laboratory (locked)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "blocked-start": {
+    "p": [
+      -3.1,
+      0,
+      -5.1
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Up the stairs from the hall. Father’s laboratory is at the end of the corridor, and your sisters are by their door. H if you’re stuck.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 79.453125,
+        "top": 48,
+        "right": 1000,
+        "bottom": 127.453125,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EFather’s laboratory (locked)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "blocked-result": {
+    "p": [
+      -3.1,
+      0,
+      -5.1
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Not with somebody this near who knows you.",
+      "rect": {
+        "x": 428,
+        "y": 48,
+        "width": 424,
+        "height": 49,
+        "top": 48,
+        "right": 852,
+        "bottom": 97,
+        "left": 428
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EFather’s laboratory (locked)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "binders": {
+    "b": [
+      {
+        "x": 10.75,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 11.05,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 11.35,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 11.65,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 11.95,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 12.25,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 12.55,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 12.85,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      },
+      {
+        "x": 13.15,
+        "z": -0.1299999999999999,
+        "y": 3.3000000000000003
+      }
+    ],
+    "gap": 6
+  },
+  "wrong-binder": {
+    "p": [
+      11.35,
+      3.2,
+      0.7299995434219142
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Pull out binder #3",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Not with somebody this near who knows you.",
+      "rect": {
+        "x": 428,
+        "y": 48,
+        "width": 424,
+        "height": 49,
+        "top": 48,
+        "right": 852,
+        "bottom": 97,
+        "left": 428
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPull out binder #3",
+      "rect": {
+        "x": 526.7265625,
+        "y": 703,
+        "width": 226.546875,
+        "height": 49,
+        "top": 703,
+        "right": 753.2734375,
+        "bottom": 752,
+        "left": 526.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "wrong-feedback": {
+    "p": [
+      11.35,
+      3.2,
+      0.7299995434219142
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Not with somebody this near who knows you.",
+      "rect": {
+        "x": 428,
+        "y": 48,
+        "width": 424,
+        "height": 49,
+        "top": 48,
+        "right": 852,
+        "bottom": 97,
+        "left": 428
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EPull out binder #3",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nLaboratory notes. Must be.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "wrong_leaves": false,
+  "correct-binder": {
+    "p": [
+      12.55,
+      3.2,
+      0.7299995434219142
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Pull out binder #7",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Not with somebody this near who knows you.",
+      "rect": {
+        "x": 428,
+        "y": 48,
+        "width": 424,
+        "height": 49,
+        "top": 48,
+        "right": 852,
+        "bottom": 97,
+        "left": 428
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPull out binder #7",
+      "rect": {
+        "x": 525.7265625,
+        "y": 703,
+        "width": 228.546875,
+        "height": 49,
+        "top": 703,
+        "right": 754.2734375,
+        "bottom": 752,
+        "left": 525.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nLaboratory notes. Must be.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "correct_leaves": true,
+  "correct-pickup": {
+    "p": [
+      12.55,
+      3.2,
+      0.7299995434219142
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Not with somebody this near who knows you.",
+      "rect": {
+        "x": 428,
+        "y": 48,
+        "width": 424,
+        "height": 49,
+        "top": 48,
+        "right": 852,
+        "bottom": 97,
+        "left": 428
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EPull out binder #7",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nLaboratory notes. Must be.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}

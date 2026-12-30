@@ -1,0 +1,6 @@
+{
+  "case": "rock-ritual",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "error": "Frame.wait_for_function: Timeout 30000ms exceeded."
+}

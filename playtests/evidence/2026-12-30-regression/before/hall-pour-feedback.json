@@ -1,0 +1,482 @@
+{
+  "case": "hall-pour-feedback",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "ladle": {
+    "p": [
+      8.8,
+      0,
+      -1
+    ],
+    "w": 0,
+    "part": 0,
+    "phase": null,
+    "offer": "Take the ladle",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake the ladle",
+      "rect": {
+        "x": 544.7265625,
+        "y": 703,
+        "width": 190.546875,
+        "height": 49,
+        "top": 703,
+        "right": 735.2734375,
+        "bottom": 752,
+        "left": 544.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Acolyte\nState your business with the Magical Guild of Voreath.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.2245096706418375
+  },
+  "stand": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 0,
+    "part": 0,
+    "phase": null,
+    "offer": "Pour",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "Hold E to pour. Let go to stop. S to step back.",
+      "rect": {
+        "x": 404.953125,
+        "y": 48,
+        "width": 470.09375,
+        "height": 50.453125,
+        "top": 48,
+        "right": 875.046875,
+        "bottom": 98.453125,
+        "left": 404.953125
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPour",
+      "rect": {
+        "x": 582.2265625,
+        "y": 703,
+        "width": 115.546875,
+        "height": 49,
+        "top": 703,
+        "right": 697.7734375,
+        "bottom": 752,
+        "left": 582.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Acolyte\nState your business with the Magical Guild of Voreath.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.144473588505521
+  },
+  "bad-beat": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 0,
+    "part": 0,
+    "phase": null,
+    "offer": "Pour",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "Wait until her weight opens the crack wide, then pour!",
+      "rect": {
+        "x": 391,
+        "y": 48,
+        "width": 498,
+        "height": 49,
+        "top": 48,
+        "right": 889,
+        "bottom": 97,
+        "left": 391
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPour",
+      "rect": {
+        "x": 582.2265625,
+        "y": 703,
+        "width": 115.546875,
+        "height": 49,
+        "top": 703,
+        "right": 697.7734375,
+        "bottom": 752,
+        "left": 582.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Acolyte\nState your business with the Magical Guild of Voreath.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.144473588505521
+  },
+  "empty": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 0,
+    "part": 0,
+    "phase": null,
+    "offer": "Fill the ladle",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "Empty. E to refill the ladle.",
+      "rect": {
+        "x": 492.7265625,
+        "y": 48,
+        "width": 294.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 787.2734375,
+        "bottom": 98.453125,
+        "left": 492.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nFill the ladle",
+      "rect": {
+        "x": 550.2265625,
+        "y": 703,
+        "width": 179.546875,
+        "height": 49,
+        "top": 703,
+        "right": 729.7734375,
+        "bottom": 752,
+        "left": 550.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Acolyte\nState your business with the Magical Guild of Voreath.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.144473588505521
+  },
+  "water-empty": 0,
+  "refill": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 0,
+    "part": 0,
+    "phase": null,
+    "offer": "Stand over the crack",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nStand over the crack",
+      "rect": {
+        "x": 519.2265625,
+        "y": 703,
+        "width": 241.546875,
+        "height": 49,
+        "top": 703,
+        "right": 760.7734375,
+        "bottom": 752,
+        "left": 519.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Acolyte\nState your business with the Magical Guild of Voreath.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.144473588505521
+  },
+  "water-refill": 1,
+  "map-css": {
+    "bg": "rgba(12, 7, 20, 0.8)",
+    "fg": "rgb(246, 236, 214)",
+    "opacity": "0.88",
+    "rect": {
+      "x": 14,
+      "y": 12,
+      "width": 73.9375,
+      "height": 46.515625,
+      "top": 12,
+      "right": 87.9375,
+      "bottom": 58.515625,
+      "left": 14
+    }
+  }
+}
