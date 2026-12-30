@@ -118,7 +118,7 @@ with sync_playwright() as p:
     s=fixture('manor','servants',0,room={'honey':True,'searched':True,'leaves':True,'paid':True,'night':True,'tuna':True,'salt':False,'supper':False});f=enter(page,s)
     place(-4.6,0,-6.8,3.14);grab('salt');key('e')
     res['dialogue']=[]
-    for i in range(100):
+    for i in range(180):
      v=f.evaluate('()=>{const x=__SLICE__,a=x.A.father;return {said:x.said,who:document.querySelector("#who").innerText,head:x.scr(a.cat.headPos(x.V())),telling:x.S.telling,camera:x.st.cam.position.toArray()}}')
      if v['said'] and v['who']=='Father' and not any(d['said']==v['said'] for d in res['dialogue']):
       page.wait_for_timeout(500)
@@ -170,6 +170,52 @@ with sync_playwright() as p:
      f.locator('#ask').click();grab('w2-hint')
     s=fixture('hall','front',0,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s);place(0,0,-7.1,0);grab('w1-stone-door');key('e');grab('w1-response');f.locator('#ask').click();grab('w1-hint')
     place(7.9,0,-7.2,0);grab('masons');res['world']=current(page)['w']
+   elif name=='before-dayafter':
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'knock':1,'act':'alley'};f=enter(page,s)
+    f.wait_for_function('()=>__SLICE__.spots?.some(s=>s.id==="door")',timeout=30000);grab('street')
+    res['start_y']=f.evaluate('()=>__SLICE__.me.p.y')
+    page.keyboard.down('Space');res['height_samples']=[]
+    for i in range(20):
+     page.wait_for_timeout(125);res['height_samples'].append(f.evaluate('()=>__SLICE__.me.p.y'))
+    page.keyboard.up('Space');page.wait_for_timeout(500);grab('after-space');res['final_y']=f.evaluate('()=>__SLICE__.me.p.y')
+    place(909.3,0,-3.35,1.57);grab('door');key('e');page.wait_for_timeout(3500);grab('bookshop-dialogue');res['next_text']=f.locator('#next').inner_text()
+   elif name=='before-alley-hide':
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'act':'alley'};f=enter(page,s)
+    for i in range(140):
+     v=f.evaluate('()=>{let x=__SLICE__;return {busy:x.busy,spots:x.spots.map(o=>({id:o.id,t:o.t,x:o.x,z:o.z})),r:x.A.robed.p.toArray(),gone:x.A.robed.gone}}')
+     if any(q['id']=='hide' for q in v['spots']):break
+     if not v['busy']:
+      sign=next((q for q in v['spots'] if q['id']=='sign'),None)
+      if sign:
+       place(sign['x']-.35,0,sign['z'],1.57);grab('sign');key('e')
+      elif not v['gone']:place(v['r'][0]-.15,0,v['r'][2]+.6,3.14)
+     else:page.keyboard.press('Space');page.wait_for_timeout(350)
+     page.wait_for_timeout(350)
+    f.wait_for_function('()=>__SLICE__.spots?.some(s=>s.id==="hide")',timeout=20000)
+    t=f.evaluate('()=>{let a=__SLICE__.spots.find(s=>s.id==="hide");return [a.x,a.z,a.r]}');res['hide_target']=t
+    for k,dx,dz in [('behind',0,0),('left',-.5,.6),('right',.6,.6)]:
+     place(t[0]+dx,0,t[1]+dz,3.14);grab(k)
+    place(t[0],0,t[1],3.14);key('e');page.wait_for_timeout(650);grab('hidden')
+   elif name=='before-cellar':
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'act':'cellar'};f=enter(page,s)
+    for i in range(130):
+     if f.evaluate('()=>__SLICE__.spots.some(s=>s.id==="crate")'):break
+     page.keyboard.press('Space');page.wait_for_timeout(400)
+    f.wait_for_function('()=>__SLICE__.spots.some(s=>s.id==="crate")',timeout=20000);grab('free')
+    res['boxes']=f.evaluate('()=>__SLICE__.st.boxes.filter(b=>b.x0>290&&b.x0<310).map(b=>[b.x0,b.x1,b.z0,b.z1,b.tag])')
+    for label,x,z,yaw in [('stool',299.1,1.1,3.14),('table-aisle',300.2,1.5,3.14),('far-aisle',301.65,.2,-1.57)]:
+     place(x,0,z,yaw);grab(label+'-start');move(page,'w',700);grab(label+'-forward');move(page,'s',700);grab(label+'-back')
+    place(299.1,0,.95,3.14);grab('crate');key('e');page.wait_for_timeout(800);grab('sit')
+   elif name=='before-tavern':
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'act':'tavern'};f=enter(page,s)
+    for i in range(45):
+     if f.evaluate('()=>__SLICE__.spots.some(s=>s.id==="fire")'):break
+     page.keyboard.press('Space');page.wait_for_timeout(400)
+    f.wait_for_function('()=>__SLICE__.spots.some(s=>s.id==="fire")',timeout=20000)
+    t=f.evaluate('()=>{let a=__SLICE__.spots.find(s=>s.id==="fire");return [a.x,a.z,a.r]}');res['fire_target']=t
+    place(t[0],0,t[1]+.6,3.14);grab('fire-approach');key('e')
+    for i in range(8):
+     page.wait_for_timeout(900);grab('fire-dialogue-'+str(i));page.keyboard.press('Space')
    elif name=='rock-ritual':
     s=fixture('rock','rickshaw',1,keys=['before'],base=22);f=enter(page,s)
     # Wait for real near-tree affordance; direct position only.
@@ -198,6 +244,12 @@ with sync_playwright() as p:
     page.locator('#menu').tap();page.wait_for_timeout(400);shot('map')
     res['svg']=page.evaluate('()=>[...document.querySelectorAll("svg text")].filter(x=>x.getClientRects().length).slice(0,20).map(x=>({text:x.textContent,pointer:getComputedStyle(x).pointerEvents,rect:x.getBoundingClientRect().toJSON()}))')
     res['map-text']=page.locator('#next').inner_text()
+   elif name=='graphics-loss':
+    f=enter(page,save(29));res['before']=current(page);shot('before')
+    res['lose']=f.evaluate('()=>{let g=__SLICE__.st.r.getContext(),e=g.getExtension("WEBGL_lose_context");if(!e)return false;e.loseContext();return true}')
+    page.locator('#buttons button').filter(has_text='Retry this room').wait_for(state='visible',timeout=13000);shot('recovery')
+    res['recovery_text']=page.locator('#why').inner_text();page.locator('#buttons button').filter(has_text='Retry this room').click();f=ready(page);shot('reopened')
+    res['after']=current(page);res['restored']=f.evaluate('()=>!__SLICE__.st.r.getContext().isContextLost()');res['frames']=page.locator('#room iframe').count()
    elif name=='archives-casebook-save':
     s=fixture('archives','stair',1,keys=['before','rock','morning','street','hammer','gold'],base=29,room={'creek':True,'told':True,'scrap':True,'read':True,'met':['doye','notch','log','kaelen']});f=enter(page,s)
     res['prior']=current(page)['solved'];f.locator('#case').click();page.wait_for_timeout(350);grab('case-open')
@@ -213,7 +265,7 @@ with sync_playwright() as p:
     s=fixture('manor','servants',0,room={'honey':True,'searched':False,'leaves':False});f=enter(page,s)
     f.evaluate('()=>{const x=__SLICE__;x.S.away=true;x.S.q="turn";x.A.father.put(-3.7,0,-5.1,0)}');place(8.45,3.2,3.1,1.57);key('e');grab('locked')
     drag(900,300);grab('other-world');move(page,'w',1700);grab('through');res['inside']=f.evaluate('()=>__SLICE__.me.p.x>9.5')
-    place(16.75,3.2,4.2,0);grab('pile-w2');drag(300,900);grab('pile-w1');key('e');page.wait_for_timeout(900);grab('margin-note');res['searched']=current(page)['rooms']['manor'].get('searched')
+    place(16.75,3.2,4.2,0);grab('pile-w2');drag(300,900);grab('pile-w1');key('e');page.wait_for_timeout(1700);grab('margin-note');res['searched']=current(page)['rooms']['manor'].get('searched')
    elif name=='archives-creek-casebook':
     s=fixture('archives','creek',1,base=29);f=enter(page,s);grab('creek-w2');res['doye-before']=f.evaluate('()=>Object.fromEntries(Object.entries(__SLICE__.A).filter(([k])=>k.includes("doye")).map(([k,a])=>[k,{on:a.on,here:a.here,p:a.p.toArray()}]))')
     drag(60,1220);grab('creek-w1');res['doye-after']=f.evaluate('()=>Object.fromEntries(Object.entries(__SLICE__.A).filter(([k])=>k.includes("doye")).map(([k,a])=>[k,{on:a.on,here:a.here,p:a.p.toArray()}]))')
