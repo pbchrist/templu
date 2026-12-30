@@ -1,0 +1,470 @@
+{
+  "case": "before-dayafter",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "street": {
+    "p": [
+      905.2,
+      0,
+      -4.1
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The bookshop, the next day.",
+      "rect": {
+        "x": 497.5,
+        "y": 48,
+        "width": 285,
+        "height": 49,
+        "top": 48,
+        "right": 782.5,
+        "bottom": 97,
+        "left": 497.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 660.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 660.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -1.5707963267948966
+  },
+  "start_y": 0,
+  "height_samples": [
+    0.6035697399999986,
+    0.9416663199999998,
+    1.1008228999999996,
+    1.076799350000001,
+    0.7934336500000033,
+    0.29532567000000676,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "after-space": {
+    "p": [
+      905.2,
+      0,
+      -4.1
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The bookshop, the next day.",
+      "rect": {
+        "x": 497.5,
+        "y": 48,
+        "width": 285,
+        "height": 49,
+        "top": 48,
+        "right": 782.5,
+        "bottom": 97,
+        "left": 497.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 660.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 660.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -1.5707963267948966
+  },
+  "final_y": 0,
+  "door": {
+    "p": [
+      909.2900001141445,
+      0,
+      -3.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Push the door",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The bookshop, the next day.",
+      "rect": {
+        "x": 497.5,
+        "y": 48,
+        "width": 285,
+        "height": 49,
+        "top": 48,
+        "right": 782.5,
+        "bottom": 97,
+        "left": 497.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPush the door",
+      "rect": {
+        "x": 544.7265625,
+        "y": 703,
+        "width": 190.546875,
+        "height": 49,
+        "top": 703,
+        "right": 735.2734375,
+        "bottom": 752,
+        "left": 544.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 660.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 660.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 4.711592653589793
+  },
+  "bookshop-dialogue": {
+    "p": [
+      909.18,
+      0,
+      -3.42
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The bookshop, the next day.",
+      "rect": {
+        "x": 497.5,
+        "y": 48,
+        "width": 285,
+        "height": 49,
+        "top": 48,
+        "right": 782.5,
+        "bottom": 97,
+        "left": 497.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EPush the door",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nHappy High Rise. Come to find a treasure for the festivities, have we?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 4.711592653589793
+  },
+  "next_text": "Space to go on. Hold it to hurry."
+}

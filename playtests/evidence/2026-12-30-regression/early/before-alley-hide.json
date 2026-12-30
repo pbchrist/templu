@@ -1,0 +1,560 @@
+{
+  "case": "before-alley-hide",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "sign": {
+    "p": [
+      908.7499999999999,
+      0,
+      -3.9
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Look at the sign",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The cat in sackcloth. Follow him.",
+      "rect": {
+        "x": 477.5,
+        "y": 48,
+        "width": 325,
+        "height": 49,
+        "top": 48,
+        "right": 802.5,
+        "bottom": 97,
+        "left": 477.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLook at the sign",
+      "rect": {
+        "x": 536.2265625,
+        "y": 703,
+        "width": 207.546875,
+        "height": 49,
+        "top": 703,
+        "right": 743.7734375,
+        "bottom": 752,
+        "left": 536.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "A hawker\nRadix Comfitae! Good for what ails ya, or what might ail ya later!",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 4.711592653589793
+  },
+  "hide_target": [
+    905.6,
+    -3.11,
+    2.35
+  ],
+  "behind": {
+    "p": [
+      905.6,
+      0,
+      -2.9000000000000004
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Get down behind the crates",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Get behind the apple crates.",
+      "rect": {
+        "x": 499.5,
+        "y": 48,
+        "width": 281,
+        "height": 49,
+        "top": 48,
+        "right": 780.5,
+        "bottom": 97,
+        "left": 499.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nGet down behind the crates",
+      "rect": {
+        "x": 490.2265625,
+        "y": 703,
+        "width": 299.546875,
+        "height": 49,
+        "top": 703,
+        "right": 789.7734375,
+        "bottom": 752,
+        "left": 490.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nIf they spot me, a Tol, down here, word will get back to Father.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "left": {
+    "p": [
+      905.1,
+      0,
+      -2.9000000000000004
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Get down behind the crates",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Get behind the apple crates.",
+      "rect": {
+        "x": 499.5,
+        "y": 48,
+        "width": 281,
+        "height": 49,
+        "top": 48,
+        "right": 780.5,
+        "bottom": 97,
+        "left": 499.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nGet down behind the crates",
+      "rect": {
+        "x": 490.2265625,
+        "y": 703,
+        "width": 299.546875,
+        "height": 49,
+        "top": 703,
+        "right": 789.7734375,
+        "bottom": 752,
+        "left": 490.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nIf they spot me, a Tol, down here, word will get back to Father.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "right": {
+    "p": [
+      906.2,
+      0,
+      -2.9000000000000004
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Get down behind the crates",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Get behind the apple crates.",
+      "rect": {
+        "x": 499.5,
+        "y": 48,
+        "width": 281,
+        "height": 49,
+        "top": 48,
+        "right": 780.5,
+        "bottom": 97,
+        "left": 499.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nGet down behind the crates",
+      "rect": {
+        "x": 490.2265625,
+        "y": 703,
+        "width": 299.546875,
+        "height": 49,
+        "top": 703,
+        "right": 789.7734375,
+        "bottom": 752,
+        "left": 490.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nIf they spot me, a Tol, down here, word will get back to Father.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "hidden": {
+    "p": [
+      905.5,
+      0,
+      -3.0105273636904717
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Get behind the apple crates.",
+      "rect": {
+        "x": 499.5,
+        "y": 48,
+        "width": 281,
+        "height": 49,
+        "top": 48,
+        "right": 780.5,
+        "bottom": 97,
+        "left": 499.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGet down behind the crates",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nIf they spot me, a Tol, down here, word will get back to Father.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}

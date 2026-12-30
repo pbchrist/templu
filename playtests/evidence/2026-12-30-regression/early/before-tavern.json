@@ -1,0 +1,1000 @@
+{
+  "case": "before-tavern",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "fire_target": [
+    600.05,
+    -1.9,
+    0.95
+  ],
+  "fire-approach": {
+    "p": [
+      600.05,
+      0,
+      -1.2999999999999998
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Go up to the fire",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nGo up to the fire",
+      "rect": {
+        "x": 533.7265625,
+        "y": 703,
+        "width": 212.546875,
+        "height": 49,
+        "top": 703,
+        "right": 746.2734375,
+        "bottom": 752,
+        "left": 533.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "The bouncer\nHappy High Rise.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-0": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "The blue cat\nSalt.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-1": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nMay I… join you by the fire? It’s rather crowded elsewhere.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-2": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "The Sphynx\nDo as you must.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-3": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nI recovered an object near a bookseller’s shop yesterday. It was taken by soldiers.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 567.546875,
+        "width": 802.390625,
+        "height": 120.453125,
+        "top": 567.546875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-4": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "The orange tabby\nWe are herbalists, out of the Western Reaches. Curatives, expectorants, bromos. Have ye a need?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 567.546875,
+        "width": 802.390625,
+        "height": 120.453125,
+        "top": 567.546875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-5": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nI seek that which, once added to the purple stone, quickens it.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-6": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nI seek that which, once added to the purple stone, quickens it.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "fire-dialogue-7": {
+    "p": [
+      600.05,
+      0,
+      -2.25
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "The fire at the back.",
+      "rect": {
+        "x": 532.5,
+        "y": 48,
+        "width": 215,
+        "height": 49,
+        "top": 48,
+        "right": 747.5,
+        "bottom": 97,
+        "left": 532.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGo up to the fire",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "The blue cat\nWhatever it is you are alluding to, it is against the law to discuss it.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}

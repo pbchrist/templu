@@ -1,0 +1,1502 @@
+{
+  "case": "before-cellar",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "free": {
+    "p": [
+      301.35,
+      0,
+      0.95
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "0.983456",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 1.5707963267948966
+  },
+  "boxes": [
+    [
+      296.5,
+      303.5,
+      -2.8,
+      -2.5,
+      ""
+    ],
+    [
+      296.5,
+      303.5,
+      2.5,
+      2.8,
+      ""
+    ],
+    [
+      296.6,
+      296.9,
+      -3,
+      3,
+      ""
+    ],
+    [
+      303.1,
+      303.4,
+      -3,
+      3,
+      ""
+    ],
+    [
+      297.69,
+      297.91,
+      0.79,
+      1.01,
+      ""
+    ],
+    [
+      302.145,
+      303.095,
+      0.5,
+      2.5,
+      ""
+    ],
+    [
+      297,
+      301,
+      -2.4899999999999998,
+      -2.15,
+      ""
+    ],
+    [
+      296.9,
+      297.24,
+      -1.9500000000000002,
+      0.15000000000000002,
+      ""
+    ],
+    [
+      296.9,
+      297.24,
+      1.0499999999999998,
+      2.25,
+      ""
+    ],
+    [
+      299.95,
+      300.45,
+      -2.1,
+      -1.8,
+      ""
+    ],
+    [
+      299.69,
+      300.71,
+      -0.21,
+      0.41000000000000003,
+      ""
+    ],
+    [
+      298.95000000000005,
+      299.25,
+      0.20999999999999996,
+      0.49,
+      ""
+    ],
+    [
+      297.96000000000004,
+      298.14,
+      2,
+      2.2,
+      ""
+    ],
+    [
+      298.23,
+      298.40999999999997,
+      1.6199999999999999,
+      1.82,
+      ""
+    ],
+    [
+      300.93,
+      301.10999999999996,
+      -2.3000000000000003,
+      -2.1,
+      ""
+    ],
+    [
+      300.65000000000003,
+      300.83,
+      -1.9600000000000002,
+      -1.76,
+      ""
+    ],
+    [
+      301.51000000000005,
+      301.69,
+      2.1,
+      2.3000000000000003,
+      ""
+    ],
+    [
+      301.15000000000003,
+      301.33,
+      1.92,
+      2.12,
+      ""
+    ],
+    [
+      297.46000000000004,
+      297.64,
+      -1.4000000000000001,
+      -1.2,
+      ""
+    ],
+    [
+      302.71000000000004,
+      302.89,
+      -2.25,
+      -2.05,
+      ""
+    ],
+    [
+      302.36,
+      302.53999999999996,
+      -2.3000000000000003,
+      -2.1,
+      ""
+    ],
+    [
+      297.3,
+      297.7,
+      -1.92,
+      -1.52,
+      ""
+    ],
+    [
+      302.65000000000003,
+      302.95,
+      0.57,
+      0.87,
+      ""
+    ],
+    [
+      299.92,
+      300.78000000000003,
+      1.9300000000000002,
+      2.43,
+      ""
+    ],
+    [
+      301.99,
+      303.04999999999995,
+      -0.75,
+      0.35000000000000003,
+      ""
+    ]
+  ],
+  "stool-start": {
+    "p": [
+      299.1,
+      0,
+      1.1
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Sit on the crate",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nSit on the crate",
+      "rect": {
+        "x": 540.7265625,
+        "y": 703,
+        "width": 198.546875,
+        "height": 49,
+        "top": 703,
+        "right": 739.2734375,
+        "bottom": 752,
+        "left": 540.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "stool-forward": {
+    "p": [
+      299.1015655693219,
+      0,
+      0.69
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Sit on the crate",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nSit on the crate",
+      "rect": {
+        "x": 540.7265625,
+        "y": 703,
+        "width": 198.546875,
+        "height": 49,
+        "top": 703,
+        "right": 739.2734375,
+        "bottom": 752,
+        "left": 540.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "stool-back": {
+    "p": [
+      299.10089308543866,
+      0,
+      1.1194930927513496
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Sit on the crate",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nSit on the crate",
+      "rect": {
+        "x": 540.7265625,
+        "y": 703,
+        "width": 198.546875,
+        "height": 49,
+        "top": 703,
+        "right": 739.2734375,
+        "bottom": 752,
+        "left": 540.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "table-aisle-start": {
+    "p": [
+      300.2,
+      0,
+      1.5
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ESit on the crate",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "table-aisle-forward": {
+    "p": [
+      300.2017144420856,
+      0,
+      0.8899995434219142
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ESit on the crate",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "table-aisle-back": {
+    "p": [
+      300.2010287698873,
+      0,
+      1.332741114383209
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ESit on the crate",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "far-aisle-start": {
+    "p": [
+      301.65,
+      0,
+      0.2
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Look at the black glass",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLook at the black glass",
+      "rect": {
+        "x": 509.2265625,
+        "y": 703,
+        "width": 261.546875,
+        "height": 49,
+        "top": 703,
+        "right": 770.7734375,
+        "bottom": 752,
+        "left": 509.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 1.571592653589793
+  },
+  "far-aisle-forward": {
+    "p": [
+      301.18999988585546,
+      0,
+      0.0004214725084769335
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ELook at the black glass",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 1.571592653589793
+  },
+  "far-aisle-back": {
+    "p": [
+      301.61943436253216,
+      0,
+      8.90519846826382e-05
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Look at the black glass",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLook at the black glass",
+      "rect": {
+        "x": 509.2265625,
+        "y": 703,
+        "width": 261.546875,
+        "height": 49,
+        "top": 703,
+        "right": 770.7734375,
+        "bottom": 752,
+        "left": 509.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 1.571592653589793
+  },
+  "crate": {
+    "p": [
+      299.1,
+      0,
+      0.95
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Sit on the crate",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nSit on the crate",
+      "rect": {
+        "x": 540.7265625,
+        "y": 703,
+        "width": 198.546875,
+        "height": 49,
+        "top": 703,
+        "right": 739.2734375,
+        "bottom": 752,
+        "left": 540.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nSit. It wobbles.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "sit": {
+    "p": [
+      299.08000000000004,
+      0,
+      0.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "He means the crate, on the other side of the table.",
+      "rect": {
+        "x": 411,
+        "y": 48,
+        "width": 458,
+        "height": 49,
+        "top": 48,
+        "right": 869,
+        "bottom": 97,
+        "left": 411
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ESit on the crate",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nI’d like to say it’s wonderful to see you after all these years, but do you have any idea the trouble you’ve caused?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 567.546875,
+        "width": 802.390625,
+        "height": 120.453125,
+        "top": 567.546875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}
