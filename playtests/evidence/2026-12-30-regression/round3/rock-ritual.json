@@ -1,0 +1,557 @@
+{
+  "case": "rock-ritual",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "tree": {
+    "p": [
+      1.75,
+      1.3199999999999998,
+      -2.1950004565780854
+    ],
+    "w": null,
+    "part": null,
+    "phase": "walk",
+    "offer": "E\nLay a paw on the bark",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Go round it.",
+      "rect": {
+        "x": 563.5,
+        "y": 48,
+        "width": 153,
+        "height": 49,
+        "top": 48,
+        "right": 716.5,
+        "bottom": 97,
+        "left": 563.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLay a paw on the bark",
+      "rect": {
+        "x": 513.7265625,
+        "y": 703,
+        "width": 252.546875,
+        "height": 49,
+        "top": 703,
+        "right": 766.2734375,
+        "bottom": 752,
+        "left": 513.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Uncle P’taxx\nIt was the last image recorded before the world fractured.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 685.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 685.75,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "step-Right": {
+    "p": [
+      -0.25,
+      1.32,
+      -1.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": "bark",
+    "offer": "E\nRight paw up (1/4)",
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Press E — Right paw up (1/4)",
+      "rect": {
+        "x": 489.2265625,
+        "y": 48,
+        "width": 301.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 790.7734375,
+        "bottom": 98.453125,
+        "left": 489.2265625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nRight paw up (1/4)",
+      "rect": {
+        "x": 527.7265625,
+        "y": 703,
+        "width": 224.546875,
+        "height": 49,
+        "top": 703,
+        "right": 752.2734375,
+        "bottom": 752,
+        "left": 527.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nI’m ready.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 685.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 685.75,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "step-Left": {
+    "p": [
+      -0.25,
+      1.32,
+      -1.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": "bark",
+    "offer": "E\nLeft paw up (2/4)",
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Press E — Left paw up (2/4)",
+      "rect": {
+        "x": 495.2265625,
+        "y": 48,
+        "width": 289.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 784.7734375,
+        "bottom": 98.453125,
+        "left": 495.2265625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLeft paw up (2/4)",
+      "rect": {
+        "x": 533.7265625,
+        "y": 703,
+        "width": 212.546875,
+        "height": 49,
+        "top": 703,
+        "right": 746.2734375,
+        "bottom": 752,
+        "left": 533.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nI’m ready.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 685.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 685.75,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "step-A": {
+    "p": [
+      -0.25,
+      1.32,
+      -1.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": "bark",
+    "offer": "E\nA diagonal cut (3/4)",
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Press E — A diagonal cut (3/4)",
+      "rect": {
+        "x": 484.7265625,
+        "y": 48,
+        "width": 310.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 795.2734375,
+        "bottom": 98.453125,
+        "left": 484.7265625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nA diagonal cut (3/4)",
+      "rect": {
+        "x": 523.2265625,
+        "y": 703,
+        "width": 233.546875,
+        "height": 49,
+        "top": 703,
+        "right": 756.7734375,
+        "bottom": 752,
+        "left": 523.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nI’m ready.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 685.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 685.75,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "step-Gather": {
+    "p": [
+      -0.25,
+      1.32,
+      -1.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": "bark",
+    "offer": "E\nGather it between your paws (4/4)",
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Press E — Gather it between your paws (4/4)",
+      "rect": {
+        "x": 426.2265625,
+        "y": 48,
+        "width": 427.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 853.7734375,
+        "bottom": 98.453125,
+        "left": 426.2265625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nGather it between your paws (4/4)",
+      "rect": {
+        "x": 464.7265625,
+        "y": 703,
+        "width": 350.546875,
+        "height": 49,
+        "top": 703,
+        "right": 815.2734375,
+        "bottom": 752,
+        "left": 464.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nI’m ready.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 685.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 685.75,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "hold": {
+    "p": [
+      -0.25,
+      1.32,
+      -1.35
+    ],
+    "w": null,
+    "part": null,
+    "phase": "hold",
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Drag to keep it between your paws.",
+      "rect": {
+        "x": 470.5,
+        "y": 48,
+        "width": 339,
+        "height": 49,
+        "top": 48,
+        "right": 809.5,
+        "bottom": 97,
+        "left": 470.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EGather it between your paws (4/4)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nI’m ready.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 685.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 685.75,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}

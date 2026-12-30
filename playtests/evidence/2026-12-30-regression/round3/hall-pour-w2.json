@@ -1,0 +1,482 @@
+{
+  "case": "hall-pour-w2",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "ladle": {
+    "p": [
+      8.8,
+      0,
+      -1
+    ],
+    "w": 1,
+    "part": 0,
+    "phase": null,
+    "offer": null,
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nThat’s this hammer. The other one.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.218175275107557
+  },
+  "stand": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 1,
+    "part": 0,
+    "phase": null,
+    "offer": "Put it down",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPut it down",
+      "rect": {
+        "x": 555.2265625,
+        "y": 703,
+        "width": 169.546875,
+        "height": 49,
+        "top": 703,
+        "right": 724.7734375,
+        "bottom": 752,
+        "left": 555.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nNobody’s told her about the water.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.142166435091324
+  },
+  "bad-beat": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 1,
+    "part": 0,
+    "phase": null,
+    "offer": "Take the mended pike-head",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "Hold R, and drag it all the way across.",
+      "rect": {
+        "x": 449.2265625,
+        "y": 48,
+        "width": 381.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 830.7734375,
+        "bottom": 98.453125,
+        "left": 449.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake the mended pike-head",
+      "rect": {
+        "x": 487.7265625,
+        "y": 703,
+        "width": 304.546875,
+        "height": 49,
+        "top": 703,
+        "right": 792.2734375,
+        "bottom": 752,
+        "left": 487.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nNobody’s told her about the water.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.141592653596702
+  },
+  "empty": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 1,
+    "part": 0,
+    "phase": null,
+    "offer": "Put it down",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "Hold R, and drag it all the way across.",
+      "rect": {
+        "x": 449.2265625,
+        "y": 48,
+        "width": 381.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 830.7734375,
+        "bottom": 98.453125,
+        "left": 449.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nPut it down",
+      "rect": {
+        "x": 555.2265625,
+        "y": 703,
+        "width": 169.546875,
+        "height": 49,
+        "top": 703,
+        "right": 724.7734375,
+        "bottom": 752,
+        "left": 555.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nNobody’s told her about the water.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.141592653589799
+  },
+  "water-empty": 0.08,
+  "refill": {
+    "p": [
+      -7.95,
+      0,
+      -1.93
+    ],
+    "w": 1,
+    "part": 0,
+    "phase": null,
+    "offer": "Take the mended pike-head",
+    "busy": null,
+    "mode": null,
+    "hint": {
+      "text": "Hold R, and drag it all the way across.",
+      "rect": {
+        "x": 449.2265625,
+        "y": 48,
+        "width": 381.546875,
+        "height": 50.453125,
+        "top": 48,
+        "right": 830.7734375,
+        "bottom": 98.453125,
+        "left": 449.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake the mended pike-head",
+      "rect": {
+        "x": 487.7265625,
+        "y": 703,
+        "width": 304.546875,
+        "height": 49,
+        "top": 703,
+        "right": 792.2734375,
+        "bottom": 752,
+        "left": 487.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Sory’n\nNobody’s told her about the water.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.141592653589799
+  },
+  "water-refill": 0.08,
+  "map-css": {
+    "bg": "rgba(12, 7, 20, 0.8)",
+    "fg": "rgb(246, 236, 214)",
+    "opacity": "0.88",
+    "rect": {
+      "x": 14,
+      "y": 12,
+      "width": 75.9375,
+      "height": 46.515625,
+      "top": 12,
+      "right": 89.9375,
+      "bottom": 58.515625,
+      "left": 14
+    }
+  }
+}

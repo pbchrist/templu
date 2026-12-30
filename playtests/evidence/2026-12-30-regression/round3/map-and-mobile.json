@@ -1,0 +1,355 @@
+{
+  "case": "map-and-mobile",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "take-place": {
+    "p": [
+      0,
+      0,
+      -0.6
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Take your place",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Your turn. Into the circle.",
+      "rect": {
+        "x": 61.90625,
+        "y": 48,
+        "width": 236.1875,
+        "height": 44.28125,
+        "top": 48,
+        "right": 298.09375,
+        "bottom": 92.28125,
+        "left": 61.90625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "Take your place",
+      "rect": {
+        "x": 103.2578125,
+        "y": 706,
+        "width": 153.484375,
+        "height": 46,
+        "top": 706,
+        "right": 256.7421875,
+        "bottom": 752,
+        "left": 103.2578125
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Doye\nYou got this!",
+      "rect": {
+        "x": 20,
+        "y": 610.390625,
+        "width": 320,
+        "height": 77.609375,
+        "top": 610.390625,
+        "right": 340,
+        "bottom": 688,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 800,
+        "top": 0,
+        "right": 360,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Tap to go on",
+      "rect": {
+        "x": 260,
+        "y": 750.59375,
+        "width": 78,
+        "height": 21.40625,
+        "top": 750.59375,
+        "right": 338,
+        "bottom": 772,
+        "left": 260
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -2.1088757995655514
+  },
+  "map-css": {
+    "bg": "rgba(12, 7, 20, 0.8)",
+    "fg": "rgb(246, 236, 214)",
+    "opacity": "0.88",
+    "rect": {
+      "x": 14,
+      "y": 12,
+      "width": 53.9375,
+      "height": 44,
+      "top": 12,
+      "right": 67.9375,
+      "bottom": 56,
+      "left": 14
+    }
+  },
+  "ceremony": {
+    "p": [
+      0,
+      0,
+      -0.6
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "Your turn. Into the circle.",
+      "rect": {
+        "x": 61.90625,
+        "y": 48,
+        "width": 236.1875,
+        "height": 44.28125,
+        "top": 48,
+        "right": 298.09375,
+        "bottom": 92.28125,
+        "left": 61.90625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "Take your place",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nI got this.",
+      "rect": {
+        "x": 20,
+        "y": 610.390625,
+        "width": 320,
+        "height": 77.609375,
+        "top": 610.390625,
+        "right": 340,
+        "bottom": 688,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 800,
+        "top": 0,
+        "right": 360,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Tap to go on",
+      "rect": {
+        "x": 260,
+        "y": 750.59375,
+        "width": 78,
+        "height": 21.40625,
+        "top": 750.59375,
+        "right": 338,
+        "bottom": 772,
+        "left": 260
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -1.0056357421362991
+  },
+  "svg": [
+    {
+      "text": "The Proving Ground",
+      "pointer": "auto",
+      "rect": {
+        "x": 277.20843505859375,
+        "y": 186.78900146484375,
+        "width": 78.99996948242188,
+        "height": 11,
+        "top": 186.78900146484375,
+        "right": 356.2084045410156,
+        "bottom": 197.78900146484375,
+        "left": 277.20843505859375
+      }
+    },
+    {
+      "text": "The rock",
+      "pointer": "auto",
+      "rect": {
+        "x": 45.65767288208008,
+        "y": 241.6290740966797,
+        "width": 34.999996185302734,
+        "height": 11,
+        "top": 241.6290740966797,
+        "right": 80.65766906738281,
+        "bottom": 252.6290740966797,
+        "left": 45.65767288208008
+      }
+    },
+    {
+      "text": "The creek",
+      "pointer": "auto",
+      "rect": {
+        "x": 97.64368438720703,
+        "y": 276.15802001953125,
+        "width": 37.99999237060547,
+        "height": 11,
+        "top": 276.15802001953125,
+        "right": 135.6436767578125,
+        "bottom": 287.15802001953125,
+        "left": 97.64368438720703
+      }
+    },
+    {
+      "text": "Tol Manor",
+      "pointer": "auto",
+      "rect": {
+        "x": 122.72520446777344,
+        "y": 252.46168518066406,
+        "width": 43,
+        "height": 10.999984741210938,
+        "top": 252.46168518066406,
+        "right": 165.72520446777344,
+        "bottom": 263.461669921875,
+        "left": 122.72520446777344
+      }
+    },
+    {
+      "text": "The street",
+      "pointer": "auto",
+      "rect": {
+        "x": 185.65863037109375,
+        "y": 250.43057250976562,
+        "width": 39,
+        "height": 11,
+        "top": 250.43057250976562,
+        "right": 224.65863037109375,
+        "bottom": 261.4305725097656,
+        "left": 185.65863037109375
+      }
+    },
+    {
+      "text": "The great hall",
+      "pointer": "auto",
+      "rect": {
+        "x": 299.4439392089844,
+        "y": 218.27127075195312,
+        "width": 54.000030517578125,
+        "height": 11,
+        "top": 218.27127075195312,
+        "right": 353.4439697265625,
+        "bottom": 229.27127075195312,
+        "left": 299.4439392089844
+      }
+    },
+    {
+      "text": "The Archives",
+      "pointer": "auto",
+      "rect": {
+        "x": 299.4439392089844,
+        "y": 247.38389587402344,
+        "width": 49.000030517578125,
+        "height": 11.000015258789062,
+        "top": 247.38389587402344,
+        "right": 348.4439697265625,
+        "bottom": 258.3839111328125,
+        "left": 299.4439392089844
+      }
+    },
+    {
+      "text": "The bottom floors",
+      "pointer": "auto",
+      "rect": {
+        "x": 299.4439392089844,
+        "y": 286.652099609375,
+        "width": 69.00003051757812,
+        "height": 11,
+        "top": 286.652099609375,
+        "right": 368.4439697265625,
+        "bottom": 297.652099609375,
+        "left": 299.4439392089844
+      }
+    }
+  ],
+  "map-text": "The Proving Ground\n\nAll three suns are in a line over Mount Sylvest, and you’re next."
+}
