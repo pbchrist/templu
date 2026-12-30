@@ -1,0 +1,192 @@
+import os,json,threading,math,copy,traceback
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+root=Path.cwd();out=Path(os.environ.get('QA_OUT','/tmp/templu-qa-dec30'));out.mkdir(exist_ok=True)
+archive=root/'playtests/archive-2026-12-29/door3-saves'
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=srv.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{srv.server_port}/'
+def save(n):
+ s=json.loads((archive/('door3-919d88d-latest-prev'+str(n)+'.json')).read_text())
+ if 'nyandor-game' in s:s=json.loads(s['nyandor-game'])
+ if 'origins' in s:s=json.loads(next(v['value'] for o in s['origins'] for v in o['localStorage'] if v['name']=='nyandor-game'))
+ return s
+def current(page):return page.evaluate('()=>JSON.parse(localStorage.getItem("nyandor-game")).now')
+def enter(page,s):
+ page.goto(url,wait_until='domcontentloaded');page.evaluate('s=>localStorage.setItem("nyandor-game",JSON.stringify(s))',s);page.reload(wait_until='domcontentloaded');page.locator('#on').click()
+ return ready(page)
+def ready(page):
+ page.wait_for_function('()=>{const f=document.querySelector("#room iframe"),x=f?.contentWindow?.__SLICE__;return x?.st?.r && !document.querySelector("#veil")?.classList.contains("on") && !document.querySelector("#menu")?.hidden && !f.contentWindow.document.querySelector("#fade")?.classList.contains("on")}',timeout=40000)
+ page.wait_for_timeout(1200);return page.locator('#room iframe').element_handle().content_frame()
+def state(f):
+ return f.evaluate('()=>{const x=__SLICE__;return {p:x.me.p.toArray(),w:x.S.w,part:x.S.part,offer:x.offer?.t,hint:document.querySelector("#hint")?.innerText,focus:document.activeElement?.id,mode:x.B.mode}}')
+def move(page,key='w',ms=700):
+ page.keyboard.down(key);page.wait_for_timeout(ms);page.keyboard.up(key);page.wait_for_timeout(150)
+def rift(page, right=True):
+ a,b=(60,1220) if right else (1220,60)
+ page.keyboard.down('r');page.mouse.move(a,400);page.mouse.down();page.mouse.move(b,400,steps=18);page.keyboard.up('r');page.mouse.up();page.wait_for_timeout(1800)
+def box(f,sel):
+ return f.locator(sel).evaluate('e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,font:getComputedStyle(e).fontSize,display:getComputedStyle(e).display,visible:!!e.getClientRects().length})')
+def readsave(path):
+ s=json.loads(path.read_text())
+ if 'nyandor-game' in s:s=json.loads(s['nyandor-game'])
+ if 'origins' in s:s=json.loads(next(v['value'] for o in s['origins'] for v in o['localStorage'] if v['name']=='nyandor-game'))
+ return s
+
+def fixture(place_,door,w,keys=None,base=22,room=None):
+ s=save(base);s['mark']=None;n=s['now'];n.update(place=place_,door=door,w=w,size=12,turns=12)
+ if keys is not None:n['solved']=keys
+ if room:n['rooms'][place_].update(room)
+ return s
+def inspect(f):
+ return f.evaluate("""()=>{const x=__SLICE__,el=n=>document.querySelector(n),q=n=>{let e=el(n);if(!e)return null;let c=getComputedStyle(e);return {text:e.innerText,rect:e.getBoundingClientRect().toJSON(),hidden:e.hidden,opacity:c.opacity,bg:c.backgroundColor,color:c.color,visibility:c.visibility,display:c.display}};return {p:x.me.p.toArray(),w:x.S?.w,part:x.S?.part,phase:x.phase,offer:x.offer?.t??(el('#act')?.hidden?null:el('#act')?.innerText),busy:x.busy,mode:x.B?.mode,hint:q('#hint'),act:q('#act'),talk:q('#talk'),card:q('#card'),next:q('#next'),panel:q('#panel'),yaw:x.rig.yaw}}""")
+def mdist(a,b):return math.dist(a,b)
+def subset(s,fields):return {k:s.get(k) for k in fields}
+with sync_playwright() as p:
+ browser=p.chromium.launch(headless=True,args=['--no-sandbox','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=gl-egl','--render-node-override=/dev/dri/renderD129','--enable-gpu-rasterization','--disable-gpu-vsync','--disable-dev-shm-usage'])
+ for name in (__import__('sys').argv[1:] or ['manor-doors-rift','manor-twins','manor-salt-dusk','hall-pour-feedback','hall-doors','rock-ritual','map-and-mobile','archives-creek-casebook','street-resume-and-greeting']):
+  ctx=browser.new_context(viewport={'width':360 if name=='map-and-mobile' else 1280,'height':800},is_mobile=name=='map-and-mobile',has_touch=name=='map-and-mobile',device_scale_factor=1)
+  page=ctx.new_page();page.set_default_timeout(10000)
+  res={'case':name,'errors':[],'fixture':'Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.'}
+  page.on('pageerror',lambda e:res['errors'].append(str(e)));page.on('console',lambda m:res['errors'].append(m.text) if m.type=='error' else None)
+  page.on('response',lambda r:res.setdefault('http_errors',[]).append([r.status,r.url]) if r.status>=400 else None)
+  def shot(n):page.screenshot(path=str(out/(name+'-'+n+'.png')),timeout=15000)
+  def place(x,y,z,yaw=0):f.evaluate('a=>{const x=__SLICE__;x.me.place(...a);x.rig.yaw=a[3]+Math.PI;x.rig.snap(x.me)}',[x,y,z,yaw]);page.wait_for_timeout(400)
+  def key(k):page.keyboard.press(k);page.wait_for_timeout(400)
+  def grab(n):
+   res[n]=inspect(f);shot(n);return res[n]
+  def waitidle(t=35000):f.wait_for_function('()=>!__SLICE__.busy&&!__SLICE__.B?.mode',timeout=t)
+  def drag(a,b):
+   page.keyboard.down('r');page.mouse.move(a,400);page.mouse.down();page.mouse.move(b,400,steps=25);page.keyboard.up('r');page.mouse.up();page.wait_for_timeout(2200)
+  try:
+   if name=='manor-doors-rift':
+    s=fixture('manor','servants',0,room={'honey':True});f=enter(page,s)
+    f.evaluate('()=>{const x=__SLICE__;x.S.away=true;x.S.q="turn"}')
+    place(-1.5,3.2,-2.55,3.14);grab('guest-door');key('e');grab('guest-door-feedback')
+    place(6.2,3.2,3.1,1.57);grab('lab-approach');place(8.45,3.2,3.1,1.57);grab('lab-door');key('e');grab('lab-door-hint')
+    place(-11,0,4.3,0);grab('short-start');drag(900,300);grab('short-end')
+    if res['short-end']['w']==0:drag(1220,60)
+    waitidle();place(-11,0,4.3,0);drag(300,900);grab('short-reverse')
+    if res['short-reverse']['w']==1:drag(60,1220)
+    waitidle()
+    # Actual kitchen actor proximity should explicitly reject, never spin or report short drag.
+    f.evaluate('()=>{const x=__SLICE__;x.A.father.put(-3.7,0,-5.1,0);x.A.father.show(true);x.S.shut=false;x.S.q="turn"}')
+    place(-3.1,0,-5.1,0);grab('blocked-start');drag(1220,60);grab('blocked-result')
+    # Actual wrong binder interaction then correct binder, normal approaches in World 1.
+    f.evaluate('()=>{let x=__SLICE__;x.S.away=true;x.S.searched=true;x.S.q="pages";x.S.shut=false}')
+    if f.evaluate('()=>__SLICE__.S.w')==1:
+     place(-11,0,4.3,0);drag(60,1220);waitidle()
+    f.evaluate('()=>{const x=__SLICE__;x.A.father.show(false);x.S.away=true;x.S.searched=true;x.S.leaves=false}')
+    b=f.evaluate('()=>({b:__SLICE__.H.BIND,gap:__SLICE__.H.GAP})');res['binders']=b
+    i=2 if b['gap']!=2 else 1;t=b['b'][i];place(t['x'],3.2,t['z']+.8,3.14);grab('wrong-binder');key('e');page.wait_for_timeout(1400);grab('wrong-feedback');waitidle();res['wrong_leaves']=f.evaluate('()=>__SLICE__.S.leaves')
+    t=b['b'][b['gap']];place(t['x'],3.2,t['z']+.8,3.14);grab('correct-binder');key('e');f.wait_for_function('()=>__SLICE__.S.leaves',timeout=15000);res['correct_leaves']=current(page)['rooms']['manor'].get('leaves');grab('correct-pickup')
+   elif name=='manor-twins':
+    s=fixture('manor','servants',1,room={'honey':False,'leaves':False,'paid':False,'night':False});f=enter(page,s)
+    place(-3.5,3.2,-.8,3.14);grab('twins-w2');page.locator('#menu').click();res['map-w2']=page.locator('#next').inner_text();shot('map-w2');page.locator('#shut').click();page.wait_for_timeout(250)
+    place(-11,0,4.3,0);drag(60,1220);waitidle();place(-3.5,3.2,-.8,3.14);grab('twins-w1');f.locator('#ask').click();grab('twins-hint')
+    res['actors']=f.evaluate('()=>Object.fromEntries(["ysaris","myrrha"].map(k=>[k,{on:__SLICE__.A[k].on,here:__SLICE__.A[k].here,p:__SLICE__.A[k].p.toArray()}]))')
+    key('e')
+    # Advance actual dialogue using mouse/space, only until real player choice appears.
+    for i in range(24):
+     if f.locator('.choice').count() and f.locator('.choice').is_visible():break
+     key('Space')
+    res['choices']=f.locator('.choice').inner_text() if f.locator('.choice').count() else '';shot('choices')
+    if 'stomachache' in res['choices']:
+     f.locator('.choice button').filter(has_text='stomachache').click()
+     for i in range(15):
+      if not f.evaluate('()=>__SLICE__.busy'):break
+      key('Space')
+     grab('pre-honey');f.locator('#ask').click();grab('honey-hint')
+   elif name=='manor-salt-dusk':
+    s=fixture('manor','servants',0,room={'honey':True,'searched':True,'leaves':True,'paid':False,'night':False,'tuna':False,'salt':False,'supper':False});f=enter(page,s)
+    place(-3.4,3.2,-.8,3.14);grab('promise');key('e')
+    for i in range(60):
+     if f.evaluate('()=>__SLICE__.S.night&&!__SLICE__.busy'):break
+     page.keyboard.press('Space');page.wait_for_timeout(300)
+    f.wait_for_function('()=>__SLICE__.S.night&&!__SLICE__.busy',timeout=45000);grab('post-promise')
+    place(-3.45,0,-1.75,0);grab('tuna');key('e');page.wait_for_timeout(900);grab('after-tuna')
+    for label,x,z,yaw in [('sink',-.8,-7.6,3.14),('dresser-front',-4.6,-6.8,3.14),('dresser-away',-4.6,-6.8,0)]:
+     place(x,0,z,yaw);grab(label)
+    place(-4.6,0,-6.8,3.14);key('e')
+    for i in range(65):
+     if current(page)['rooms']['manor'].get('supper'):break
+     page.keyboard.press('Space');page.wait_for_timeout(500)
+    f.wait_for_function('()=>__SLICE__.S.q==="same"',timeout=90000);grab('dusk-rift-cue')
+    place(-11,0,4.3,0);drag(1220,60);grab('dusk-turn')
+   elif name=='manor-salt-target':
+    s=fixture('manor','servants',0,room={'honey':True,'searched':True,'leaves':True,'paid':True,'night':True,'tuna':True,'salt':False,'supper':False});f=enter(page,s)
+    for label,x,z,yaw in [('sink',-.8,-7.6,3.14),('dresser-away',-4.6,-6.8,0),('dresser-front',-4.6,-6.8,3.14)]:
+     place(x,0,z,yaw);grab(label)
+    key('e');res['salt_saved']=current(page)['rooms']['manor'].get('salt');grab('salt-taken')
+   elif name=='hall-signpost':
+    s=fixture('hall','square',0,keys=['before','rock','morning','street','hammer'],base=28);f=enter(page,s)
+    place(-11,0,2,0);waitidle()
+    for i in range(3):
+     f.locator('#ask').click();grab('hint-'+str(i))
+    drag(1220,60);grab('turn-w2')
+    t=f.evaluate('()=>__SLICE__.room.candle.home.toArray()');place(t[0],0,t[2],0);grab('candle');key('e');res['taken']=f.evaluate('()=>__SLICE__.two.has')
+   elif name=='manor-geometry':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s);waitidle()
+    for label,x,y,z,yaw in [('closet',-3.4,3.2,14.0,0),('grand-stair',3,1.6,.1,1.57),('window-mullion',-7.8,3.2,0,-1.57),('foyer-pillar',-11,0,4.3,1.57),('bedroom-door',-3.45,3.2,-5.2,3.14),('kitchen-table',.2,0,-3.9,3.14),('back-stair',-6,1.6,4.3,1.57),('lab-wall',12.5,3.2,5.7,0)]:
+     place(x,y,z,yaw);grab(label+'-start')
+     move(page,'w',800);grab(label+'-forward')
+     move(page,'s',800);grab(label+'-reverse')
+   elif name=='archives-b4-probes':
+    f=enter(page,save(29));f.evaluate('()=>__SLICE__.down()');page.wait_for_timeout(700);grab('entry')
+    f.wait_for_function('()=>__SLICE__.S.caged',timeout=85000);grab('caged')
+    # Guard telegraph is actually drawn; sample from known cage and solid shelf edges.
+    res['guard']=f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;return {p:k.p.toArray(),yaw:k.yaw,cone:x.X.kcone?.visible,boxes:x.st.boxes.filter(q=>!q.off&&q.z0<-63&&q.z1>-84).slice(0,60).map(q=>[q.x0,q.x1,q.z0,q.z1,q.tag])}}')
+    place(-.4,0,-80.35,0);grab('lectern');key('e');grab('lectern-hint')
+    for label,x,z,yaw in [('center-gap',0,-73,3.14),('pilaster',-7.1,-74.3,3.14)]:
+     place(x,0,z,yaw);grab(label+'-start');move(page,'w',900);grab(label+'-forward');move(page,'s',900);grab(label+'-back')
+   elif name=='hall-pour-feedback':
+    s=readsave(archive/'door3-storage-state-latest.json');s['now']['w']=0;s['now']['rooms']['hall'].update({'free':True,'told':True});s['mark']=None;f=enter(page,s)
+    f.evaluate('()=>{let x=__SLICE__;x.S.free=true;x.S.told=true;x.S.learned=true;let t=x.room.basin;x.me.place(t.x+.9,0,t.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(350);grab('ladle');key('e')
+    f.evaluate('()=>{let x=__SLICE__,t=x.room.pourSpot;x.me.place(t.x,0,t.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(350);key('e');grab('stand')
+    f.wait_for_function('()=>{let x=__SLICE__;return x.T%x.BREATH.period<.35}',timeout=12000);page.keyboard.down('e');page.wait_for_timeout(1100);grab('bad-beat');page.keyboard.up('e')
+    # Small explicit water fixture verifies actual empty/re-fill interaction without burning a cycle.
+    f.evaluate('()=>{__SLICE__.S.water=.08;__SLICE__.P.fill=0}');f.wait_for_function('()=>__SLICE__.T%__SLICE__.BREATH.period<.45',timeout=12000);page.keyboard.down('e');page.wait_for_timeout(600);page.keyboard.up('e');grab('empty');res['water-empty']=f.evaluate('()=>__SLICE__.S.water');key('e');grab('refill');res['water-refill']=f.evaluate('()=>__SLICE__.S.water')
+    # CSS actually rendered in this scene; both W1 and W2 map style same.
+    res['map-css']=page.locator('#menu').evaluate('e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,opacity:getComputedStyle(e).opacity,rect:e.getBoundingClientRect().toJSON()})')
+   elif name=='hall-doors':
+    s=fixture('hall','front',1,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s)
+    place(0,0,-7.1,0);grab('w2-stone-door');key('e');page.wait_for_timeout(1800);grab('w2-response')
+    if current(page)['place']=='hall':
+     f.locator('#ask').click();grab('w2-hint')
+    s=fixture('hall','front',0,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s);place(0,0,-7.1,0);grab('w1-stone-door');key('e');grab('w1-response');f.locator('#ask').click();grab('w1-hint')
+    place(7.9,0,-7.2,0);grab('masons');res['world']=current(page)['w']
+   elif name=='rock-ritual':
+    s=fixture('rock','rickshaw',1,keys=['before'],base=22);f=enter(page,s)
+    # Wait for real near-tree affordance; direct position only.
+    place(1.75,1.32,-2.2,3.14)
+    f.wait_for_function('()=>__SLICE__.offer?.t?.includes("paw")',timeout=30000);grab('tree');key('e')
+    for label in ['Right paw up','Left paw up','A diagonal cut','Gather it between your paws']:
+     f.wait_for_function('t=>__SLICE__.offer?.t===t',arg=label,timeout=45000);grab('step-'+label.split()[0]);key('e')
+    f.wait_for_function('()=>__SLICE__.phase==="hold"',timeout=20000);grab('hold')
+   elif name=='map-and-mobile':
+    page.goto(url,wait_until='domcontentloaded');page.locator('[data-b="none"]').tap();f=ready(page)
+    f.wait_for_function('()=>__SLICE__.spots?.some(s=>s.t==="Take your place")',timeout=30000);f.evaluate('()=>{let x=__SLICE__,s=x.spots.find(s=>s.t==="Take your place");x.me.place(s.x,0,s.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(450);grab('take-place');res['map-css']=page.locator('#menu').evaluate('e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,opacity:getComputedStyle(e).opacity,rect:e.getBoundingClientRect().toJSON()})')
+    # Run actual tap on prompt and sample dialogue positioning and text.
+    f.locator('#act').tap();page.wait_for_timeout(1000);grab('ceremony')
+    page.locator('#menu').tap();page.wait_for_timeout(400);shot('map')
+    res['svg']=page.evaluate('()=>[...document.querySelectorAll("svg text")].filter(x=>x.getClientRects().length).slice(0,20).map(x=>({text:x.textContent,pointer:getComputedStyle(x).pointerEvents,rect:x.getBoundingClientRect().toJSON()}))')
+    res['map-text']=page.locator('#next').inner_text()
+   elif name=='archives-creek-casebook':
+    s=fixture('archives','creek',1,base=29);f=enter(page,s);grab('creek-w2');res['doye-before']=f.evaluate('()=>Object.fromEntries(Object.entries(__SLICE__.A).filter(([k])=>k.includes("doye")).map(([k,a])=>[k,{on:a.on,here:a.here,p:a.p.toArray()}]))')
+    drag(60,1220);grab('creek-w1');res['doye-after']=f.evaluate('()=>Object.fromEntries(Object.entries(__SLICE__.A).filter(([k])=>k.includes("doye")).map(([k,a])=>[k,{on:a.on,here:a.here,p:a.p.toArray()}]))')
+    s=fixture('archives','stair',0,base=29);f=enter(page,s);grab('archives')
+    f.evaluate('()=>{__SLICE__.S.met.add("creek");__SLICE__.S.met.add("f3");__SLICE__.S.met.add("f2");__SLICE__.S.met.add("b2")}')
+    f.locator('#case').click();page.wait_for_timeout(500);grab('casebook')
+    res['case-controls']=f.evaluate('()=>[...document.querySelectorAll("#panel button")].map(e=>({text:e.innerText,rect:e.getBoundingClientRect().toJSON(),disabled:e.disabled}))')
+   else:
+    s=fixture('street','servants',0,keys=['before','rock','morning'],base=12,room={'walk':{'out':1,'hort':True,'turnedOnce':True}});f=enter(page,s);grab('street-start');move(page,'w',1100);grab('street-moved')
+    page.locator('#menu').click();page.locator('#quit').click();page.locator('#on').click();f=ready(page);grab('street-resume');res['distance']=mdist(res['street-moved']['p'],res['street-resume']['p']);move(page,'w',900);grab('street-resume-moved')
+  except Exception as e:
+   res['error']=str(e);traceback.print_exc()
+   try:shot('failure')
+   except:pass
+  finally:
+   (out/(name+'.json')).write_text(json.dumps(res,indent=2,ensure_ascii=False));print(name,'results',list(res), 'errors',res.get('errors'),res.get('error',''),flush=True);ctx.close()
+ browser.close()
+srv.shutdown()
