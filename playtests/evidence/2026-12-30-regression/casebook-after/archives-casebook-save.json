@@ -1,0 +1,370 @@
+{
+  "case": "archives-casebook-save",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "prior": [
+    "before",
+    "rock",
+    "morning",
+    "street",
+    "hammer",
+    "gold"
+  ],
+  "case-open": {
+    "p": [
+      0,
+      0,
+      6.1
+    ],
+    "w": 1,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "Casebook\nThe Archives\n\nTwo floors down. Right at the empty plinth.\n\nThe Vault’s logbook\n\nA print and a name for every cat who’s been down. One of them left only the print.\n\nBack\n2 of 2\nOn\nPut it away",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "yaw": 6.283185307179586
+  },
+  "page": "2 of 2",
+  "overlay": {
+    "talk": "0",
+    "panel": "rgba(7, 4, 12, 0.91)",
+    "panelZ": "9",
+    "talkZ": "6"
+  },
+  "fit": {
+    "p": [
+      0,
+      0,
+      6.1
+    ],
+    "w": 1,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "Casebook\nThe Archives\n\nTwo floors down. Right at the empty plinth.\n\nThe Vault’s logbook\n\nA print and a name for every cat who’s been down. One of them left only the print.\n\nBack\n2 of 2\nOn\nPut it away",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "yaw": 6.283185307179586
+  },
+  "immediate": [
+    "before",
+    "rock",
+    "morning",
+    "street",
+    "hammer",
+    "gold",
+    "archives"
+  ],
+  "fit_internal": true,
+  "resume": [
+    "before",
+    "rock",
+    "morning",
+    "street",
+    "hammer",
+    "gold",
+    "archives"
+  ],
+  "resume_fits": true,
+  "resumed": {
+    "p": [
+      0,
+      0,
+      6.1
+    ],
+    "w": 1,
+    "part": 5,
+    "phase": null,
+    "offer": "Up to the great hall",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nUp to the great hall",
+      "rect": {
+        "x": 520.2265625,
+        "y": 703,
+        "width": 239.546875,
+        "height": 49,
+        "top": 703,
+        "right": 759.7734375,
+        "bottom": 752,
+        "left": 520.2265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.283185307179586
+  }
+}

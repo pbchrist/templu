@@ -1,0 +1,124 @@
+{
+  "case": "map-label",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "spots": [
+    {
+      "k": "rock",
+      "t": "The rock"
+    },
+    {
+      "k": "creek",
+      "t": "The creek"
+    },
+    {
+      "k": "manor",
+      "t": "Tol Manor"
+    },
+    {
+      "k": "hall",
+      "t": "The great hall"
+    },
+    {
+      "k": "archives",
+      "t": "Something you couldn’t useThe Archives"
+    },
+    {
+      "k": "vault",
+      "t": "The bottom floors"
+    }
+  ],
+  "clicked": "The rock",
+  "destination": {
+    "p": [
+      0.1,
+      0,
+      6.4
+    ],
+    "w": null,
+    "part": null,
+    "phase": "visit",
+    "offer": "Back to the road",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nBack to the road",
+      "rect": {
+        "x": 534.7265625,
+        "y": 703,
+        "width": 210.546875,
+        "height": 49,
+        "top": 703,
+        "right": 745.2734375,
+        "bottom": 752,
+        "left": 534.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 660.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 660.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 0
+  }
+}
