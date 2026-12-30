@@ -124,7 +124,7 @@ with sync_playwright() as p:
     place(-11,0,2,0);waitidle()
     for i in range(3):
      f.locator('#ask').click();grab('hint-'+str(i))
-    drag(1220,60);grab('turn-w2')
+    drag(900,300);grab('turn-w2')
     t=f.evaluate('()=>__SLICE__.room.candle.home.toArray()');place(t[0],0,t[2],0);grab('candle');key('e');res['taken']=f.evaluate('()=>__SLICE__.two.has')
    elif name=='manor-geometry':
     s=fixture('manor','servants',1,base=22);f=enter(page,s);waitidle()
@@ -140,8 +140,8 @@ with sync_playwright() as p:
     place(-.4,0,-80.35,0);grab('lectern');key('e');grab('lectern-hint')
     for label,x,z,yaw in [('center-gap',0,-73,3.14),('pilaster',-7.1,-74.3,3.14)]:
      place(x,0,z,yaw);grab(label+'-start');move(page,'w',900);grab(label+'-forward');move(page,'s',900);grab(label+'-back')
-   elif name=='hall-pour-feedback':
-    s=readsave(archive/'door3-storage-state-latest.json');s['now']['w']=0;s['now']['rooms']['hall'].update({'free':True,'told':True});s['mark']=None;f=enter(page,s)
+   elif name in ('hall-pour-feedback','hall-pour-w2'):
+    s=readsave(archive/'door3-storage-state-latest.json');s['now']['w']=1 if name=='hall-pour-w2' else 0;s['now']['rooms']['hall'].update({'free':True,'told':True});s['mark']=None;f=enter(page,s)
     f.evaluate('()=>{let x=__SLICE__;x.S.free=true;x.S.told=true;x.S.learned=true;let t=x.room.basin;x.me.place(t.x+.9,0,t.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(350);grab('ladle');key('e')
     f.evaluate('()=>{let x=__SLICE__,t=x.room.pourSpot;x.me.place(t.x,0,t.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(350);key('e');grab('stand')
     f.wait_for_function('()=>{let x=__SLICE__;return x.T%x.BREATH.period<.35}',timeout=12000);page.keyboard.down('e');page.wait_for_timeout(1100);grab('bad-beat');page.keyboard.up('e')
@@ -159,13 +159,25 @@ with sync_playwright() as p:
    elif name=='rock-ritual':
     s=fixture('rock','rickshaw',1,keys=['before'],base=22);f=enter(page,s)
     # Wait for real near-tree affordance; direct position only.
+    web=f.evaluate('()=>({x:__SLICE__.om.web.x,z:__SLICE__.om.web.z})')
+    place(web['x'],0,web['z']+.1);page.wait_for_timeout(500)
+    for i in range(30):
+     if f.evaluate('()=>document.querySelector("#hint").innerText.includes("Go round")'):break
+     page.keyboard.press('Space');page.wait_for_timeout(650)
+    place(0,0,5.1);page.wait_for_timeout(700)
+    for i in range(45):
+     if not f.evaluate('()=>__SLICE__.busy'):break
+     page.keyboard.press('Space');page.wait_for_timeout(650)
     place(1.75,1.32,-2.2,3.14)
-    f.wait_for_function('()=>__SLICE__.offer?.t?.includes("paw")',timeout=30000);grab('tree');key('e')
+    f.wait_for_function('()=>!document.querySelector("#act").hidden&&document.querySelector("#act").innerText.includes("paw")',timeout=35000);grab('tree');key('e')
     for label in ['Right paw up','Left paw up','A diagonal cut','Gather it between your paws']:
-     f.wait_for_function('t=>__SLICE__.offer?.t===t',arg=label,timeout=45000);grab('step-'+label.split()[0]);key('e')
+     f.wait_for_function('t=>!document.querySelector("#act").hidden&&document.querySelector("#act").innerText.includes(t)',arg=label,timeout=45000);grab('step-'+label.split()[0]);key('e')
     f.wait_for_function('()=>__SLICE__.phase==="hold"',timeout=20000);grab('hold')
    elif name=='map-and-mobile':
-    page.goto(url,wait_until='domcontentloaded');page.locator('[data-b="none"]').tap();f=ready(page)
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'called':1,'act':'ground'};f=enter(page,s)
+    for i in range(45):
+     if f.evaluate('()=>__SLICE__.spots?.some(s=>s.t==="Take your place")'):break
+     page.keyboard.press('Space');page.wait_for_timeout(350)
     f.wait_for_function('()=>__SLICE__.spots?.some(s=>s.t==="Take your place")',timeout=30000);f.evaluate('()=>{let x=__SLICE__,s=x.spots.find(s=>s.t==="Take your place");x.me.place(s.x,0,s.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(450);grab('take-place');res['map-css']=page.locator('#menu').evaluate('e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,opacity:getComputedStyle(e).opacity,rect:e.getBoundingClientRect().toJSON()})')
     # Run actual tap on prompt and sample dialogue positioning and text.
     f.locator('#act').tap();page.wait_for_timeout(1000);grab('ceremony')
