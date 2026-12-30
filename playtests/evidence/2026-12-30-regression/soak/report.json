@@ -1,0 +1,452 @@
+[
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 22.9,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "archives-start",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 18.1,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "1-vault",
+    "errors": []
+  },
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 35.8,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "2-archives",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 18.6,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "3-vault",
+    "errors": []
+  },
+  {
+    "place": "hall",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 61,
+    "p95Ms": 44.3,
+    "textures": 71,
+    "geometries": 116,
+    "heap": 212000000,
+    "lost": false,
+    "name": "4-hall",
+    "errors": []
+  },
+  {
+    "place": "street",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.6,
+    "p95Ms": 51,
+    "textures": 125,
+    "geometries": 228,
+    "heap": 212000000,
+    "lost": false,
+    "name": "5-street",
+    "errors": []
+  },
+  {
+    "place": "manor",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 61,
+    "p95Ms": 59.2,
+    "textures": 153,
+    "geometries": 170,
+    "heap": 212000000,
+    "lost": false,
+    "name": "6-manor",
+    "errors": []
+  },
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 19.6,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "7-archives",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 17.9,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "8-vault",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 17.6,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "9-vault",
+    "errors": []
+  },
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 20.4,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "10-archives",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 59.9,
+    "p95Ms": 18.5,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "11-vault",
+    "errors": []
+  },
+  {
+    "place": "hall",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.6,
+    "p95Ms": 39.5,
+    "textures": 71,
+    "geometries": 116,
+    "heap": 212000000,
+    "lost": false,
+    "name": "12-hall",
+    "errors": []
+  },
+  {
+    "place": "street",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 61.3,
+    "p95Ms": 57.6,
+    "textures": 125,
+    "geometries": 228,
+    "heap": 212000000,
+    "lost": false,
+    "name": "13-street",
+    "errors": []
+  },
+  {
+    "place": "manor",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 63.3,
+    "p95Ms": 49.9,
+    "textures": 153,
+    "geometries": 170,
+    "heap": 212000000,
+    "lost": false,
+    "name": "14-manor",
+    "errors": []
+  },
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 59.9,
+    "p95Ms": 20.6,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "15-archives",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 59.9,
+    "p95Ms": 19.7,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "16-vault",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 17,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "17-vault",
+    "errors": []
+  },
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 38.2,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "18-archives",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 59.9,
+    "p95Ms": 19,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "19-vault",
+    "errors": []
+  },
+  {
+    "place": "hall",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 44.1,
+    "textures": 71,
+    "geometries": 116,
+    "heap": 212000000,
+    "lost": false,
+    "name": "20-hall",
+    "errors": []
+  },
+  {
+    "place": "street",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 62.5,
+    "p95Ms": 58.2,
+    "textures": 127,
+    "geometries": 228,
+    "heap": 212000000,
+    "lost": false,
+    "name": "21-street",
+    "errors": []
+  },
+  {
+    "place": "manor",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 65.8,
+    "p95Ms": 81.8,
+    "textures": 153,
+    "geometries": 170,
+    "heap": 212000000,
+    "lost": false,
+    "name": "22-manor",
+    "errors": []
+  },
+  {
+    "place": "archives",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 22.3,
+    "textures": 73,
+    "geometries": 78,
+    "heap": 212000000,
+    "lost": false,
+    "name": "23-archives",
+    "errors": []
+  },
+  {
+    "place": "vault",
+    "world": 1,
+    "frames": 1,
+    "roomCache": 1,
+    "canvas": [
+      1280,
+      800
+    ],
+    "medianFPS": 60.2,
+    "p95Ms": 19.1,
+    "textures": 97,
+    "geometries": 113,
+    "heap": 212000000,
+    "lost": false,
+    "name": "24-vault",
+    "errors": []
+  }
+]

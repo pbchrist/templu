@@ -1,0 +1,297 @@
+{
+  "case": "manor-father-camera",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "salt": {
+    "p": [
+      -4.350573355049935,
+      0,
+      -6.8
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Take the salt from the dresser",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Grab the salt from the kitchen dresser before you leave.",
+      "rect": {
+        "x": 386.5,
+        "y": 48,
+        "width": 507,
+        "height": 49,
+        "top": 48,
+        "right": 893.5,
+        "bottom": 97,
+        "left": 386.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake the salt from the dresser",
+      "rect": {
+        "x": 480.7265625,
+        "y": 703,
+        "width": 318.546875,
+        "height": 49,
+        "top": 703,
+        "right": 799.2734375,
+        "bottom": 752,
+        "left": 480.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "dialogue": [
+    {
+      "said": "Bit early for the likes of you.",
+      "who": "Father",
+      "head": {
+        "x": 0.9753642424090239,
+        "y": 0.32618071095131707,
+        "z": 0.7043956504586545
+      },
+      "telling": false,
+      "camera": [
+        -4.354205392101896,
+        1.206730246141535,
+        -4.519507867691338
+      ]
+    },
+    {
+      "said": "What kind of question is that?",
+      "who": "Father",
+      "head": {
+        "x": 0.9731044321566016,
+        "y": 0.4621018266250192,
+        "z": 0.7052089437281368
+      },
+      "telling": false,
+      "camera": [
+        -4.354205392101896,
+        1.1088704385428427,
+        -4.519507867691338
+      ]
+    },
+    {
+      "said": "You’re quite the pawful.",
+      "who": "Father",
+      "head": {
+        "x": 2.1123219768595938,
+        "y": 0.4444237725096817,
+        "z": 0.5944917465296994
+      },
+      "telling": false,
+      "camera": [
+        -4.354205392101896,
+        1.1090092585225084,
+        -4.519507867691338
+      ]
+    },
+    {
+      "said": "I sabotaged your Assessment.",
+      "who": "Father",
+      "head": {
+        "x": -0.6414528206259082,
+        "y": 0.1890037723513462,
+        "z": 1.0456519802156972
+      },
+      "telling": true,
+      "camera": [
+        -4.354205392101896,
+        1.1088712105968066,
+        -4.519507867691338
+      ]
+    },
+    {
+      "said": "You’re curious. And you’ve got fire. Separately, powerful traits. Together?",
+      "who": "Father",
+      "head": {
+        "x": -0.6435903821453559,
+        "y": 0.20623015093746844,
+        "z": 1.045702475507944
+      },
+      "telling": true,
+      "camera": [
+        -4.354205392101896,
+        1.1932836646646114,
+        -4.519507867691338
+      ]
+    },
+    {
+      "said": "It’s the same thing that ruined P’taxx. It was better to break your heart than let it break everything.",
+      "who": "Father",
+      "head": {
+        "x": -0.6421878089614355,
+        "y": 0.20647003489659843,
+        "z": 1.0456550404084621
+      },
+      "telling": true,
+      "camera": [
+        -4.354205392101896,
+        1.1932841869529711,
+        -4.519507867691338
+      ]
+    },
+    {
+      "said": "Believe me, I did you a favor.",
+      "who": "Father",
+      "head": {
+        "x": -0.6426440036971108,
+        "y": 0.2064515307932117,
+        "z": 1.045662504689347
+      },
+      "telling": true,
+      "camera": [
+        -4.354205392101896,
+        1.193352216657387,
+        -4.519507867691338
+      ]
+    }
+  ],
+  "supper": false,
+  "finish": {
+    "p": [
+      -4.350573355049935,
+      0,
+      -6.8
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Packed the salt.",
+      "rect": {
+        "x": 551,
+        "y": 48,
+        "width": 178,
+        "height": 49,
+        "top": 48,
+        "right": 729,
+        "bottom": 97,
+        "left": 551
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ETake the salt from the dresser",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nYou... killed... the only thing I’ve ever wanted.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0.992512",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}

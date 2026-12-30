@@ -1,0 +1,312 @@
+{
+  "case": "manor-father-camera",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "salt": {
+    "p": [
+      -4.350573355049935,
+      0,
+      -6.8
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Take the salt from the dresser",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Grab the salt from the kitchen dresser before you leave.",
+      "rect": {
+        "x": 386.5,
+        "y": 48,
+        "width": 507,
+        "height": 49,
+        "top": 48,
+        "right": 893.5,
+        "bottom": 97,
+        "left": 386.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake the salt from the dresser",
+      "rect": {
+        "x": 480.7265625,
+        "y": 703,
+        "width": 318.546875,
+        "height": 49,
+        "top": 703,
+        "right": 799.2734375,
+        "bottom": 752,
+        "left": 480.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "dialogue": [
+    {
+      "said": "Bit early for the likes of you.",
+      "who": "Father",
+      "head": {
+        "x": 0.5201184005721848,
+        "y": 0.5729295156641944,
+        "z": 0.8369301846963283
+      },
+      "telling": false,
+      "camera": [
+        -3.4009108942700825,
+        1.219551192113933,
+        -6.329706108590416
+      ]
+    },
+    {
+      "said": "What kind of question is that?",
+      "who": "Father",
+      "head": {
+        "x": 0.5005770079673569,
+        "y": 0.5655388858366768,
+        "z": 0.8551730294181203
+      },
+      "telling": false,
+      "camera": [
+        -4.243940712872659,
+        1.2192535329808905,
+        -6.478540326598537
+      ]
+    },
+    {
+      "said": "You’re quite the pawful.",
+      "who": "Father",
+      "head": {
+        "x": 0.5006606814958839,
+        "y": 0.5655178680808651,
+        "z": 0.8551825306024008
+      },
+      "telling": false,
+      "camera": [
+        -1.638965096923744,
+        1.2190324831073531,
+        -4.99677293509789
+      ]
+    },
+    {
+      "said": "I sabotaged your Assessment.",
+      "who": "Father",
+      "head": {
+        "x": 0.49981124110065017,
+        "y": 0.641675852874161,
+        "z": 0.8551552410169732
+      },
+      "telling": true,
+      "camera": [
+        3.0900665700744034,
+        2.819067268707319,
+        -0.08856017438634442
+      ]
+    },
+    {
+      "said": "You’re curious. And you’ve got fire. Separately, powerful traits. Together?",
+      "who": "Father",
+      "head": {
+        "x": 0.4999238293481999,
+        "y": 0.6513219265167485,
+        "z": 0.8550224463846783
+      },
+      "telling": true,
+      "camera": [
+        3.0862363924695804,
+        2.8191889962777927,
+        -0.0855623311537031
+      ]
+    },
+    {
+      "said": "It’s the same thing that ruined P’taxx. It was better to break your heart than let it break everything.",
+      "who": "Father",
+      "head": {
+        "x": 0.4998616978416721,
+        "y": 0.6512467641022468,
+        "z": 0.855129227996577
+      },
+      "telling": true,
+      "camera": [
+        3.098047466478871,
+        2.8189885965905144,
+        -0.08817408217328773
+      ]
+    },
+    {
+      "said": "Believe me, I did you a favor.",
+      "who": "Father",
+      "head": {
+        "x": 0.49990400710129484,
+        "y": 0.651280373070235,
+        "z": 0.8550882174399761
+      },
+      "telling": true,
+      "camera": [
+        3.089536293777478,
+        2.819005845287429,
+        -0.08846054733976634
+      ]
+    },
+    {
+      "said": "And yes. I love you. Enough to watch you hate me for the rest of your life if it meant you’d have a life.",
+      "who": "Father",
+      "head": {
+        "x": 0.5000314213610951,
+        "y": 0.6512739887771604,
+        "z": 0.8551274793861428
+      },
+      "telling": true,
+      "camera": [
+        3.165173792653152,
+        2.818854768850018,
+        -0.5604208742827574
+      ]
+    }
+  ],
+  "supper": true,
+  "finish": {
+    "p": [
+      -4.350573355049935,
+      0,
+      -6.8
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Packed the salt.",
+      "rect": {
+        "x": 551,
+        "y": 48,
+        "width": 178,
+        "height": 49,
+        "top": 48,
+        "right": 729,
+        "bottom": 97,
+        "left": 551
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ETake the salt from the dresser",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Father\nAnd yes. I love you. Enough to watch you hate me for the rest of your life if it meant you’d have a life.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}
