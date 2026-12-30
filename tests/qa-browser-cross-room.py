@@ -4,7 +4,7 @@ import json,threading,time
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-out=Path('/tmp/templu-cross-room');out.mkdir(exist_ok=True)
+out=Path(os.environ.get('QA_OUT','/tmp/templu-cross-room'));out.mkdir(exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),Quiet);threading.Thread(target=srv.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{srv.server_port}/'
@@ -20,10 +20,12 @@ with sync_playwright() as p:
   pg.wait_for_timeout(2200)
  def measure(name):
   r=pg.evaluate('''async()=>{const g=window.__GAME__,f=document.querySelector("#room iframe"),w=f.contentWindow,c=w.document.querySelector("#view"),x=w.__SLICE__||w.__END__,rr=x?.st?.r,gl=rr?.getContext();let times=[];let t=performance.now();await new Promise(done=>{function step(){const now=performance.now();times.push(now-t);t=now;if(times.length>=60)done();else w.requestAnimationFrame(step)}w.requestAnimationFrame(step)});times=times.slice(1).sort((a,b)=>a-b);return {place:g.now.place,world:g.now.w,frames:document.querySelectorAll("#room iframe").length,roomCache:g.rooms.size,canvas:[c.width,c.height],medianFPS:Math.round(10000/times[Math.floor(times.length/2)])/10,p95Ms:Math.round(times[Math.floor(times.length*.95)]*10)/10,textures:rr?.info?.memory?.textures,geometries:rr?.info?.memory?.geometries,heap:performance.memory?.usedJSHeapSize??null,lost:gl?.isContextLost()??null}}''')
-  r['name']=name;r['errors']=errors.copy();results.append(r);print(json.dumps(r),flush=True);pg.screenshot(path=str(out/(name+'.png')))
+  r['name']=name;r['errors']=errors.copy();results.append(r);(out/'report.json').write_text(json.dumps(results,indent=2));print(json.dumps(r),flush=True);pg.screenshot(path=str(out/(name+'.png')))
  ready();measure('archives-start')
  # Whitebox teardown regression: directly request rooms rather than bypassing playthrough as a blind agent.
- for i,(place,door) in enumerate([('hall','front'),('street','portal'),('manor','servants'),('street','servants'),('hall','front'),('archives','stair'),('street','portal')]):
+ route=[('hall','front'),('street','portal'),('manor','servants'),('street','servants'),('hall','front'),('archives','stair'),('street','portal')]
+ if os.environ.get('QA_SOAK')=='1':route=[('vault','up'),('archives','stair'),('vault','up'),('hall','front'),('street','portal'),('manor','servants'),('archives','stair'),('vault','up')]*3
+ for i,(place,door) in enumerate(route):
   pg.evaluate('([p,d])=>{window.__GAME__.go(p,d)}',[place,door]);ready();measure(str(i+1)+'-'+place)
  b.close()
 (out/'report.json').write_text(json.dumps(results,indent=2))
