@@ -46,7 +46,7 @@ def subset(s,fields):return {k:s.get(k) for k in fields}
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,args=['--no-sandbox','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=gl-egl','--render-node-override=/dev/dri/renderD129','--enable-gpu-rasterization','--disable-gpu-vsync','--disable-dev-shm-usage'])
  for name in (__import__('sys').argv[1:] or ['manor-doors-rift','manor-twins','manor-salt-dusk','hall-pour-feedback','hall-doors','rock-ritual','map-and-mobile','archives-creek-casebook','street-resume-and-greeting']):
-  ctx=browser.new_context(viewport={'width':360 if name=='map-and-mobile' else 1280,'height':800},is_mobile=name=='map-and-mobile',has_touch=name=='map-and-mobile',device_scale_factor=1)
+  ctx=browser.new_context(viewport={'width':360 if name in ('map-and-mobile','morning-mobile') else 1280,'height':800},is_mobile=name in ('map-and-mobile','morning-mobile'),has_touch=name in ('map-and-mobile','morning-mobile'),device_scale_factor=1)
   page=ctx.new_page();page.set_default_timeout(10000)
   res={'case':name,'errors':[],'fixture':'Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.'}
   page.on('pageerror',lambda e:res['errors'].append(str(e)));page.on('console',lambda m:res['errors'].append(m.text) if m.type=='error' else None)
@@ -208,6 +208,126 @@ with sync_playwright() as p:
    elif name=='archives-cap-visual':
     s=save(29);s['now']['size']=21;s['now']['turns']=21;s['mark']=copy.deepcopy(s['now']);f=enter(page,s);res['warning']=page.locator('#rift-warn').inner_text();grab('rest')
     page.keyboard.down('r');page.mouse.move(60,400);page.mouse.down();page.mouse.move(640,400,steps=16);page.wait_for_timeout(800);grab('half');res['dot_half']=f.evaluate('()=>__SLICE__.st.B.uDot.value.toArray()');page.mouse.move(1220,400,steps=16);page.wait_for_timeout(500);grab('full');res['dot_full']=f.evaluate('()=>__SLICE__.st.B.uDot.value.toArray()');page.keyboard.up('r');page.mouse.up();page.wait_for_timeout(1400);grab('after');res['world']=current(page)['w']
+   elif name=='finish-manor-angles':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s);waitidle()
+    res['actor_positions']=f.evaluate('()=>Object.fromEntries(Object.entries(__SLICE__.A).map(([k,a])=>[k,{p:a.p?.toArray(),here:a.here}]))')
+    for label,x,y,z,yaw in [('gallery1',6.9,3.2,3.45,0),('gallery2',6.9,3.2,3.45,3.14),('gallery3',-3.45,3.2,5.2,1.57),('pillar',-11.5,0,1.4,1.57),('pillar2',-11.5,0,2.1,3.14),('bedroom-inner',-3.45,3.2,-5.2,3.14),('desk',-1.2,3.2,-7.6,1.57),('alcove',-3.6,3.2,11.5,0),('suite-window',-8.2,3.2,11.6,0),('foyer-stair',4.2,1.6,.1,1.57)]:
+     place(x,y,z,yaw);grab(label+'-start');move(page,'w',650);grab(label+'-move')
+    for i,x in enumerate([-3.2,-3.45,-3.67]):
+     place(x,3.2,-3.5,3.14);grab('outer-'+str(i));move(page,'w',1100);grab('enter-'+str(i));key('e');move(page,'w',700);grab('enter-e-'+str(i));move(page,'s',1400);grab('exit-'+str(i))
+    for k in ['hort','hort2']:
+     a=res['actor_positions'].get(k)
+     if a and a['here']:
+      t=a['p'];place(t[0],t[1],t[2]+.8,3.14);grab(k+'-offer');key('e');page.wait_for_timeout(1200);grab(k+'-response')
+   elif name in ('morning-desktop','morning-mobile'):
+    s=fixture('manor','bed',1,keys=['before','rock'],base=12);s['now']['rooms']['manor']={};f=enter(page,s);res['first']=inspect(f);shot('initial')
+    for i in range(25):
+     if not f.evaluate('()=>__SLICE__.busy'):break
+     page.keyboard.press('Space');page.wait_for_timeout(400)
+    f.locator('#ask').click();page.wait_for_timeout(600);grab('hint')
+    page.evaluate('()=>document.documentElement.style.fontSize="125%"');f.evaluate('()=>document.documentElement.style.fontSize="125%"');page.wait_for_timeout(300);grab('hint-125')
+    res['sizes']=f.locator('#hint').evaluate('e=>({scroll:[e.scrollWidth,e.scrollHeight],client:[e.clientWidth,e.clientHeight],inner:[innerWidth,innerHeight]})')
+   elif name=='finish-hall-hint':
+    s=fixture('hall','front',0,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s);place(0,0,-7.1,0);key('e');page.wait_for_timeout(800);grab('door-response');f.locator('#ask').click();page.wait_for_timeout(750);grab('readable-hint')
+   elif name=='finish-street-garden':
+    s=fixture('street','servants',0,keys=['before','rock','morning'],base=12);s['now']['rooms']['street']={'walk':{'out':1,'hort':True,'turnedOnce':True}};f=enter(page,s)
+    res['actors']=f.evaluate('()=>{let x=__SLICE__;return Object.fromEntries(Object.entries(x.cast||{}).filter(([k,a])=>a?.p?.toArray).map(([k,a])=>[k,{p:a.p.toArray(),here:a.here}]))}')
+    for k,a in res['actors'].items():
+     if 'gard' in k and a['here']:
+      t=a['p'];place(t[0],t[1],t[2]+1,3.14);grab('garden');key('e');grab('garden-e');key('r');grab('garden-r')
+    f.locator('#ask').click();page.wait_for_timeout(650);grab('hint')
+   elif name=='finish-archives-cage':
+    f=enter(page,save(29));f.evaluate('()=>__SLICE__.down()');page.wait_for_timeout(1000)
+    res['guard_initial']=f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;return {p:k.p.toArray(),yaw:k.yaw,cone:x.X.kcone?.visible}}')
+    f.wait_for_function('()=>__SLICE__.S.caged',timeout=85000);grab('caged')
+    res['guard_caged']=f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;return {p:k.p.toArray(),yaw:k.yaw,cone:x.X.kcone?.visible,w:x.S.w}}')
+    for i,(x,z,yaw) in enumerate([(0,-73,3.14),(.7,-73,3.14),(-.7,-73,3.14),(-7.1,-74.3,3.14),(-6.6,-74.3,3.14),(6.7,-74.3,3.14)]):
+     place(x,0,z,yaw);grab('start-'+str(i));move(page,'w',900);grab('forward-'+str(i));move(page,'s',900);grab('reverse-'+str(i))
+    # Direct controlled exposure in front of the patrolling guard, measure warning before reset.
+    if f.evaluate('()=>__SLICE__.S.w')==1:drag(60,1220)
+    f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;k.stop();k.yaw=k.home=Math.PI; x.S.kup=false;x.S.ksee=0;x.me.place(k.p.x,0,k.p.z-3,0);x.rig.snap(x.me)}')
+    res['guard_warning']=[]
+    for i in range(30):
+     v=f.evaluate('()=>{let x=__SLICE__;return {ksee:x.S.ksee,hint:document.querySelector("#hint").innerText,opacity:getComputedStyle(document.querySelector("#hint")).opacity,lost:!!x.S.lostAt,cone:x.X.kcone.visible}}')
+     res['guard_warning'].append(v)
+     if i in (2,6,10):shot('warning-'+str(i))
+     if v['lost']:break
+     page.wait_for_timeout(70)
+   elif name=='finish-guard-warning':
+    page.add_init_script('''(()=>{window.__qa_pan=[];const a=window.AudioContext?.prototype;if(!a?.createStereoPanner)return;const f=a.createStereoPanner;a.createStereoPanner=function(){const n=f.call(this);window.__qa_pan.push(n);return n}})()''')
+    f=enter(page,save(29));f.evaluate('()=>__SLICE__.down()');page.wait_for_timeout(500);page.mouse.click(600,400)
+    # Controlled patrol exposure in a clear aisle; audio nodes captured through actual browser API.
+    f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;x.me.place(0,0,-65.6,0);x.rig.snap(x.me)}')
+    page.wait_for_timeout(3200)
+    res['pan']=f.evaluate('()=>window.__qa_pan.map(n=>n.pan.value)')
+    res['exposure']=f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;x.S.tail=0;x.S.lostAt=null;x.S.caged=false;x.S.alone=false;k.stop();k.put(4.1,0,-65.8,Math.PI/2);x.S.kup=false;x.S.ksee=0;let found=false;for(const angle of [Math.PI/2,0,Math.PI, -Math.PI/2]){k.yaw=k.home=angle;for(const d of [3,2,1.2,0.85]){x.me.place(k.p.x+Math.sin(angle)*d,0,k.p.z+Math.cos(angle)*d,angle+Math.PI);if(x.sees(k,6.2,.52)){found=true;break}}if(found)break}x.rig.snap(x.me);return {found,p:x.me.p.toArray(),k:k.p.toArray(),yaw:k.yaw,w:x.S.w}}')
+    res['samples']=[]
+    for i in range(28):
+     v=f.evaluate('()=>{let x=__SLICE__;return {ksee:x.S.ksee,hint:document.querySelector("#hint").innerText,opacity:getComputedStyle(document.querySelector("#hint")).opacity,lost:!!x.S.lostAt,cone:x.X.kcone.visible,busy:x.busy}}')
+     res['samples'].append(v)
+     if i in (2,6,10):shot('warning-'+str(i))
+     if v['lost']:break
+     page.wait_for_timeout(65)
+   elif name=='finish-bedroom-pocket':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s)
+    for i,(x,z,yaw) in enumerate([(-4.35,-5.27,1.57),(-4.12,-5.27,1.57),(-3.45,-5.2,0)]):
+     place(x,3.2,z,yaw);grab('pocket-'+str(i));move(page,'w',1050);grab('moved-'+str(i))
+     page.locator('#menu').click();page.wait_for_timeout(300);shot('map-'+str(i));res['map-'+str(i)]=page.locator('#next').inner_text();page.locator('#shut').click();page.wait_for_timeout(300)
+    place(-3.45,3.2,-5.2,0);move(page,'w',1800);grab('exit')
+   elif name=='finish-stair-routes':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s)
+    for label,x,y,z,yaw,ms in [('back-first',1.8,.2,.1,1.57,1600),('back-landing',4.55,1.6,.15,0,950),('back-second',4.5,1.6,1.5,-1.57,1850),('grand-first',-9.6,0,4.3,1.57,1750),('grand-upper',-7.5,1.6,5.55,0,1300),('foyer-column',-8.1,0,7.6,1.57,750)]:
+     place(x,y,z,yaw);grab(label+'-before');move(page,'w',ms);grab(label+'-after')
+   elif name=='finish-proving-layout':
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'called':1,'act':'ground'};f=enter(page,s)
+    for i in range(45):
+     if f.evaluate('()=>__SLICE__.spots?.some(s=>s.t==="Take your place")'):break
+     page.keyboard.press('Space');page.wait_for_timeout(350)
+    f.wait_for_function('()=>__SLICE__.spots?.some(s=>s.t==="Take your place")',timeout=30000);f.evaluate('()=>{let x=__SLICE__,s=x.spots.find(s=>s.t==="Take your place");x.me.place(s.x,0,s.z,0);x.rig.snap(x.me)}');page.wait_for_timeout(450);grab('take-place')
+    # Layout stress test only: synthetic same-frame subtitle, not claimed naturally simultaneous.
+    f.evaluate('()=>{let e=document.querySelector("#talk");e.classList.add("on");document.querySelector("#line").textContent="Take your place in the circle. The Assessment is about to begin."}');page.wait_for_timeout(450);grab('stress-desktop')
+    page.set_viewport_size({"width":360,"height":800});f.evaluate('()=>document.documentElement.style.fontSize="125%"');page.wait_for_timeout(450);grab('stress-mobile')
+   elif name=='finish-alley-opening':
+    s=fixture('before','front',0,keys=[],base=22);s['now']['rooms']['before']={'act':'alley'};f=enter(page,s)
+    for i in range(10):
+     page.wait_for_timeout(750);grab('opening-'+str(i))
+    # Original alley wall and robe scene, capture direct approach and actual camera rather than assuming after-day scene is equivalent.
+    a=f.evaluate('()=>{let a=__SLICE__.A.robed;return {p:a.p.toArray(),yaw:a.yaw,gone:a.gone}}');res['robed']=a
+    if not a['gone']:
+     for i in range(4):
+      page.keyboard.press('Space');page.wait_for_timeout(700);grab('robed-'+str(i))
+   elif name=='finish-archive-dialogues':
+    s=fixture('archives','stair',1,keys=['before','rock','morning','street','hammer','gold'],base=29,room={'creek':True,'told':True,'scrap':False,'read':False,'open':False});f=enter(page,s)
+    res['actors']=f.evaluate('()=>Object.fromEntries(Object.entries(__SLICE__.A).filter(([k,a])=>/leba|kaelen/.test(k)).map(([k,a])=>[k,{p:a.p.toArray(),here:a.here}]))')
+    place(0,0,-2.6,3.14);grab('approach');key('e')
+    for i in range(5):
+     page.wait_for_timeout(900);grab('dialogue-'+str(i));page.keyboard.press('Space')
+   elif name=='finish-morning-map':
+    s=fixture('manor','bed',1,keys=['before','rock'],base=12);s['now']['rooms']['manor']={};f=enter(page,s)
+    page.locator('#menu').click();page.wait_for_timeout(500);shot('map-desktop');res['map-desktop']=page.locator('#next').evaluate('e=>({text:e.innerText,rect:e.getBoundingClientRect().toJSON(),client:[e.clientWidth,e.clientHeight],scroll:[e.scrollWidth,e.scrollHeight]})')
+    page.set_viewport_size({"width":360,"height":800});page.evaluate('()=>document.documentElement.style.fontSize="125%"');page.wait_for_timeout(400);shot('map-mobile');res['map-mobile']=page.locator('#next').evaluate('e=>({text:e.innerText,rect:e.getBoundingClientRect().toJSON(),client:[e.clientWidth,e.clientHeight],scroll:[e.scrollWidth,e.scrollHeight]})')
+   elif name=='finish-exterior-and-door':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s)
+    for label,x,z,yaw in [('alcove-window',-3.6,12.15,1.57),('alcove-window2',-3.4,12.15,1.57),('alcove-outer',-3.6,12.6,1.57),('alcove-other',-3.7,12.15,-1.57),('desk-original',-1.7,-7.6,3.14),('desk-front',-1.4,-7.5,3.14)]:
+     place(x,3.2,z,yaw);grab(label);move(page,'w',450);grab(label+'-move')
+    s=fixture('manor','servants',0,base=22);f=enter(page,s)
+    for label,x,z in [('ajar',-2.15,-2.55),('ajar-front',-1.5,-2.55)]:
+     place(x,3.2,z,1.57);grab(label);key('e');page.wait_for_timeout(500);grab(label+'-e')
+   elif name=='finish-grand-upper':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s)
+    place(-6.4,1.6,4.3,0);move(page,'w',2800);grab('upper-right')
+    place(-6.4,1.6,4.3,3.14);move(page,'w',2800);grab('upper-left')
+   elif name=='finish-cage-long':
+    f=enter(page,save(29));f.evaluate('()=>__SLICE__.down()')
+    f.wait_for_function('()=>__SLICE__.S.caged',timeout=85000)
+    res['exposure']=f.evaluate('()=>{let x=__SLICE__,k=x.A.kaelen4;x.S.tail=0;x.S.lostAt=null;x.S.kup=true;x.S.ksee=0;k.stop();let found=false;for(const angle of [Math.PI,0,Math.PI/2,-Math.PI/2]){k.yaw=k.home=angle;for(const d of [9.5,8,6,4,2]){x.me.place(k.p.x+Math.sin(angle)*d,0,k.p.z+Math.cos(angle)*d,angle+Math.PI);if(x.sees(k,10.5,.8)){found=true;break}}if(found)break}x.rig.snap(x.me);return {found,p:x.me.p.toArray(),k:k.p.toArray(),yaw:k.yaw,w:x.S.w,dist:k.p.distanceTo(x.me.p)}}')
+    res['samples']=[]
+    for i in range(30):
+     v=f.evaluate('()=>{let x=__SLICE__;return {ksee:x.S.ksee,hint:document.querySelector("#hint").innerText,opacity:getComputedStyle(document.querySelector("#hint")).opacity,lost:!!x.S.lostAt,cone:x.X.kcone.visible,scale:x.X.kcone.scale.toArray()}}')
+     res['samples'].append(v)
+     if i in (3,7,12):shot('warning-'+str(i))
+     if v['lost']:break
+     page.wait_for_timeout(65)
    elif name=='creek-perf':
     s=fixture('archives','creek',1,base=29);f=enter(page,s);res['measurements']=[]
     for label,x,z,yaw in [('path',220.5,5.2,3.14),('bank',220.55,.25,3.14),('bank-left',218.5,.25,3.14),('bank-right',223,.25,3.14),('foliage',223,1.8,1.57)]:

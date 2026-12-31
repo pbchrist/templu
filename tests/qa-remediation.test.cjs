@@ -141,3 +141,24 @@ test('Manor emergency position recovery runs before physics can clamp away an in
   vm.runInNewContext(s.slice(a,b),ctx);assert.equal(resets,p.x===9?0:1);
  }
 });
+
+test('quest interactions precede authored Hort conversation; gardener provides a Rift action',()=>{
+ const manor=src('tol-manor'),street=src('street');
+ assert.match(manor,/honeyOffers\(\)\|\|foodOffers\(\)/);
+ assert.match(manor,/function hortOffer\(\).*?chat\("manor hort",a\)/);
+ assert.match(street,/id:"garden-observe",t:"Look at the gardener"/);
+ assert.match(street,/body\.rifting #ask/);
+});
+test('guard warning has a reaction window, directional SFX and extended visible cone',()=>{
+ const s=src('archives');
+ assert.match(s,/S4\.ksee>\.12&&S4\.ksee<1\.55/);
+ assert.match(s,/S4\.ksee>1\.65/);
+ assert.match(s,/createStereoPanner/);
+ assert.match(s,/X\.kcone\.scale\.set\(S4\.kup\?2\.65:1,1,S4\.kup\?10\.5\/6\.2:1\)/);
+});
+test('bedroom door stays clear of the walking aisle and map uses shrinkable columns',()=>{
+ const s=src('tol-manor'),css=fs.readFileSync(path.join(root,'style.css'),'utf8');
+ assert.match(s,/g\.position\.set\(-3\.93,y,-4\.67\);g\.rotation\.y=PI3/);
+ assert.match(s,/this\.cameraBoxes\|\|\[\]/);
+ assert.match(css,/max-width:760px.*?grid-template-columns:minmax\(0,1fr\)/);
+});
