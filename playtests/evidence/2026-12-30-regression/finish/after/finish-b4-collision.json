@@ -1,0 +1,3085 @@
+{
+  "case": "finish-b4-collision",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "start-0": {
+    "p": [
+      -7.1,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-0": {
+    "p": [
+      -7.0978028626123875,
+      0,
+      -75.67954389076182
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-0": {
+    "p": [
+      -6.42648606178145,
+      0,
+      -75.81423267418899
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.7100608745483425
+  },
+  "escape-0": {
+    "p": [
+      -5.59742218174121,
+      0,
+      -76.8911948671593
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.683435241574913
+  },
+  "start-1": {
+    "p": [
+      -6.8,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-1": {
+    "p": [
+      -6.79779582561086,
+      0,
+      -75.68396230015405
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-1": {
+    "p": [
+      -6.122435703631582,
+      0,
+      -75.81872153879341
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.710060959535941
+  },
+  "escape-1": {
+    "p": [
+      -5.297583018491263,
+      0,
+      -76.89543732589843
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.683432500171152
+  },
+  "start-2": {
+    "p": [
+      -6.6,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-2": {
+    "p": [
+      -6.597745654532664,
+      0,
+      -75.7154638370192
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-2": {
+    "p": [
+      -5.926508903295392,
+      0,
+      -75.85008442529625
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.710068995686518
+  },
+  "escape-2": {
+    "p": [
+      -5.097515857618588,
+      0,
+      -76.92698970174858
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.683438889398197
+  },
+  "start-3": {
+    "p": [
+      6.7,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-3": {
+    "p": [
+      6.702254668099109,
+      0,
+      -75.71566641183219
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-3": {
+    "p": [
+      6.031388248976373,
+      0,
+      -75.85250197487018
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.853125752115679
+  },
+  "escape-3": {
+    "p": [
+      5.205800192727406,
+      0,
+      -76.9320381321278
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.879754407843957
+  },
+  "start-4": {
+    "p": [
+      0,
+      0,
+      -73.55
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-4": {
+    "p": [
+      0.0022038891891247013,
+      0,
+      -74.93378322808346
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-4": {
+    "p": [
+      -0.6684847113845206,
+      0,
+      -75.07060876310737
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.853062684619927
+  },
+  "escape-4": {
+    "p": [
+      -1.511662284700881,
+      0,
+      -76.17622220722656
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.87969361621707
+  },
+  "start-5": {
+    "p": [
+      0.8999999999999999,
+      0,
+      -73.55
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-5": {
+    "p": [
+      0.9022107023434498,
+      0,
+      -74.93806108775661
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-5": {
+    "p": [
+      0.23138978895123327,
+      0,
+      -75.07053300706104
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.853105513401072
+  },
+  "escape-5": {
+    "p": [
+      -0.6118265446276936,
+      0,
+      -76.17609726830364
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.879736711133399
+  },
+  "start-6": {
+    "p": [
+      -0.7,
+      0,
+      -73.55
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-6": {
+    "p": [
+      -0.6977892955323232,
+      0,
+      -74.93806242152124
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "side-6": {
+    "p": [
+      -0.02672818285519442,
+      0,
+      -75.06839702264948
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.710134502998343
+  },
+  "escape-6": {
+    "p": [
+      0.8022663131359498,
+      0,
+      -76.14549034941956
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 5.683503144066027
+  }
+}

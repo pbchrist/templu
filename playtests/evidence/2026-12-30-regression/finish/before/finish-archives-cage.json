@@ -1,0 +1,2123 @@
+{
+  "case": "finish-archives-cage",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "guard_initial": {
+    "p": [
+      4.1,
+      0,
+      -65.8
+    ],
+    "yaw": 1.5707963267948966,
+    "cone": true
+  },
+  "caged": {
+    "p": [
+      -6,
+      0,
+      -64.5
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.283185307179586
+  },
+  "guard_caged": {
+    "p": [
+      5.489608830448266,
+      0,
+      -83.01109346979466
+    ],
+    "yaw": 9.38342540161335,
+    "cone": true,
+    "w": 0
+  },
+  "start-0": {
+    "p": [
+      0,
+      0,
+      -73.55
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-0": {
+    "p": [
+      0.0025064107191420538,
+      0,
+      -75.12373117167246
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "reverse-0": {
+    "p": [
+      0.07659424813967576,
+      0,
+      -74.7327972944411
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.224378798565729
+  },
+  "start-1": {
+    "p": [
+      0.8999999999999999,
+      0,
+      -73.55
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-1": {
+    "p": [
+      0.902474988772775,
+      0,
+      -75.10400188465046
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "reverse-1": {
+    "p": [
+      0.965155525727029,
+      0,
+      -74.71119513421813
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.260092450858591
+  },
+  "start-2": {
+    "p": [
+      -0.7,
+      0,
+      -73.55
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-2": {
+    "p": [
+      -0.6975249236443414,
+      0,
+      -75.10405687640176
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "rect": {
+        "x": 280,
+        "y": 48,
+        "width": 720,
+        "height": 78,
+        "top": 48,
+        "right": 1000,
+        "bottom": 126,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "reverse-2": {
+    "p": [
+      -0.6347848404805475,
+      0,
+      -74.71133818286404
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.260056653427395
+  },
+  "start-3": {
+    "p": [
+      -7.1,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-3": {
+    "p": [
+      -7.1,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0.0752371",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "reverse-3": {
+    "p": [
+      -6,
+      0,
+      -64.46546759811697
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.283185307179586
+  },
+  "start-4": {
+    "p": [
+      -6.6,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-4": {
+    "p": [
+      -6.597493622015232,
+      0,
+      -75.87371061833416
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "reverse-4": {
+    "p": [
+      -6.523467816939991,
+      0,
+      -75.48272274386964
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.224717378829617
+  },
+  "start-5": {
+    "p": [
+      6.7,
+      0,
+      -74.3
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "forward-5": {
+    "p": [
+      6.702474992889149,
+      0,
+      -75.85400446925041
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.281592653589794
+  },
+  "reverse-5": {
+    "p": [
+      6.76520698759363,
+      0,
+      -75.46133372731755
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "rect": {
+        "x": 366,
+        "y": 48,
+        "width": 548,
+        "height": 49,
+        "top": 48,
+        "right": 914,
+        "bottom": 97,
+        "left": 366
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "EUp to the great hall",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Archivist K’aelen\nWho’s there?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(7, 4, 12, 0.91)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "hidden",
+      "display": "grid"
+    },
+    "yaw": 6.260062660203064
+  },
+  "guard_warning": [
+    {
+      "ksee": 0,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "0",
+      "lost": true,
+      "cone": true
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "case": "finish-cage-long",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "exposure": {
+    "found": true,
+    "p": [
+      5.489613967287591,
+      0,
+      -73.5111377895637
+    ],
+    "k": [
+      5.489613967287591,
+      0,
+      -83.0111377895637
+    ],
+    "yaw": 0,
+    "w": 0,
+    "dist": 9.5
+  },
+  "samples": [
+    {
+      "ksee": 0,
+      "hint": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "opacity": "0",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "ksee": 0.06659999999999855,
+      "hint": "He’s at his desk. Weigh the gate latch (hold E), slip inside the cage, and wait quietly on the dark rug behind the bookcase to the right.",
+      "opacity": "0.220334",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0.13329999999999564,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "0.666328",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0.1998999999999942,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "0.892429",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0.5832999999999957,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0.6498999999999941,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0.7165999999999985,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0.7832999999999954,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 1.1499999999999995,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 1.2165999999999981,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 1.2832999999999952,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 1.3665999999999983,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 1.4332999999999954,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "1",
+      "lost": false,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    },
+    {
+      "ksee": 0,
+      "hint": "He’s looking this way — duck behind a shelf or turn the Rift!",
+      "opacity": "0.333672",
+      "lost": true,
+      "cone": true,
+      "scale": [
+        2.65,
+        1,
+        1.6935483870967742
+      ]
+    }
+  ]
+}

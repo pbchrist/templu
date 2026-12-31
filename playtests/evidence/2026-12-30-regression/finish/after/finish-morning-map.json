@@ -1,0 +1,47 @@
+{
+  "case": "finish-morning-map",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "map-desktop": {
+    "text": "Tol Manor\n\nYou were home before light, and nobody heard you on the stairs.\n\nThere’s a black speck in the pad of your paw. It won’t lick off.",
+    "rect": {
+      "x": 873.71875,
+      "y": 287.390625,
+      "width": 317.890625,
+      "height": 125.625,
+      "top": 287.390625,
+      "right": 1191.609375,
+      "bottom": 413.015625,
+      "left": 873.71875
+    },
+    "client": [
+      318,
+      126
+    ],
+    "scroll": [
+      318,
+      126
+    ]
+  },
+  "map-mobile": {
+    "text": "Tol Manor\n\nYou were home before light, and nobody heard you on the stairs.\n\nThere’s a black speck in the pad of your paw. It won’t lick off.",
+    "rect": {
+      "x": 32,
+      "y": 269.515625,
+      "width": 296,
+      "height": 157.046875,
+      "top": 269.515625,
+      "right": 328,
+      "bottom": 426.5625,
+      "left": 32
+    },
+    "client": [
+      296,
+      157
+    ],
+    "scroll": [
+      296,
+      157
+    ]
+  }
+}

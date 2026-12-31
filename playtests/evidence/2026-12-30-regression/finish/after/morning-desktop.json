@@ -1,0 +1,295 @@
+{
+  "case": "morning-desktop",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "first": {
+    "p": [
+      -3.72,
+      3.8600000000000003,
+      -7.12
+    ],
+    "w": 1,
+    "part": "morning",
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 688,
+        "width": 802.390625,
+        "height": 0,
+        "top": 688,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 0
+  },
+  "hint": {
+    "p": [
+      -3.72,
+      3.8400000000000003,
+      -7.12
+    ],
+    "w": 1,
+    "part": "morning",
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Follow the smoke.",
+      "rect": {
+        "x": 539.5,
+        "y": 48,
+        "width": 201,
+        "height": 49,
+        "top": 48,
+        "right": 740.5,
+        "bottom": 97,
+        "left": 539.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nWhat?",
+      "rect": {
+        "x": 238.8046875,
+        "y": 628.875,
+        "width": 802.390625,
+        "height": 59.125,
+        "top": 628.875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.491592653589793
+  },
+  "hint-125": {
+    "p": [
+      -3.72,
+      3.8400000000000003,
+      -7.12
+    ],
+    "w": 1,
+    "part": "morning",
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Follow the smoke.",
+      "rect": {
+        "x": 515.5,
+        "y": 48,
+        "width": 249,
+        "height": 60.75,
+        "top": 48,
+        "right": 764.5,
+        "bottom": 108.75,
+        "left": 515.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nWhat?",
+      "rect": {
+        "x": 138.5,
+        "y": 614.09375,
+        "width": 1003,
+        "height": 73.90625,
+        "top": 614.09375,
+        "right": 1141.5,
+        "bottom": 688,
+        "left": 138.5
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.491592653589793
+  },
+  "sizes": {
+    "scroll": [
+      247,
+      59
+    ],
+    "client": [
+      247,
+      59
+    ],
+    "inner": [
+      1280,
+      800
+    ]
+  }
+}

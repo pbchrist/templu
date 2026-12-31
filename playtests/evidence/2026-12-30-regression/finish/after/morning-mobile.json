@@ -1,0 +1,295 @@
+{
+  "case": "morning-mobile",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "first": {
+    "p": [
+      -3.72,
+      3.8600000000000003,
+      -7.12
+    ],
+    "w": 1,
+    "part": "morning",
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 157.40625,
+        "y": 48,
+        "width": 45.1875,
+        "height": 18.1875,
+        "top": 48,
+        "right": 202.59375,
+        "bottom": 66.1875,
+        "left": 157.40625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 20,
+        "y": 602,
+        "width": 320,
+        "height": 0,
+        "top": 602,
+        "right": 340,
+        "bottom": 602,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 800,
+        "top": 0,
+        "right": 360,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 0
+  },
+  "hint": {
+    "p": [
+      -3.72,
+      3.8400000000000003,
+      -7.12
+    ],
+    "w": 1,
+    "part": "morning",
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Follow the smoke.",
+      "rect": {
+        "x": 89.90625,
+        "y": 48,
+        "width": 180.1875,
+        "height": 44.28125,
+        "top": 48,
+        "right": 270.09375,
+        "bottom": 92.28125,
+        "left": 89.90625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nWhat?",
+      "rect": {
+        "x": 20,
+        "y": 548.796875,
+        "width": 320,
+        "height": 53.203125,
+        "top": 548.796875,
+        "right": 340,
+        "bottom": 602,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 800,
+        "top": 0,
+        "right": 360,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.491592653589793
+  },
+  "hint-125": {
+    "p": [
+      -3.72,
+      3.8400000000000003,
+      -7.12
+    ],
+    "w": 1,
+    "part": "morning",
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Follow the smoke.",
+      "rect": {
+        "x": 75,
+        "y": 48,
+        "width": 210,
+        "height": 87.5,
+        "top": 48,
+        "right": 285,
+        "bottom": 135.5,
+        "left": 75
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Sory’n\nWhat?",
+      "rect": {
+        "x": 20,
+        "y": 535.5,
+        "width": 320,
+        "height": 66.5,
+        "top": 535.5,
+        "right": 340,
+        "bottom": 602,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 800,
+        "top": 0,
+        "right": 360,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 4.491592653589793
+  },
+  "sizes": {
+    "scroll": [
+      208,
+      86
+    ],
+    "client": [
+      208,
+      86
+    ],
+    "inner": [
+      360,
+      800
+    ]
+  }
+}

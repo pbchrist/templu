@@ -1,0 +1,335 @@
+{
+  "case": "finish-proving-layout",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "take-place": {
+    "p": [
+      0,
+      0,
+      -0.6
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Take your place",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Your turn. Into the circle.",
+      "rect": {
+        "x": 509.5,
+        "y": 48,
+        "width": 261,
+        "height": 49,
+        "top": 48,
+        "right": 770.5,
+        "bottom": 97,
+        "left": 509.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake your place",
+      "rect": {
+        "x": 536.7265625,
+        "y": 703,
+        "width": 206.546875,
+        "height": 49,
+        "top": 703,
+        "right": 743.2734375,
+        "bottom": 752,
+        "left": 536.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Doye\nYou got this!",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -2.10926065030843
+  },
+  "stress-desktop": {
+    "p": [
+      0,
+      0,
+      -0.6
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Take your place",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Your turn. Into the circle.",
+      "rect": {
+        "x": 509.5,
+        "y": 48,
+        "width": 261,
+        "height": 49,
+        "top": 48,
+        "right": 770.5,
+        "bottom": 97,
+        "left": 509.5
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake your place",
+      "rect": {
+        "x": 536.7265625,
+        "y": 703,
+        "width": 206.546875,
+        "height": 49,
+        "top": 703,
+        "right": 743.2734375,
+        "bottom": 752,
+        "left": 536.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Doye\nTake your place in the circle. The Assessment is about to begin.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 601.75,
+        "width": 802.390625,
+        "height": 86.25,
+        "top": 601.75,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 1009.0625,
+        "y": 747.40625,
+        "width": 232.546875,
+        "height": 24.59375,
+        "top": 747.40625,
+        "right": 1241.609375,
+        "bottom": 772,
+        "left": 1009.0625
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -2.140246653331483
+  },
+  "stress-mobile": {
+    "p": [
+      0,
+      0,
+      -0.6
+    ],
+    "w": null,
+    "part": null,
+    "phase": null,
+    "offer": "Take your place",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "Your turn. Into the circle.",
+      "rect": {
+        "x": 20,
+        "y": 48,
+        "width": 320,
+        "height": 97,
+        "top": 48,
+        "right": 340,
+        "bottom": 145,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nTake your place",
+      "rect": {
+        "x": 52.28125,
+        "y": 691.25,
+        "width": 255.4375,
+        "height": 60.75,
+        "top": 691.25,
+        "right": 307.71875,
+        "bottom": 752,
+        "left": 52.28125
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Doye\nTake your place in the circle. The Assessment is about to begin.",
+      "rect": {
+        "x": 20,
+        "y": 451.875,
+        "width": 320,
+        "height": 236.125,
+        "top": 451.875,
+        "right": 340,
+        "bottom": 688,
+        "left": 20
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 800,
+        "top": 0,
+        "right": 360,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": {
+      "text": "Space to go on. Hold it to hurry.",
+      "rect": {
+        "x": 51.828125,
+        "y": 742,
+        "width": 286.171875,
+        "height": 30,
+        "top": 742,
+        "right": 338,
+        "bottom": 772,
+        "left": 51.828125
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "panel": null,
+    "yaw": -2.1415322746273535
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "case": "finish-street-garden",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "actors": {
+    "leba": {
+      "p": [
+        1.7,
+        1.0209143400192262,
+        -45.4
+      ],
+      "here": false
+    },
+    "doye": {
+      "p": [
+        0.4,
+        0.9770718574523927,
+        -46.6
+      ],
+      "here": false
+    },
+    "char": {
+      "p": [
+        2.9,
+        1.070048785209656,
+        -46.5
+      ],
+      "here": false
+    },
+    "hort": {
+      "p": [
+        31.65,
+        3,
+        -2.6999999999999997
+      ],
+      "here": true
+    },
+    "mother": {
+      "p": [
+        28.6,
+        3,
+        4.5
+      ],
+      "here": false
+    },
+    "gard": {
+      "p": [
+        -2.45,
+        2.534315609931946,
+        -11.3
+      ],
+      "here": true
+    },
+    "ac1": {
+      "p": [
+        110.46,
+        7.98,
+        -58
+      ],
+      "here": true
+    },
+    "ac2": {
+      "p": [
+        110.55999999999999,
+        7.98,
+        -55.4
+      ],
+      "here": false
+    }
+  },
+  "garden": {
+    "p": [
+      -2.45,
+      2.5768343448638915,
+      -10.3
+    ],
+    "w": 0,
+    "part": null,
+    "phase": null,
+    "offer": "E\nLook at the gardener",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 60,
+        "width": 50,
+        "height": 20,
+        "top": 60,
+        "right": 665,
+        "bottom": 80,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLook at the gardener",
+      "rect": {
+        "x": 515.7265625,
+        "y": 703,
+        "width": 248.546875,
+        "height": 49,
+        "top": 703,
+        "right": 764.2734375,
+        "bottom": 752,
+        "left": 515.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 744.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 744.875,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "garden-e": {
+    "p": [
+      -2.45,
+      2.5768343448638915,
+      -10.3
+    ],
+    "w": 0,
+    "part": null,
+    "phase": null,
+    "offer": "E\nLook at the gardener",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The gardener is a Rift target. Face him and tap R to look into the other world.",
+      "rect": {
+        "x": 292,
+        "y": 60,
+        "width": 696,
+        "height": 49,
+        "top": 60,
+        "right": 988,
+        "bottom": 109,
+        "left": 292
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLook at the gardener",
+      "rect": {
+        "x": 515.7265625,
+        "y": 703,
+        "width": 248.546875,
+        "height": 49,
+        "top": 703,
+        "right": 764.2734375,
+        "bottom": 752,
+        "left": 515.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 744.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 744.875,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "garden-r": {
+    "p": [
+      -2.45,
+      2.5768343448638915,
+      -10.3
+    ],
+    "w": 0,
+    "part": null,
+    "phase": null,
+    "offer": null,
+    "busy": false,
+    "mode": "look",
+    "hint": {
+      "text": "The gardener is a Rift target. Face him and tap R to look into the other world.",
+      "rect": {
+        "x": 292,
+        "y": 60,
+        "width": 696,
+        "height": 49,
+        "top": 60,
+        "right": 988,
+        "bottom": 109,
+        "left": 292
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ELook at the gardener",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 744.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 744.875,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  },
+  "hint": {
+    "p": [
+      -2.45,
+      2.5768343448638915,
+      -10.3
+    ],
+    "w": 0,
+    "part": null,
+    "phase": null,
+    "offer": "E\nLook at the gardener",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "The carriage isn’t yours. Follow Sable Street to the corner with Acatdemy Road. Leba, Doye and Chartru’el meet there before going to the Templu.",
+      "rect": {
+        "x": 280,
+        "y": 60,
+        "width": 720,
+        "height": 78,
+        "top": 60,
+        "right": 1000,
+        "bottom": 138,
+        "left": 280
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nLook at the gardener",
+      "rect": {
+        "x": 515.7265625,
+        "y": 703,
+        "width": 248.546875,
+        "height": 49,
+        "top": 703,
+        "right": 764.2734375,
+        "bottom": 752,
+        "left": 515.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "",
+      "rect": {
+        "x": 238.8046875,
+        "y": 744.875,
+        "width": 802.390625,
+        "height": 27.125,
+        "top": 744.875,
+        "right": 1041.1953125,
+        "bottom": 772,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 6.281592653589794
+  }
+}
