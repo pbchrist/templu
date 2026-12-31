@@ -328,6 +328,10 @@ with sync_playwright() as p:
      if i in (3,7,12):shot('warning-'+str(i))
      if v['lost']:break
      page.wait_for_timeout(65)
+   elif name=='finish-b4-collision':
+    f=enter(page,save(29));f.evaluate('()=>{let x=__SLICE__;x.down();x.S.alone=true;x.S.tail=0}');page.wait_for_timeout(600)
+    for i,(x,z,yaw) in enumerate([(-7.1,-74.3,3.14),(-6.8,-74.3,3.14),(-6.6,-74.3,3.14),(6.7,-74.3,3.14),(0,-73,3.14),(.7,-73,3.14),(-.7,-73,3.14)]):
+     place(x,0,z,yaw);grab('start-'+str(i));move(page,'w',800);grab('forward-'+str(i));move(page,'d' if x<0 else 'a',500);grab('side-'+str(i));move(page,'w',800);grab('escape-'+str(i))
    elif name=='creek-perf':
     s=fixture('archives','creek',1,base=29);f=enter(page,s);res['measurements']=[]
     for label,x,z,yaw in [('path',220.5,5.2,3.14),('bank',220.55,.25,3.14),('bank-left',218.5,.25,3.14),('bank-right',223,.25,3.14),('foliage',223,1.8,1.57)]:
