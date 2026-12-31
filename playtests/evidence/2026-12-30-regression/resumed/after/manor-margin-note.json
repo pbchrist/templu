@@ -1,0 +1,195 @@
+{
+  "case": "manor-margin-note",
+  "errors": [],
+  "fixture": "Archived saves with explicit quest flags and developer positioning; physical player inputs; not blind navigation.",
+  "pile": {
+    "p": [
+      16.75,
+      3.2,
+      4.2
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": "Search the pile",
+    "busy": false,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "E\nSearch the pile",
+      "rect": {
+        "x": 541.7265625,
+        "y": 703,
+        "width": 196.546875,
+        "height": 49,
+        "top": 703,
+        "right": 738.2734375,
+        "bottom": 752,
+        "left": 541.7265625
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "note": {
+    "p": [
+      16.75,
+      3.2,
+      4.2
+    ],
+    "w": 0,
+    "part": 5,
+    "phase": null,
+    "offer": null,
+    "busy": true,
+    "mode": null,
+    "hint": {
+      "text": "",
+      "rect": {
+        "x": 615,
+        "y": 48,
+        "width": 50,
+        "height": 20,
+        "top": 48,
+        "right": 665,
+        "bottom": 68,
+        "left": 615
+      },
+      "hidden": false,
+      "opacity": "0",
+      "bg": "rgba(10, 6, 18, 0.8)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "act": {
+      "text": "ESearch the pile",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "hidden": true,
+      "opacity": "0",
+      "bg": "rgba(12, 7, 20, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "none"
+    },
+    "talk": {
+      "text": "Mother\nStay out of trouble. I’ll be back in a couple of hours. If you need anything, call on Hort.",
+      "rect": {
+        "x": 238.8046875,
+        "y": 594.671875,
+        "width": 802.390625,
+        "height": 93.328125,
+        "top": 594.671875,
+        "right": 1041.1953125,
+        "bottom": 688,
+        "left": 238.8046875
+      },
+      "hidden": false,
+      "opacity": "1",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "card": {
+      "text": "“P was right, but the fool chased minnows. He NEVER SAW THE OCEAN!!!”\n\nYour father’s handwriting, in the margin.",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "top": 0,
+        "right": 1280,
+        "bottom": 800,
+        "left": 0
+      },
+      "hidden": false,
+      "opacity": "0.828598",
+      "bg": "rgba(8, 5, 16, 0.72)",
+      "color": "rgb(246, 236, 214)",
+      "visibility": "visible",
+      "display": "grid"
+    },
+    "next": null,
+    "panel": null,
+    "yaw": 3.141592653589793
+  },
+  "note_style": {
+    "text": "“P was right, but the fool chased minnows. He NEVER SAW THE OCEAN!!!”\n\nYour father’s handwriting, in the margin.",
+    "bg": "rgba(0, 0, 0, 0)",
+    "opacity": "0.959986",
+    "color": "rgb(246, 236, 214)"
+  }
+}
