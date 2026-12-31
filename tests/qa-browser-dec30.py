@@ -170,6 +170,33 @@ with sync_playwright() as p:
      f.locator('#ask').click();grab('w2-hint')
     s=fixture('hall','front',0,keys=['before','rock','morning','street','hammer','gold'],base=28);f=enter(page,s);place(0,0,-7.1,0);grab('w1-stone-door');key('e');grab('w1-response');f.locator('#ask').click();grab('w1-hint')
     place(7.9,0,-7.2,0);grab('masons');res['world']=current(page)['w']
+   elif name=='street-porch':
+    s=fixture('street','servants',0,keys=['before','rock','morning'],base=12);s['now']['rooms']['street']={'walk':{'out':1,'hort':True,'turnedOnce':True}};f=enter(page,s)
+    res['samples']=[]
+    for z in [-7.7,-8.5,-6.9]:
+     y=f.evaluate('a=>__SLICE__.st.ground(a[0],a[1],4)',[11.8,z]);place(11.8,y,z,1.57);grab('steps-start-'+str(z));page.keyboard.down('w')
+     for i in range(16):
+      page.wait_for_timeout(180);res['samples'].append({'z':z,'p':f.evaluate('()=>__SLICE__.me.p.toArray()')})
+     page.keyboard.up('w');grab('steps-end-'+str(z))
+   elif name in ('manor-visual-w1','manor-visual-w2'):
+    w=int(name.endswith('w2'));s=fixture('manor','servants',w,base=22);f=enter(page,s);waitidle()
+    for label,x,y,z,yaw in [('closet-aisle',-3.8,3.2,13.8,1.57),('closet-door',-3.8,3.2,13.43,1.57),('gallery',-4.25,3.2,-.4,0),('gallery-end',-4.25,3.2,-1.68,3.14),('foyer-pillar',-12,0,4.3,1.57),('foyer-side',-11.6,0,-.4,0),('half-landing',-6,1.6,4.3,1.57),('grand-stair',3,1.6,.1,1.57),('bedroom-desk',-3.95,3.2,-7.1,1.57),('bedroom-window',-2.9,3.2,-7.9,3.14),('lab-to-door',12.2,3.2,3.1,-1.57),('lab-banners',10.6,3.2,3.1,1.57),('lab-east-wall',17,3.2,3.1,1.57),('lab-south-wall',15.5,3.2,5.4,0)]:
+     place(x,y,z,yaw);grab(label+'-start');move(page,'w',750);grab(label+'-forward');move(page,'s',750);grab(label+'-reverse')
+   elif name in ('manor-lab-visual-w1','manor-lab-visual-w2'):
+    w=int(name.endswith('w2'));s=fixture('manor','servants',w,base=22,room={'honey':True,'searched':True});f=enter(page,s);waitidle()
+    for label,x,z,yaw in [('door',12.2,3.1,-1.57),('banners',15.5,5.4,0),('window',17,3.1,1.57),('ingress',8.45,3.1,1.57)]:
+     place(x,3.2,z,yaw);grab(label+'-start');move(page,'w',850);grab(label+'-forward')
+   elif name=='manor-lab-door-settled':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s);waitidle();page.wait_for_timeout(5000)
+    place(12.2,3.2,3.1,-1.57);page.wait_for_timeout(1800);grab('door');move(page,'w',1800);grab('toward');move(page,'w',900);grab('exit')
+   elif name=='manor-margin-note':
+    s=fixture('manor','servants',0,base=22,room={'honey':True,'searched':False,'leaves':False});f=enter(page,s);waitidle()
+    f.evaluate('()=>{let x=__SLICE__;x.S.away=true;x.S.q="pages";x.A.father.show(false)}');place(16.75,3.2,4.2,0);grab('pile');page.keyboard.press('e');f.wait_for_function('()=>document.querySelector("#card").classList.contains("on")&&Number(getComputedStyle(document.querySelector("#card")).opacity)>.80',timeout=12000);grab('note');res['note_style']=f.locator('#card').evaluate('e=>({text:e.innerText,bg:getComputedStyle(e).backgroundColor,opacity:getComputedStyle(e).opacity,color:getComputedStyle(e).color})')
+   elif name=='creek-perf':
+    s=fixture('archives','creek',1,base=29);f=enter(page,s);res['measurements']=[]
+    for label,x,z,yaw in [('path',220.5,5.2,3.14),('bank',220.55,.25,3.14),('bank-left',218.5,.25,3.14),('bank-right',223,.25,3.14),('foliage',223,1.8,1.57)]:
+     y=f.evaluate('a=>__SLICE__.st.ground(a[0],a[1],3)',[x,z]);place(x,y,z,yaw);grab(label)
+     r=f.evaluate('()=>new Promise(resolve=>{let a=[],t=performance.now();function tick(s){a.push(s-t);t=s;if(a.length>=100)resolve({a,p:__SLICE__.me.p.toArray(),cam:__SLICE__.st.cam.position.toArray(),info:__SLICE__.st.r.info.memory});else requestAnimationFrame(tick)}requestAnimationFrame(tick)})');r['label']=label;res['measurements'].append(r)
    elif name=='street-left-stairs':
     s=fixture('street','servants',0,keys=['before','rock','morning'],base=12);s['now']['rooms']['street']={'walk':{'out':1,'hort':True,'turnedOnce':True}};f=enter(page,s)
     z=-63; y=f.evaluate('z=>__SLICE__.st.land(105,z)+.85',z);place(105,y,z,1.57);grab('edge-start');move(page,'w',2200);grab('edge-end');res['greeting']=f.evaluate('()=>({may:__SLICE__.S.may,first:__SLICE__.S.first,asked:__SLICE__.S.asked,busy:__SLICE__.busy})')
