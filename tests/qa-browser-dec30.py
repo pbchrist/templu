@@ -192,6 +192,22 @@ with sync_playwright() as p:
    elif name=='manor-margin-note':
     s=fixture('manor','servants',0,base=22,room={'honey':True,'searched':False,'leaves':False});f=enter(page,s);waitidle()
     f.evaluate('()=>{let x=__SLICE__;x.S.away=true;x.S.q="pages";x.A.father.show(false)}');place(16.75,3.2,4.2,0);grab('pile');page.keyboard.press('e');f.wait_for_function('()=>document.querySelector("#card").classList.contains("on")&&Number(getComputedStyle(document.querySelector("#card")).opacity)>.80',timeout=12000);grab('note');res['note_style']=f.locator('#card').evaluate('e=>({text:e.innerText,bg:getComputedStyle(e).backgroundColor,opacity:getComputedStyle(e).opacity,color:getComputedStyle(e).color})')
+   elif name=='manor-closet-doorway':
+    s=fixture('manor','servants',1,base=22);f=enter(page,s);waitidle();page.wait_for_timeout(3500)
+    for z in [13.82,13.70,13.94]:
+     place(-3.45,3.2,z,-1.57);page.mouse.move(420,400);page.mouse.down();page.mouse.move(740,400,steps=8);page.mouse.up();page.wait_for_timeout(350);grab('inside-'+str(z));move(page,'w',1500);grab('outside-'+str(z));move(page,'s',2100);grab('returned-'+str(z))
+    res['bedroom']=[]
+    for x in [-3.45,-3.2,-3.67]:
+     place(x,3.2,-5.2,0);grab('bed-door-'+str(x));move(page,'w',1500);grab('bed-out-'+str(x));move(page,'s',1700);grab('bed-in-'+str(x))
+   elif name=='street-garden-return':
+    s=fixture('street','servants',0,keys=['before','rock','morning'],base=12);s['now']['rooms']['street']={'walk':{'out':1,'hort':True,'turnedOnce':True}};f=enter(page,s)
+    place(29.5,3,-6.8,0);grab('garden');move(page,'w',700);grab('garden-moved');page.locator('#menu').click();page.locator('#quit').click();page.locator('#on').click();f=ready(page);grab('garden-resume');move(page,'s',850);grab('resume-moved');res['hint_visible']=f.locator('#ask').is_visible();res['street_drift']=mdist(res['garden-moved']['p'],res['garden-resume']['p']);f.locator('#ask').click();grab('hint')
+    place(30.75,3,-7.1,3.14);grab('servants');key('e');page.wait_for_function('()=>JSON.parse(localStorage.getItem("nyandor-game")).now.place==="manor"',timeout=25000);f=ready(page);grab('manor-arrival');move(page,'w',900);grab('manor-moved');res['manor_hint_visible']=f.locator('#ask').is_visible();f.locator('#ask').click();grab('manor-hint')
+   elif name=='street-manor-transition':
+    s=fixture('street','servants',0,keys=['before','rock','morning','street','hammer','gold'],base=22);f=enter(page,s);waitidle();place(25,3,-6.8,0);grab('street');place(30.75,3,-7.1,3.14);grab('servants');key('e');page.wait_for_function('()=>JSON.parse(localStorage.getItem("nyandor-game")).now.place==="manor"',timeout=25000);f=ready(page);grab('arrival');waitidle();move(page,'w',900);grab('moved');res['hint_visible']=f.locator('#ask').is_visible();f.locator('#ask').click();grab('hint')
+   elif name=='archives-cap-visual':
+    s=save(29);s['now']['size']=21;s['now']['turns']=21;s['mark']=copy.deepcopy(s['now']);f=enter(page,s);res['warning']=page.locator('#rift-warn').inner_text();grab('rest')
+    page.keyboard.down('r');page.mouse.move(60,400);page.mouse.down();page.mouse.move(640,400,steps=16);page.wait_for_timeout(800);grab('half');res['dot_half']=f.evaluate('()=>__SLICE__.st.B.uDot.value.toArray()');page.mouse.move(1220,400,steps=16);page.wait_for_timeout(500);grab('full');res['dot_full']=f.evaluate('()=>__SLICE__.st.B.uDot.value.toArray()');page.keyboard.up('r');page.mouse.up();page.wait_for_timeout(1400);grab('after');res['world']=current(page)['w']
    elif name=='creek-perf':
     s=fixture('archives','creek',1,base=29);f=enter(page,s);res['measurements']=[]
     for label,x,z,yaw in [('path',220.5,5.2,3.14),('bank',220.55,.25,3.14),('bank-left',218.5,.25,3.14),('bank-right',223,.25,3.14),('foliage',223,1.8,1.57)]:
